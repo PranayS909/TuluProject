@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Time: Little Red Riding Hood · Tulu · ತುಳು</title>
+<meta name="description" content="Listen to Little Red Riding Hood. Each level swaps more English words for Tulu, with native-speaker recordings for every Tulu word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+
+<header class="site-nav" id="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-brand" aria-label="Tulu, home">
+      <span class="nav-brand-kn" lang="kn">ತುಳು</span>
+      <span class="nav-brand-en">Tulu</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="index.html#course">Course</a>
+      <a href="index.html#language">Language</a>
+      <a href="index.html#culture">Culture</a>
+      <a href="tulu-lipi.html">Tulu Lipi</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="register.html" class="nav-links-extra">Sign in</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="register.html" class="nav-signin">Sign in</a>
+      <a href="index.html#course" class="btn btn-primary btn-sm">Start learning</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="container story-page page-top">
+
+  <header class="story-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span>
+      <a href="index.html#course">Course</a><span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Story time</span>
+    </nav>
+    <p class="eyebrow">Story time<span class="eyebrow-rule"></span>Listen and learn</p>
+    <h1 class="display">Little Red Riding Hood.</h1>
+    <p class="lede">Press play to hear the story. Each level swaps a few more English words for Tulu, and every Tulu word is read by a native speaker. Tap any Tulu word to hear it again, or tap a paragraph to start reading from there.</p>
+  </header>
+
+  <div class="level-pills" id="levelPills" role="group" aria-label="Choose a level"></div>
+
+  <section class="story-words card" aria-live="polite">
+    <h2 class="serif" id="levelTitle">Level 1</h2>
+    <p id="levelDesc"></p>
+    <div id="newWords"></div>
+    <div id="oldWords"></div>
+  </section>
+
+  <div class="tts-notice" id="ttsNotice" hidden>
+    This browser can't read text aloud, so the story won't be narrated. You can still read along and tap each Tulu word to hear it.
+  </div>
+
+  <div class="story-controls">
+    <button type="button" class="btn btn-dark" id="playBtn"><span class="play" aria-hidden="true"></span>Read the story</button>
+    <button type="button" class="btn" id="restartBtn">Start over</button>
+    <span class="story-status" id="storyStatus" aria-live="polite"></span>
+    <div class="story-toggles">
+      <label><input type="checkbox" id="showMeanings" checked> Show meanings</label>
+      <label><input type="checkbox" id="slowAudio"> Slow audio</label>
+    </div>
+  </div>
+
+  <article class="story card">
+    <h2 class="story-title serif">Little Red Riding Hood</h2>
+    <div id="storyText"></div>
+  </article>
+
+  <section class="story-check" id="storyCheck" hidden>
+    <div class="card">
+      <h2 class="serif">Check your words</h2>
+      <div class="quiz-card" id="checkCard"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <p class="footer-statement serif">Built to keep a coastal language spoken. <span class="kn" lang="kn">ತುಳು</span></p>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="index.html#course">Course</a>
+          <a href="study.html">Words &amp; phrases</a>
+          <a href="unit1.html">Unit 1 practice</a>
+          <a href="unit2.html">Unit 2 practice</a>
+        </div>
+        <div class="footer-col">
+          <h4>Read &amp; write</h4>
+          <a href="tulu-lipi.html">Tulu Lipi</a>
+          <a href="transliterator.html">Transliterator</a>
+          <a href="dictionary.html">Dictionary</a>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html#language">Language</a>
+          <a href="index.html#culture">Culture</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="contribute.html">Suggest a word</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>The English is read by your browser's built-in voice. Every Tulu word is a recording from a native speaker.</p>
+      <p>Free to use, no sign-up needed.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="audio-map.js"></script>
+<script src="story-data.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

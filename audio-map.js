@@ -14,8 +14,8 @@
 
 const AUDIO_FILES = {
   /* ---------- greetings ---------- */
-  'Namaskara':          'greetings/hello.m4a',
-  'Swagatha':           'greetings/welcome.m4a',
+  'Namaskara':          'Greetings/Hello.m4a',
+  'Swagatha':           'Greetings/Welcome.m4a',
   'Ulai bale':          'greetings/come-in-politley.m4a',
   'Ulai bola':          'greetings/come-in-casual.m4a',
   'Ulai bala':          'greetings/come-in-casual.m4a',
