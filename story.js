@@ -1,24 +1,37 @@
 /* ===================================================================
-   STORY MODE — the browser's voice reads the story in English, and
-   each Tulu word plays its native-speaker recording instead. Each
-   level swaps more English words for Tulu (see story-data.js).
-   Finishing a level's word check unlocks the next level.
+   STORY MODE — plays the recorded English narration
+   (audio/story/little-red-riding-hood.mp3). At each English word that
+   the current level swaps for Tulu, the narration pauses, the native
+   Tulu recording plays, and the narration skips past the English word.
+   Timings for those moments live in story-timing.js. Each level swaps
+   more words (story-data.js); finishing a level's word check unlocks
+   the next.
 =================================================================== */
 
 const UNLOCK_KEY = 'tuluStoryUnlocked';
 const LEVEL_KEY = 'tuluStoryLevel';
 const MAX_LEVEL = STORY_LEVELS.length;
+// How much extra English to cut around each swapped word, in seconds.
+const LEAD = 0.09;   // stop the narration this long before the English word starts
+const TAIL = 0.05;   // and resume this long after it ends
+const GAP = 150;     // ms of quiet either side of a Tulu clip, so it stands out
 const short = (w) => w.en.split(' (')[0];
 
 const STATE = {
   level: 1,
   unlocked: 1,
   showMeanings: true,
-  // narrator
-  queue: [], pos: 0, playing: false, gen: 0, clip: null, voice: null,
+  events: [],   // swap moments for this level, in playback order
+  ev: 0,        // index of the next swap moment
+  playing: false,
+  gen: 0,       // bumps on every stop, so late callbacks are ignored
+  clip: null,
+  raf: 0,
 };
 
-const ttsOK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const narr = new Audio(STORY_AUDIO);
+narr.preload = 'auto';
+narr.preservesPitch = true;
 
 document.addEventListener('DOMContentLoaded', () => {
   try {
@@ -26,19 +39,18 @@ document.addEventListener('DOMContentLoaded', () => {
     STATE.level = Math.min(STATE.unlocked, Number(localStorage.getItem(LEVEL_KEY)) || 1);
   } catch (e){ /* private mode: start at level 1 */ }
 
-  if (ttsOK){
-    pickVoice();
-    speechSynthesis.addEventListener('voiceschanged', pickVoice);
-  } else {
-    document.getElementById('ttsNotice').hidden = false;
+  narr.addEventListener('ended', finishReading);
+  narr.addEventListener('error', () => {
+    stopReading();
+    document.getElementById('audioNotice').hidden = false;
     document.getElementById('playBtn').disabled = true;
-  }
+  });
 
   document.getElementById('playBtn').addEventListener('click', togglePlay);
-  document.getElementById('restartBtn').addEventListener('click', () => { stopReading(); STATE.pos = 0; startReading(); });
+  document.getElementById('restartBtn').addEventListener('click', () => { seekTo(0); startReading(); });
   const slow = document.getElementById('slowAudio');
   slow.checked = audioRate() < 1;
-  slow.addEventListener('change', () => setAudioRate(slow.checked ? 0.75 : 1));
+  slow.addEventListener('change', () => { setAudioRate(slow.checked ? 0.75 : 1); narr.playbackRate = audioRate(); });
   document.getElementById('showMeanings').addEventListener('change', (e) => {
     STATE.showMeanings = e.target.checked;
     document.body.classList.toggle('hide-meanings', !STATE.showMeanings);
@@ -47,17 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLevelPills();
   setLevel(STATE.level);
 });
-
-/* ---------------------------------------------------------------
-   VOICE — prefer an Indian English voice, then any English one
---------------------------------------------------------------- */
-function pickVoice(){
-  const voices = speechSynthesis.getVoices();
-  STATE.voice = voices.find(v => /en-IN/i.test(v.lang))
-    || voices.find(v => /^en-GB/i.test(v.lang))
-    || voices.find(v => /^en/i.test(v.lang))
-    || null;
-}
 
 /* ---------------------------------------------------------------
    LEVELS
@@ -84,7 +85,6 @@ function renderLevelPills(){
 function setLevel(level){
   stopReading();
   STATE.level = level;
-  STATE.pos = 0;
   try { localStorage.setItem(LEVEL_KEY, String(level)); } catch (e){ /* ignore */ }
   const info = STORY_LEVELS[level - 1];
 
@@ -104,7 +104,9 @@ function setLevel(level){
 
   renderLevelPills();
   renderStory();
+  seekTo(0);
   document.getElementById('storyCheck').hidden = true;
+  document.getElementById('storyStatus').textContent = '';
   updatePlayButton();
 }
 
@@ -131,7 +133,7 @@ function fillWordList(id, words, label){
 /* ---------------------------------------------------------------
    STORY TEXT — split each paragraph into English text and Tulu words
 --------------------------------------------------------------- */
-function segment(text, words){
+function segment(text, pi, words){
   const hits = [];
   words.forEach(w => {
     for (const m of text.matchAll(new RegExp(w.match.source, w.match.flags.includes('g') ? w.match.flags : w.match.flags + 'g'))){
@@ -146,7 +148,7 @@ function segment(text, words){
     if (h.start > at) segs.push({ type:'en', text:text.slice(at, h.start) });
     // keep a capital letter if the English word started a sentence
     const shown = /^[A-Z]/.test(h.orig) ? h.word.tulu.charAt(0).toUpperCase() + h.word.tulu.slice(1) : h.word.tulu;
-    segs.push({ type:'tulu', word:h.word, shown });
+    segs.push({ type:'tulu', word:h.word, shown, timing:STORY_TIMING.words[`${pi}:${h.start}`] });
     at = h.end;
   });
   if (at < text.length) segs.push({ type:'en', text:text.slice(at) });
@@ -157,12 +159,11 @@ function renderStory(){
   const box = document.getElementById('storyText');
   box.innerHTML = '';
   const words = activeWords(STATE.level);
-  STATE.paragraphs = STORY_PARAGRAPHS.map((text, i) => {
+  STATE.events = [];
+  STATE.paragraphEls = STORY_PARAGRAPHS.map((text, pi) => {
     const p = document.createElement('p');
     p.className = 'story-p';
-    p.dataset.i = i;
-    const segs = segment(text, words);
-    segs.forEach(s => {
+    segment(text, pi, words).forEach(s => {
       if (s.type === 'en'){ p.appendChild(document.createTextNode(s.text)); return; }
       const b = document.createElement('button');
       b.type = 'button';
@@ -170,31 +171,16 @@ function renderStory(){
       b.innerHTML = `<ruby>${s.shown}<rt>${short(s.word)}</rt></ruby>`;
       b.setAttribute('aria-label', `${s.shown}, meaning ${short(s.word)}. Play recording`);
       b.addEventListener('click', (e) => { e.stopPropagation(); hearWord(s.word, b); });
-      s.el = b;
       p.appendChild(b);
+      if (s.timing) STATE.events.push({ start:s.timing[0], end:s.timing[1], word:s.word, el:b });
     });
     // tap a paragraph to read from there
-    p.addEventListener('click', () => { if (!ttsOK) return; stopReading(); STATE.pos = firstItemOf(i); startReading(); });
+    p.addEventListener('click', () => { seekTo(STORY_TIMING.paragraphs[pi]); startReading(); });
     box.appendChild(p);
-    return { p, segs };
+    return p;
   });
-  buildQueue();
+  STATE.events.sort((a, b) => a.start - b.start);
 }
-
-// Narration queue: English in sentence-sized pieces (long utterances can
-// get cut off), Tulu words as their recordings.
-function buildQueue(){
-  STATE.queue = [];
-  STATE.paragraphs.forEach(({ p, segs }, pi) => {
-    segs.forEach(s => {
-      if (s.type === 'tulu'){ STATE.queue.push({ pi, p, type:'tulu', word:s.word, el:s.el }); return; }
-      s.text.split(/(?<=[.!?”])\s+/).forEach(part => {
-        if (part.replace(/[\s“”"’'—,.!?]/g, '')) STATE.queue.push({ pi, p, type:'en', text:part });
-      });
-    });
-  });
-}
-function firstItemOf(pi){ return Math.max(0, STATE.queue.findIndex(q => q.pi === pi)); }
 
 /* ---------------------------------------------------------------
    NARRATOR
@@ -204,68 +190,89 @@ function togglePlay(){
   else startReading();
 }
 
+function seekTo(t){
+  narr.currentTime = t;
+  STATE.ev = STATE.events.findIndex(e => e.end + TAIL > t + 0.01);
+  if (STATE.ev === -1) STATE.ev = STATE.events.length;
+}
+
 function startReading(){
-  if (!ttsOK) return;
+  stopReading();
   STATE.playing = true;
+  narr.playbackRate = audioRate();
+  narr.play().catch(() => { STATE.playing = false; updatePlayButton(); });
   updatePlayButton();
-  step();
+  watch();
 }
 
 function stopReading(){
   STATE.playing = false;
   STATE.gen++;
-  if (ttsOK) speechSynthesis.cancel();
+  narr.pause();
+  cancelAnimationFrame(STATE.raf);
   if (STATE.clip){ STATE.clip.pause(); STATE.clip = null; }
   document.querySelectorAll('.is-speaking').forEach(n => n.classList.remove('is-speaking'));
   updatePlayButton();
 }
 
-function step(){
+// Runs every frame while the story plays: follows the narration with the
+// paragraph highlight, and swaps in the Tulu recording at each word.
+function watch(){
   if (!STATE.playing) return;
-  const gen = STATE.gen;
-  const next = () => { if (gen !== STATE.gen) return; STATE.pos++; step(); };
+  const t = narr.currentTime;
+  highlightParagraph(t);
 
-  if (STATE.pos >= STATE.queue.length){ finishReading(); return; }
-  const item = STATE.queue[STATE.pos];
-
-  document.querySelectorAll('.story-p.is-reading').forEach(n => { if (n !== item.p) n.classList.remove('is-reading'); });
-  if (!item.p.classList.contains('is-reading')){
-    item.p.classList.add('is-reading');
-    const r = item.p.getBoundingClientRect();
-    if (r.top < 160 || r.bottom > window.innerHeight - 40) item.p.scrollIntoView({ behavior:'smooth', block:'center' });
-  }
-  document.getElementById('storyStatus').textContent = `Paragraph ${item.pi + 1} of ${STORY_PARAGRAPHS.length}`;
-
-  if (item.type === 'en'){
-    const u = new SpeechSynthesisUtterance(item.text);
-    if (STATE.voice) u.voice = STATE.voice;
-    u.lang = STATE.voice ? STATE.voice.lang : 'en-IN';
-    u.rate = audioRate() < 1 ? 0.8 : 0.95;
-    u.onend = next;
-    u.onerror = next;
-    speechSynthesis.speak(u);
+  const ev = STATE.events[STATE.ev];
+  if (ev && t >= ev.start - LEAD){
+    playSwap(ev);
     return;
   }
+  STATE.raf = requestAnimationFrame(watch);
+}
 
-  // Tulu word: play the real recording, with a short pause either side
-  // so it stands out from the narrator's voice.
-  item.el.classList.add('is-speaking');
-  const src = audioSrc(item.word.term);
-  const done = () => { item.el.classList.remove('is-speaking'); setTimeout(next, 250); };
-  if (!src){ done(); return; }
+function playSwap(ev){
+  const gen = STATE.gen;
+  narr.pause();
+  ev.el.classList.add('is-speaking');
+  const resume = () => {
+    if (gen !== STATE.gen) return;
+    ev.el.classList.remove('is-speaking');
+    STATE.clip = null;
+    setTimeout(() => {
+      if (gen !== STATE.gen) return;
+      STATE.ev++;
+      narr.currentTime = ev.end + TAIL;
+      narr.play().catch(() => {});
+      watch();
+    }, GAP);
+  };
+  const src = audioSrc(ev.word.term);
+  if (!src){ resume(); return; }
   setTimeout(() => {
     if (gen !== STATE.gen) return;
     const clip = STATE.clip = newClip(src);
-    clip.addEventListener('ended', done);
-    clip.addEventListener('error', done);
-    clip.play().catch(done);
-  }, 200);
+    clip.addEventListener('ended', resume);
+    clip.addEventListener('error', resume);
+    clip.play().catch(resume);
+  }, GAP);
+}
+
+function highlightParagraph(t){
+  let pi = 0;
+  STORY_TIMING.paragraphs.forEach((start, i) => { if (t >= start - 0.05) pi = i; });
+  const p = STATE.paragraphEls[pi];
+  if (p.classList.contains('is-reading')) return;
+  STATE.paragraphEls.forEach(n => n.classList.remove('is-reading'));
+  p.classList.add('is-reading');
+  const r = p.getBoundingClientRect();
+  if (r.top < 160 || r.bottom > window.innerHeight - 40) p.scrollIntoView({ behavior:'smooth', block:'center' });
+  document.getElementById('storyStatus').textContent = `Paragraph ${pi + 1} of ${STORY_PARAGRAPHS.length}`;
 }
 
 function finishReading(){
-  STATE.playing = false;
-  STATE.pos = 0;
-  document.querySelectorAll('.story-p.is-reading').forEach(n => n.classList.remove('is-reading'));
+  stopReading();
+  seekTo(0);
+  STATE.paragraphEls.forEach(n => n.classList.remove('is-reading'));
   document.getElementById('storyStatus').textContent = 'The end.';
   updatePlayButton();
   showCheck();
@@ -273,25 +280,23 @@ function finishReading(){
 
 function updatePlayButton(){
   const btn = document.getElementById('playBtn');
-  if (!ttsOK){ btn.textContent = 'Reading aloud unavailable'; return; }
   btn.innerHTML = STATE.playing
     ? '<span class="pause-icon" aria-hidden="true"></span>Pause'
-    : `<span class="play" aria-hidden="true"></span>${STATE.pos > 0 ? 'Resume' : 'Read the story'}`;
+    : `<span class="play" aria-hidden="true"></span>${narr.currentTime > 0.5 ? 'Resume' : 'Play the story'}`;
 }
 
-// Tapping a word plays it on its own (pausing the narrator if needed).
+// Tapping a word plays it on its own (pausing the narration if needed).
 function hearWord(word, el){
   if (STATE.playing) stopReading();
   const src = audioSrc(word.term);
   if (!src) return;
   if (STATE.clip) STATE.clip.pause();
-  el.classList.add('is-speaking');
+  el.classList.add('is-speaking', 'is-revealed');
   const clip = STATE.clip = newClip(src);
   const clear = () => el.classList.remove('is-speaking');
   clip.addEventListener('ended', clear);
   clip.addEventListener('error', clear);
   clip.play().catch(clear);
-  el.classList.add('is-revealed');
 }
 
 /* ---------------------------------------------------------------
@@ -303,7 +308,7 @@ function showCheck(){
   section.hidden = false;
   section.scrollIntoView({ behavior:'smooth', block:'start' });
 
-  const words = STATE.level === 5 ? STORY_WORDS : STORY_WORDS.filter(w => w.level === STATE.level);
+  const words = STATE.level === MAX_LEVEL ? STORY_WORDS : STORY_WORDS.filter(w => w.level === STATE.level);
   const order = words.slice().sort(() => Math.random() - 0.5);
   let q = 0, score = 0;
 

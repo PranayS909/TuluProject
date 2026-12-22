@@ -61,6 +61,11 @@ window.UNIT = {
   steps:[
     { type:'learn', title:'Ritual words', desc:'Words from <a class="text-link" href="bhoota-kola.html">Bhoota Kola</a>, <a class="text-link" href="paddana-tradition.html">the Paddana tradition</a> and <a class="text-link" href="nagaradhane.html">Nagaradhane</a>.', items:RITUAL_WORDS },
     { type:'match', title:'Match the ritual words', desc:'Tap a word, then its meaning.', pairs:RITUAL_WORDS },
+    { type:'video', title:'Listen to a Paddana',
+      desc:'A paddana is a sung oral epic, carried by hereditary singers and performed during Bhoota Kola. Listen to a short part of one, sung in Tulu.',
+      youtube:'feEYnT3n5Rk', start:103, end:130,
+      videoTitle:'Tulu Pardana: Divakara parava', credit:'Vandana Rai Karkala',
+      note:'Notice how each line is sung on a long, steady rhythm. Read more on the <a class="text-link" href="paddana-tradition.html">Paddana tradition</a> page.' },
     { type:'learn', title:'Festivals & food', desc:'Words from <a class="text-link" href="festivals.html">Festivals</a>, <a class="text-link" href="pili-nalike.html">Pili Nalike</a> and <a class="text-link" href="everyday-cuisine.html">Everyday Cuisine</a>.', items:[...FESTIVAL_WORDS, ...FOOD_WORDS] },
     { type:'drag', title:'Festivals & food', desc:'Drag each word onto its meaning.', pairs:[...FESTIVAL_WORDS, ...FOOD_WORDS] },
     { type:'learn', title:'On the Yakshagana stage', desc:'Who\'s who at an all-night <a class="text-link" href="yakshagana.html">Yakshagana</a>.', items:STAGE_WORDS },
@@ -81,8 +86,7 @@ window.UNIT = {
         { tulu:'chende', en:'drum', bin:'stage' },
         { tulu:'mela', en:'troupe', bin:'stage' },
         { tulu:'prasanga', en:'play', bin:'stage' },
-      ],
-      note:'Paddana listening practice will be added once we have recordings of the chants.' },
+      ] },
     { type:'quiz', title:'Culture quiz', desc:'How much do you remember?', questions:QUIZ },
   ],
 };

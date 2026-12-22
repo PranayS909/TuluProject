@@ -17,6 +17,7 @@
      read      { items:[{ kn, rom, en }] }                  read Kannada script
      alphabet  { letters:[{ kn, rom }] }                    letter chart
      letters   { letters:[{ kn, rom }], rounds? }           letter → sound quiz
+     video     { youtube, start, end, videoTitle?, credit? }  YouTube clip
 
    Any `tulu` text follows the learner's script choice (English letters,
    Kannada or Tulu Lipi). Kannada is auto-transliterated unless an item
@@ -151,7 +152,7 @@ function initControls(){
 const KIND_LABEL = {
   learn:'Learn', alphabet:'Learn', quiz:'Quiz',
   match:'Game', drag:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
-  sort:'Game', read:'Read', letters:'Game',
+  sort:'Game', read:'Read', letters:'Game', video:'Listen',
 };
 
 function startUnit(unit){
@@ -168,7 +169,7 @@ function startUnit(unit){
   const stage = document.getElementById('stage');
   unit.steps.forEach((step, i) => {
     const kind = step.kind || KIND_LABEL[step.type] || 'Game';
-    const isGame = !['learn', 'alphabet'].includes(step.type);
+    const isGame = !['learn', 'alphabet', 'video'].includes(step.type);
     const sec = el('section', 'u1-ex card');
     sec.dataset.ex = i;
     sec.hidden = true;
@@ -334,6 +335,24 @@ RENDERERS.alphabet = (body, step, i) => {
   if (step.note) body.appendChild(el('p', 'lm-note', step.note));
   body.appendChild(continueButton(i));
   markComplete(i);
+};
+
+/* ----- video: an embedded YouTube clip, played from `start` to `end`
+   seconds. Uses YouTube's own player so the uploader keeps credit. ----- */
+RENDERERS.video = (body, step, i) => {
+  const params = new URLSearchParams({ start:step.start, end:step.end, rel:0, modestbranding:1, playsinline:1 });
+  const frame = el('div', 'video-frame');
+  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(step.youtube)}?${params}"
+    title="${esc(step.videoTitle || step.title)}" loading="lazy"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  body.appendChild(frame);
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  body.appendChild(el('p', 'video-credit',
+    `Clip ${fmt(step.start)}–${fmt(step.end)} from <a href="https://www.youtube.com/watch?v=${encodeURIComponent(step.youtube)}&t=${step.start}s" target="_blank" rel="noopener">${esc(step.videoTitle || 'the original video')}</a>${step.credit ? ` by ${esc(step.credit)}` : ''}, on YouTube.`));
+  if (step.note) body.appendChild(el('p', 'lm-note', step.note));
+  body.appendChild(continueButton(i));
+  markComplete(i); // listening isn't graded
 };
 
 /* ----- match: tap a Tulu chip, then its meaning ----- */

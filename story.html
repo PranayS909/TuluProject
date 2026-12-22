@@ -59,12 +59,12 @@
     <div id="oldWords"></div>
   </section>
 
-  <div class="tts-notice" id="ttsNotice" hidden>
-    This browser can't read text aloud, so the story won't be narrated. You can still read along and tap each Tulu word to hear it.
+  <div class="tts-notice" id="audioNotice" hidden>
+    The story recording couldn't be loaded, so it won't play. You can still read along and tap each Tulu word to hear it.
   </div>
 
   <div class="story-controls">
-    <button type="button" class="btn btn-dark" id="playBtn"><span class="play" aria-hidden="true"></span>Read the story</button>
+    <button type="button" class="btn btn-dark" id="playBtn"><span class="play" aria-hidden="true"></span>Play the story</button>
     <button type="button" class="btn" id="restartBtn">Start over</button>
     <span class="story-status" id="storyStatus" aria-live="polite"></span>
     <div class="story-toggles">
@@ -115,7 +115,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>The English is read by your browser's built-in voice. Every Tulu word is a recording from a native speaker.</p>
+      <p>The story is narrated in English, and every Tulu word is a recording from a native speaker.</p>
       <p>Free to use, no sign-up needed.</p>
     </div>
   </div>
@@ -124,6 +124,7 @@
 <script src="site.js"></script>
 <script src="audio-map.js"></script>
 <script src="story-data.js"></script>
+<script src="story-timing.js"></script>
 <script src="story.js"></script>
 </body>
 </html>
