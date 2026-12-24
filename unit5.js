@@ -67,7 +67,7 @@ const EATING_OUT = [
   { tulu:'Neer Dosa', en:'thin, lacy rice crêpes' },
   { tulu:'Kori Rotti', en:'chicken curry with crisp rice wafers' },
   { tulu:'Bangude Pulimunchi', en:'mackerel in a sour, spicy masala' },
-  { tulu:'Kuchalakki', en:'boiled (parboiled) rice' },
+  { tulu:'Urpel Ari', en:'boiled (parboiled) rice' },
   { tulu:'Onji glass neer korle', en:'Please give me a glass of water' },
   { tulu:'Vanas bhaari laikeyundu', en:'The food is very tasty' },
 ];

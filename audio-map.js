@@ -1,11 +1,11 @@
 /* ===================================================================
    AUDIO MAP — which recording goes with which Tulu word.
-   Used by study.html, dictionary.html and unit1.html.
+   Used by study.html, dictionary.html, story.html and the unit pages.
 
    The recordings in audio/ are named after the English meaning
    (e.g. family-members/husband.m4a), so each Tulu term is listed here
    with its file. Keys must match the term exactly as written in the
-   word lists (vocab-data.js / unit1.js). Where the two lists spell a
+   word lists (vocab-data.js / unit1–5.js). Where the two lists spell a
    word differently, both spellings are listed.
 
    To add a recording: put the file in audio/<folder>/ and add a line.
@@ -115,6 +115,102 @@ const AUDIO_FILES = {
   'Gua':               'vegetables-and-fruits/guava.m4a',
   'Booruda':           'vegetables-and-fruits/watermelon.m4a',
   'Baajil':            'vegetables-and-fruits/beaten-rice-poha.m4a',
+
+  /* ---------- unit 2: greetings & register ---------- */
+  'Namaskara! Bale.':   'unit2/hello-welcome.m4a',
+  'Encha ullar?':       'unit2/how-are-you-formal.m4a',
+  'Yencha ullar?':      'unit2/how-are-you-formal.m4a',
+  'encha ulla?':        'unit2/how-are-you-informal.m4a',
+  'pudar enchine?':     'unit2/whats-your-name-formal.m4a',
+
+  /* ---------- unit 2: market words, sentences, questions ---------- */
+  'maNoli':                     'unit2/ivy-gourd.m4a',
+  'touthe':                     'unit2/cucumber.m4a',
+  'koththambari':               'unit2/coriander.m4a',
+  'moolangi':                   'unit2/radish.m4a',
+  'yAn pOpae':                  'unit2/i-go.m4a',
+  'Aye pOpe':                   'unit2/he-goes.m4a',
+  'mOlu pOpal':                 'unit2/she-goes.m4a',
+  'yAn sAleg pOpae':            'unit2/i-go-to-school.m4a',
+  'enkulu dinola pEpar Oduva':  'unit2/we-read-the-newspaper-daily.m4a',
+  'nekk Eth?':                  'unit2/how-much-is-this.m4a',
+  'vaNas aanDa?':               'unit2/had-your-lunch.m4a',
+  'att / ata':                  'unit2/no-statement.m4a',
+  'ijji / ijja':                'unit2/no-existence.m4a',
+  'undu dAde?':                 'unit2/what-is-this.m4a',
+  'Ir dUra pOvondullar?':       'unit2/where-are-you-going.m4a',
+  'gaNTae EtAND?':              'unit2/what-time-is-it.m4a',
+
+  /* ---------- unit 4: rituals ---------- */
+  'daiva':        'unit4/deity.m4a',
+  'bhoota':       'unit4/spirit-deity.m4a',
+  'sthana':       'unit4/shrine.m4a',
+  'paddana':      'unit4/oral-folk-epic.m4a',
+  'naga kallu':   'unit4/serpent-stone.m4a',
+  'naga bana':    'unit4/sacred-serpent-stone.m4a',
+  'nagamandala':  'unit4/serpent-worship-ritual.m4a',
+
+  /* ---------- unit 4: festivals & food ---------- */
+  'Bisu Parba':   'unit4/tulu-new-year.m4a',
+  'bisu kanni':   'unit4/auspicious-new-year-arrangement.m4a',
+  'Aati':         'unit4/monsoon-month-in-the-tulu-calendar.m4a',
+  'Aati Kalenja': 'unit4/traditional-anti-spirit-dance.m4a',
+  'pili':         'unit4/tiger.m4a',
+  'nalike':       'unit4/dance.m4a',
+  'taase':        'unit4/percussion-drum.m4a',
+  'kori':         'unit4/chicken.m4a',
+  'rotti':        'unit4/rice-flatbread.m4a',
+
+  /* ---------- unit 4: Yakshagana stage ---------- */
+  'mela':         'unit4/yakshagana-troupe.m4a',
+  'himmela':      'unit4/background-musicians.m4a',
+  'mummela':      'unit4/foreground-dancers.m4a',
+  'Bhagavata':    'unit4/lead-singer.m4a',
+  'chende':       'unit4/cylindrical-percussion-drum.m4a',
+  'maddale':      'unit4/horizontal-hand-drum.m4a',
+  'prasanga':     'unit4/yakshagana-story.m4a',
+
+  /* ---------- unit 5: directions & places ---------- */
+  'munde':          'unit5/ahead.m4a',
+  'pira':           'unit5/behind.m4a',
+  'tenta':          'unit5/left.m4a',
+  'balatha':        'unit5/right.m4a',
+  'kadal':          'unit5/sea.m4a',
+  'ooru':           'unit5/village.m4a',
+  'angadi':         'unit5/shop.m4a',
+  'rasta':          'unit5/road.m4a',
+  'Kudlag pova':    'unit5/lets-go-to-mangaluru.m4a',
+  'Munde nilpisi':  'unit5/stop-up-ahead.m4a',
+
+  /* ---------- unit 5: days, times, weather ---------- */
+  'Aitara':   'unit5/sunday.m4a',
+  'Somara':   'unit5/monday.m4a',
+  'Angare':   'unit5/tuesday.m4a',
+  'Budara':   'unit5/wednesday.m4a',
+  'Gurvara':  'unit5/thursday.m4a',
+  'Sukrara':  'unit5/friday.m4a',
+  'Sanyara':  'unit5/saturday.m4a',
+  'kandele':  'unit5/morning.m4a',
+  'madhyana': 'unit5/afternoon.m4a',
+  'bayya':    'unit5/evening.m4a',
+  'raatri':   'unit5/night.m4a',
+  'barsa':    'unit5/rain.m4a',
+  'bisilu':   'unit5/sunlight.m4a',
+  'chali':    'unit5/cold.m4a',
+
+  /* ---------- unit 5: eating out & slang ---------- */
+  'Neer Dosa':               'unit5/neer-dosa.m4a',
+  'Kori Rotti':              'unit5/kori-roti.m4a',
+  'Bangude Pulimunchi':      'unit5/bangude-pulimunchi.m4a',
+  'Urpel Ari':               'unit5/urpel-ari.m4a',
+  'Onji glass neer korle':   'unit5/give-a-glass-of-water-please.m4a',
+  'Vanas bhaari laikeyundu': 'unit5/the-food-is-very-tasty.m4a',
+  'Maare':                   'unit5/dude.m4a',
+  'Khanditha':               'unit5/definitely.m4a',
+  'Bombaat':                 'unit5/awesome.m4a',
+  'Gottunda?':               'unit5/do-you-know.m4a',
+  'Andaa?':                  'unit5/is-it.m4a',
+  'Chindi':                  'unit5/superb.m4a',
 };
 
 /* Shorter spellings also find a recording: "appae" and "amma" both

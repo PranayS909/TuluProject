@@ -24,7 +24,7 @@
    gives its own `kn`.
 =================================================================== */
 
-const ENGINE = { unit:null, cur:0, done:[], furthest:0, quizScores:[] };
+const ENGINE = { onFirstShow:{}, unit:null, cur:0, done:[], furthest:0, quizScores:[] };
 
 document.addEventListener('DOMContentLoaded', () => {
   if (window.UNIT) startUnit(window.UNIT);
@@ -230,6 +230,9 @@ function showStep(i){
   document.querySelectorAll('#stage > .u1-ex').forEach(sec => {
     sec.hidden = Number(sec.dataset.ex) !== i;
   });
+  // steps that talk (dialogues) begin when they're first seen, not on page load
+  const begin = ENGINE.onFirstShow[i];
+  if (begin){ delete ENGINE.onFirstShow[i]; begin(); }
   renderProgress();
   document.getElementById('u1Nav').hidden = i === total;
   document.getElementById('prevBtn').disabled = i === 0;
@@ -688,13 +691,28 @@ RENDERERS.dialogue = (body, step, i) => {
   if (step.note) body.appendChild(el('p', 'u1-ex-note', step.note));
   const who = step.speaker || 'Them';
   let n = 0;
+  let spoken = null; // recording of the latest line, if it has one
 
   function bubble(side, tulu, en){
     const b = el('div', `chat-bubble chat-bubble--${side}`);
     b.innerHTML = `<span class="chat-who">${side === 'them' ? esc(who) : 'You'}</span><span class="chat-tulu"></span><span class="chat-en">${esc(en)}</span>`;
     setTulu(b.querySelector('.chat-tulu'), tulu);
     chat.appendChild(b);
-    hear(tulu);
+    spoken = hear(tulu) ? currentClip : null;
+  }
+
+  // Move on after a short pause. If the other person speaks next, let the
+  // current recording finish first, because a new clip stops the old one.
+  function nextAfter(ms){
+    const clip = spoken;
+    setTimeout(() => {
+      const line = step.lines[n];
+      if (!clip || clip.paused || !line || line.who !== 'them') return next();
+      let moved = false;
+      const go = () => { if (!moved){ moved = true; next(); } };
+      ['ended', 'pause', 'error'].forEach(ev => clip.addEventListener(ev, go));
+      setTimeout(go, 6000); // in case the recording stalls
+    }, ms);
   }
 
   function next(){
@@ -709,7 +727,7 @@ RENDERERS.dialogue = (body, step, i) => {
     if (line.who === 'them'){
       bubble('them', line.tulu, line.en);
       n++;
-      setTimeout(next, 900);
+      nextAfter(900);
       return;
     }
     choices.appendChild(el('p', 'chat-goal', esc(line.goal)));
@@ -720,11 +738,12 @@ RENDERERS.dialogue = (body, step, i) => {
       setTulu(btn.querySelector('.chat-tulu'), opt.tulu);
       btn.addEventListener('click', () => {
         if (opt.correct){
+          choices.querySelectorAll('.chat-option').forEach(b => { b.disabled = true; });
           fb.textContent = '';
           fb.className = 'quiz-feedback';
           bubble('you', opt.tulu, opt.en);
           n++;
-          setTimeout(next, 700);
+          nextAfter(700);
         } else {
           btn.classList.add('is-wrong');
           btn.disabled = true;
@@ -735,7 +754,7 @@ RENDERERS.dialogue = (body, step, i) => {
       choices.appendChild(btn);
     });
   }
-  next();
+  ENGINE.onFirstShow[i] = next;
 };
 
 /* ----- sort: put each phrase into the right group ----- */
