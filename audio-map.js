@@ -171,16 +171,16 @@ const AUDIO_FILES = {
   'prasanga':     'unit4/yakshagana-story.m4a',
 
   /* ---------- unit 5: directions & places ---------- */
-  'munde':          'unit5/ahead.m4a',
+  'edoru':          'unit5/ahead.m4a',
   'pira':           'unit5/behind.m4a',
   'tenta':          'unit5/left.m4a',
   'balatha':        'unit5/right.m4a',
   'kadal':          'unit5/sea.m4a',
   'ooru':           'unit5/village.m4a',
   'angadi':         'unit5/shop.m4a',
-  'rasta':          'unit5/road.m4a',
+  'maarga':          'unit5/road.m4a',
   'Kudlag pova':    'unit5/lets-go-to-mangaluru.m4a',
-  'Munde nilpisi':  'unit5/stop-up-ahead.m4a',
+  'edoru nilpisi':  'unit5/stop-up-ahead.m4a',
 
   /* ---------- unit 5: days, times, weather ---------- */
   'Aitara':   'unit5/sunday.m4a',

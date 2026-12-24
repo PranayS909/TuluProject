@@ -11,14 +11,14 @@
 =================================================================== */
 
 const DIRECTIONS = [
-  { tulu:'munde', en:'forward / straight on' },
+  { tulu:'edoru', en:'forward / straight on' },
   { tulu:'pira', en:'back' },
   { tulu:'tenta', en:'left' },
   { tulu:'balatha', en:'right' },
   { tulu:'kadal', en:'sea / beach' },
   { tulu:'ooru', en:'town / village' },
   { tulu:'angadi', en:'shop' },
-  { tulu:'rasta', en:'road' },
+  { tulu:'maarga', en:'road' },
 ];
 
 const AUTO_DIALOGUE = [
@@ -30,10 +30,10 @@ const AUTO_DIALOGUE = [
   { who:'you', goal:'Say you want to go to Mangaluru (Kudla).', options:[
     { tulu:'Kudlag pova', en:"Let's go to Mangaluru", correct:true },
     { tulu:'Kullule', en:'Please sit down' },
-    { tulu:'Munde nilpisi', en:'Stop up ahead' },
+    { tulu:'edoru nilpisi', en:'Stop up ahead' },
   ]},
   { who:'you', goal:'Nearly there. Ask the driver to stop just ahead.', options:[
-    { tulu:'Munde nilpisi', en:'Stop up ahead', correct:true },
+    { tulu:'edoru nilpisi', en:'Stop up ahead', correct:true },
     { tulu:'Ulai bale', en:'Come in' },
   ]},
   { who:'you', goal:'Thank the driver.', options:[
@@ -106,10 +106,10 @@ const SLANG = [
 ];
 
 const QUIZ = [
-  { prompt:'What does "munde" mean?', answer:'forward / straight on', choices:['forward / straight on', 'back', 'left', 'road'] },
+  { prompt:'What does "edoru" mean?', answer:'forward / straight on', choices:['forward / straight on', 'back', 'left', 'road'] },
   { prompt:'How do you say "Monday"?', answer:'Somara', choices:['Somara', 'Aitara', 'Budara', 'Sanyara'] },
   { prompt:'What does "barsa" mean?', answer:'rain', choices:['rain', 'cold', 'night', 'sea'] },
-  { prompt:'Which phrase asks for water?', answer:'Onji glass neer korle', choices:['Onji glass neer korle', 'Vanas bhaari laikeyundu', 'Munde nilpisi', 'Kudlag pova'] },
+  { prompt:'Which phrase asks for water?', answer:'Onji glass neer korle', choices:['Onji glass neer korle', 'Vanas bhaari laikeyundu', 'edoru nilpisi', 'Kudlag pova'] },
   { prompt:'What does "kadal" mean?', answer:'sea / beach', choices:['sea / beach', 'shop', 'town / village', 'road'] },
   { prompt:'What does "kandele" mean?', answer:'morning', choices:['morning', 'evening', 'afternoon', 'night'] },
 ];
