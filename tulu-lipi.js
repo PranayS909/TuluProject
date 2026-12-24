@@ -160,7 +160,7 @@ function glyphFont(){
   return `220px ${stack}`;
 }
 
-function drawGlyph(ctx, color, outline){
+function drawGlyph(ctx, color){
   const { width:w, height:h } = ctx.canvas;
   ctx.save();
   ctx.font = glyphFont();
@@ -168,12 +168,6 @@ function drawGlyph(ctx, color, outline){
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;
   ctx.fillText(LIPI_ALL_LETTERS[traceIndex].tg, w / 2, h / 2 + 10);
-  if (outline){
-    ctx.strokeStyle = color;
-    ctx.lineWidth = outline;
-    ctx.lineJoin = 'round';
-    ctx.strokeText(LIPI_ALL_LETTERS[traceIndex].tg, w / 2, h / 2 + 10);
-  }
   ctx.restore();
 }
 
@@ -225,14 +219,15 @@ function scoreTrace(){
   if (!strokes.length){ setStars('Draw over the letter first.'); return; }
 
   const glyph = maskFrom(ctx => drawGlyph(ctx, '#000'));
-  const glyphNear = maskFrom(ctx => drawGlyph(ctx, '#000', 22));
   const ink = maskFrom(ctx => drawStrokes(ctx, '#000', 22));
   const inkThin = maskFrom(ctx => drawStrokes(ctx, '#000', 14));
 
+  // Accuracy counts only ink that lands on the letter itself (no margin),
+  // so scribbling around the letter no longer scores.
   let glyphPx = 0, covered = 0, inkPx = 0, onTarget = 0;
   for (let i = 0; i < glyph.length; i++){
     if (glyph[i]){ glyphPx++; if (ink[i]) covered++; }
-    if (inkThin[i]){ inkPx++; if (glyphNear[i]) onTarget++; }
+    if (inkThin[i]){ inkPx++; if (glyph[i]) onTarget++; }
   }
   if (!glyphPx){ setStars('This letter needs a Tulu Lipi font to trace.'); return; }
 
