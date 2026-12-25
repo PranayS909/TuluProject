@@ -168,9 +168,58 @@ const KIND_LABEL = {
   sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read',
 };
 
+/* ---------------------------------------------------------------
+   SAVED PROGRESS — each unit remembers, on this device, which steps
+   are done, where the learner was, and the XP shown. Coming back opens
+   the unit at that step (a half-played game starts that game afresh).
+   Once a unit has been finished, every step stays open to revisit.
+--------------------------------------------------------------- */
+const progressKey = (unit) => `tuluUnitProgress:${unit.key}`;
+
+function loadProgress(unit){
+  try {
+    const s = JSON.parse(localStorage.getItem(progressKey(unit)));
+    // ignore saves from an older version of the unit with different steps
+    if (!s || !Array.isArray(s.done) || s.done.length !== unit.steps.length) return null;
+    return s;
+  } catch (e){ return null; }
+}
+
+function saveProgress(){
+  try {
+    localStorage.setItem(progressKey(ENGINE.unit), JSON.stringify({
+      cur: ENGINE.cur, done: ENGINE.done, furthest: ENGINE.furthest,
+      xp: ENGINE.xp || 0, quizScores: ENGINE.quizScores, completed: !!ENGINE.completed,
+    }));
+  } catch (e){ /* private mode: progress lasts only for this visit */ }
+}
+
+// Start the unit again from step 1. A finished unit stays finished
+// (every step still open); an unfinished one is cleared completely.
+function restartUnit(){
+  if (ENGINE.completed){ ENGINE.cur = 0; saveProgress(); }
+  else { try { localStorage.removeItem(progressKey(ENGINE.unit)); } catch (e){ /* ignore */ } }
+  location.reload();
+}
+
 function startUnit(unit){
   ENGINE.unit = unit;
   ENGINE.done = unit.steps.map(() => false);
+
+  const saved = loadProgress(unit);
+  ENGINE.completed = !!((saved && saved.completed)
+    || (typeof TuluProgress !== 'undefined' && TuluProgress.localDone().includes(unit.key)));
+  if (saved){
+    ENGINE.done = saved.done.slice();
+    ENGINE.cur = Math.min(saved.cur || 0, unit.steps.length);
+    ENGINE.furthest = saved.furthest || 0;
+    ENGINE.xp = saved.xp || 0;
+    ENGINE.quizScores = saved.quizScores || [];
+  }
+  if (ENGINE.completed){
+    ENGINE.done = unit.steps.map(() => true);
+    ENGINE.furthest = unit.steps.length;
+  }
 
   const notice = document.getElementById('draftNotice');
   if (notice) notice.hidden = !unit.draft;
@@ -210,6 +259,10 @@ function startUnit(unit){
     <h2>${esc(unit.title)} complete.</h2>
     <p id="doneSummary">Nice work, you finished every step.</p>
     <p class="save-msg" id="saveMsg" aria-live="polite"></p>
+    <div class="revisit" id="revisit" hidden>
+      <p class="revisit-title">Revisit any exercise</p>
+      <div class="revisit-grid" id="revisitGrid"></div>
+    </div>
     <div class="u1-done-actions">
       <button class="btn btn-lg" type="button" id="replayBtn">Play the unit again</button>
       ${unit.next
@@ -218,27 +271,50 @@ function startUnit(unit){
     </div>
   `;
   stage.appendChild(done);
-  done.querySelector('#replayBtn').addEventListener('click', () => location.reload());
+  done.querySelector('#replayBtn').addEventListener('click', restartUnit);
 
   document.getElementById('stepCount').textContent = `${unit.steps.length} steps`;
   document.getElementById('prevBtn').addEventListener('click', () => goTo(ENGINE.cur - 1));
   document.getElementById('nextBtn').addEventListener('click', () => goTo(ENGINE.cur + 1));
 
+  // "Start over", shown once there's progress to throw away
+  const restart = el('button', 'progress-restart', ENGINE.completed ? 'Play from the start' : 'Start over');
+  restart.type = 'button';
+  restart.id = 'restartUnit';
+  restart.hidden = !(ENGINE.completed || ENGINE.furthest > 0);
+  restart.addEventListener('click', () => {
+    if (ENGINE.completed || confirm('Start this unit again from the beginning? Your progress in it will be cleared.')) restartUnit();
+  });
+  document.getElementById('stepCount').after(restart);
+
   initControls();
   xpCounter();
-  showStep(0);
+  document.getElementById('xpValue').textContent = ENGINE.xp || 0;
+
+  const resumed = !!saved && ENGINE.cur > 0;
+  showStep(ENGINE.cur, { resumed });
+  if (resumed && ENGINE.cur < unit.steps.length){
+    showToast(`Welcome back! Picking up at step ${ENGINE.cur + 1}: ${unit.steps[ENGINE.cur].title}.`);
+  }
+}
+
+// Steps the learner may jump to: anything, once the unit is finished;
+// otherwise any step already reached, plus the next one once this is done.
+function canReach(i){
+  if (ENGINE.completed) return true;
+  return i <= ENGINE.furthest || (i === ENGINE.cur + 1 && ENGINE.done[ENGINE.cur]);
 }
 
 function goTo(i){
   const last = ENGINE.unit.steps.length; // index of the done screen
   if (i < 0 || i > last) return;
-  if (i > ENGINE.cur && !ENGINE.done[ENGINE.cur]) return; // finish this step first
+  if (!canReach(i)) return; // finish this step first
   ENGINE.cur = i;
   showStep(i);
   window.scrollTo({ top: document.getElementById('stage').offsetTop - 120, behavior:'smooth' });
 }
 
-function showStep(i){
+function showStep(i, opts = {}){
   const total = ENGINE.unit.steps.length;
   ENGINE.furthest = Math.max(ENGINE.furthest, i);
   document.querySelectorAll('#stage > .u1-ex').forEach(sec => {
@@ -253,7 +329,10 @@ function showStep(i){
   const next = document.getElementById('nextBtn');
   next.disabled = i < total && !ENGINE.done[i];
   next.textContent = i === total - 1 ? 'Finish →' : 'Next →';
-  if (i === total) finishUnit();
+  const restart = document.getElementById('restartUnit');
+  if (restart && i > 0) restart.hidden = false;
+  saveProgress();
+  if (i === total) finishUnit(opts.resumed);
 }
 
 function markComplete(i){
@@ -262,6 +341,7 @@ function markComplete(i){
   renderProgress();
   if (ENGINE.cur === i) document.getElementById('nextBtn').disabled = false;
   if (first && isGraded(ENGINE.unit.steps[i])) awardXP(i);
+  saveProgress();
 }
 
 /* ---------------------------------------------------------------
@@ -355,17 +435,55 @@ function renderProgress(){
   const wrap = document.getElementById('u1Progress');
   const total = ENGINE.unit.steps.length;
   wrap.innerHTML = '';
+  wrap.removeAttribute('aria-hidden');
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'Steps in this unit');
+  // each bar is a button: jump to any step you've reached (or any step,
+  // once the unit is finished)
   for (let i = 0; i < total; i++){
-    const bar = el('span', 'u1-dot');
-    if (ENGINE.done[i] && i <= ENGINE.furthest) bar.classList.add('is-done');
-    if (i === ENGINE.cur) bar.classList.add('is-current');
+    const step = ENGINE.unit.steps[i];
+    const bar = el('button', 'u1-dot');
+    bar.type = 'button';
+    const done = ENGINE.done[i] && i <= ENGINE.furthest;
+    if (done) bar.classList.add('is-done');
+    if (i === ENGINE.cur){ bar.classList.add('is-current'); bar.setAttribute('aria-current', 'step'); }
+    const reach = i !== ENGINE.cur && canReach(i);
+    bar.disabled = i !== ENGINE.cur && !reach;
+    if (reach) bar.classList.add('is-reachable');
+    bar.title = `${i + 1}. ${step.title}`;
+    bar.setAttribute('aria-label', `Step ${i + 1}: ${step.title}${done ? ', done' : ''}`);
+    bar.addEventListener('click', () => { if (i !== ENGINE.cur) goTo(i); });
     wrap.appendChild(bar);
   }
   document.getElementById('stepCaption').textContent =
     ENGINE.cur < total ? `Step ${ENGINE.cur + 1} of ${total}` : 'All steps done';
 }
 
-async function finishUnit(){
+// Fills the "Revisit any exercise" list on the done screen.
+function renderRevisit(){
+  const grid = document.getElementById('revisitGrid');
+  grid.innerHTML = '';
+  ENGINE.unit.steps.forEach((step, i) => {
+    const b = el('button', 'revisit-step');
+    b.type = 'button';
+    b.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><span class="revisit-kind">${esc(step.kind || KIND_LABEL[step.type] || 'Game')}</span><span class="revisit-name">${esc(step.title)}</span>`;
+    b.addEventListener('click', () => goTo(i));
+    grid.appendChild(b);
+  });
+  document.getElementById('revisit').hidden = false;
+}
+
+// resumed: the learner reopened a unit they'd already finished, so
+// show the done screen without saving the completion again.
+async function finishUnit(resumed){
+  const firstFinish = !ENGINE.completed;
+  ENGINE.completed = true;
+  saveProgress();
+  renderProgress();
+  renderRevisit();
+  const restart = document.getElementById('restartUnit');
+  if (restart){ restart.textContent = 'Play from the start'; restart.hidden = false; }
+
   const scores = ENGINE.quizScores.filter(Boolean);
   if (scores.length){
     const got = scores.reduce((s, q) => s + q.score, 0);
@@ -374,6 +492,10 @@ async function finishUnit(){
       `Nice work. You got ${got} of ${of} answers right across the unit's quizzes and finished every step.`;
   }
   const msg = document.getElementById('saveMsg');
+  if (resumed && !firstFinish){
+    msg.textContent = "You've finished this unit. Jump back into any exercise below, or play it again from the start.";
+    return;
+  }
   if (typeof TuluProgress === 'undefined'){ msg.textContent = ''; return; }
   msg.textContent = 'Saving your progress…';
   const res = await TuluProgress.completeUnit(ENGINE.unit.key);

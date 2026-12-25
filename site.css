@@ -45,7 +45,7 @@
        --hero-image: url("images/hero.jpg");
      Until then each slot falls back to a painted-sky gradient.
   --------------------------------------------------------------- */
-  --hero-image: none;
+  --hero-image: url("images/hero.jpg");
   --scene-image: none;
   --tools-image: none;
   --auth-image: none;
@@ -433,7 +433,7 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
   content:""; position:absolute; inset:0;
   background:
     radial-gradient(60% 50% at 78% 22%, rgba(255,255,255,.14), transparent 70%),
-    linear-gradient(180deg, rgba(31,31,41,.15) 0%, rgba(31,31,41,0) 40%, rgba(31,31,41,.45) 100%);
+    linear-gradient(180deg, rgba(31,31,41,.45) 0%, rgba(31,31,41,.1) 30%, rgba(31,31,41,.15) 60%, rgba(31,31,41,.6) 100%);
 }
 .hero-mark{
   position:absolute; z-index:-1; right:clamp(-20px, 2vw, 48px); top:calc(var(--nav-h) + 24px);
@@ -472,6 +472,8 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 /* ---------- intro ---------- */
 .intro-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:48px 80px; align-items:start; }
 .intro-statement{ font-size:clamp(26px, 3.2vw, 38px); line-height:1.25; letter-spacing:-0.02em; color:var(--text-strong); }
+.intro-picture{ margin-top:clamp(28px, 4vw, 44px); }
+.intro-picture img{ width:100%; height:auto; display:block; }
 .intro-statement em{ font-style:italic; }
 .steps{ display:flex; flex-direction:column; }
 .step{ display:grid; grid-template-columns:40px 1fr; gap:4px 12px; padding:20px 0; border-top:1px solid var(--line); }
@@ -600,10 +602,19 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
   content:""; position:absolute; inset:0; z-index:-1;
   background:radial-gradient(70% 80% at 85% 10%, rgba(255,255,255,.16), transparent 60%);
 }
-.scene-grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px 64px; align-items:center; }
+.scene-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,220px); gap:32px 48px; align-items:center; }
+@media (max-width:1020px){ .scene-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .scene-picture{ grid-column:1 / -1; } }
 @media (max-width:820px){ .scene-grid{ grid-template-columns:1fr; } }
+/* the folded-hands illustration, in a white card so it sits well on the blue */
+.scene-picture{
+  justify-self:center; width:100%; max-width:220px; margin:0;
+  padding:12px; border-radius:var(--radius-2xl);
+  background:#fff; box-shadow:0 18px 40px -18px rgba(0,0,0,.45);
+  transform:rotate(2deg);
+}
+.scene-picture img{ width:100%; height:auto; display:block; border-radius:var(--radius-lg); }
 .scene .eyebrow{ color:rgba(255,255,255,.8); margin-bottom:18px; }
-.scene-word{ font-family:var(--font-kn-serif); font-size:clamp(56px, 9vw, 112px); line-height:1.05; color:#fff; }
+.scene-word{ font-family:var(--font-kn-serif); font-size:clamp(52px, 6vw, 84px); line-height:1.05; color:#fff; }
 .scene-rom{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-style:italic; font-size:clamp(22px, 2.6vw, 30px); color:rgba(255,255,255,.9); margin-top:8px; }
 .scene-copy{ font-size:17px; line-height:1.65; color:rgba(255,255,255,.88); }
 .scene-copy strong{ color:#fff; font-weight:600; }
@@ -676,6 +687,8 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 .board-grid{ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:48px 80px; align-items:start; }
 @media (max-width:900px){ .board-grid{ grid-template-columns:1fr; } }
 .board-copy .lede{ margin:20px 0 28px; }
+.board-picture{ margin:clamp(28px, 4vw, 40px) 0 0; max-width:460px; }
+.board-picture img{ width:100%; height:auto; display:block; }
 .board{ padding:8px 24px 16px; }
 .board-tabs{ display:flex; gap:4px; padding:12px 0 8px; border-bottom:1px solid var(--line); }
 .seg{

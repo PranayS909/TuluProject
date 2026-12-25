@@ -398,3 +398,48 @@
   100%{ transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.2); opacity:0; }
 }
 @media (max-width:640px){ .xp-total{ margin-left:0; } }
+
+/* ===================================================================
+   RESUME & REVISIT — clickable progress bars, start over, revisit list
+=================================================================== */
+/* each bar is now a button; the thin line is drawn by ::after so the
+   tap target can be taller than the line */
+.u1-dot{
+  position:relative; height:18px; padding:0; border:0; border-radius:0;
+  background:none !important; cursor:default;
+}
+.u1-dot::after{
+  content:""; position:absolute; left:0; right:0; top:6px; height:6px; border-radius:6px;
+  background:var(--line); transition:background .2s, transform .2s;
+}
+.u1-dot.is-done::after{ background:var(--accent); }
+.u1-dot.is-current::after{ background:var(--color-dusk); }
+.u1-dot.is-reachable{ cursor:pointer; }
+.u1-dot.is-reachable:hover::after{ transform:scaleY(1.6); background:var(--accent-ink); }
+.u1-dot:disabled{ opacity:1; cursor:not-allowed; }
+.u1-dot:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+.progress-caption{ align-items:center; gap:12px; }
+.progress-caption > span:first-child{ margin-right:auto; }
+.progress-restart{
+  padding:0;
+  font-size:13px; font-weight:500; color:var(--accent-ink);
+  text-decoration:underline; text-underline-offset:3px;
+}
+.progress-restart:hover{ color:var(--text-strong); }
+
+/* done screen: revisit any exercise */
+.revisit{ margin:8px auto 28px; max-width:640px; text-align:left; }
+.revisit-title{ font-size:13px; font-weight:500; color:var(--text-muted); margin-bottom:10px; text-align:center; }
+.revisit-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+@media (max-width:520px){ .revisit-grid{ grid-template-columns:1fr; } }
+.revisit-step{
+  display:grid; grid-template-columns:30px minmax(0,1fr); gap:0 10px; align-items:baseline;
+  padding:12px 14px; border-radius:var(--radius-lg); text-align:left;
+  background:var(--surface); border:1px solid var(--line);
+  transition:border-color .2s, background .2s;
+}
+.revisit-step:hover{ border-color:var(--accent); background:var(--accent-wash); }
+.revisit-step .num{ grid-row:span 2; font-size:14px; }
+.revisit-kind{ font-size:11.5px; font-weight:500; color:var(--text-muted); }
+.revisit-name{ font-size:15px; font-weight:500; color:var(--text-strong); line-height:1.3; }
