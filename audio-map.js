@@ -29,6 +29,15 @@ const AUDIO_FILES = {
   'Ullara?':            'greetings/are-you-there.m4a',
   'Saavu':              'greetings/greetings-bowing-to-you.m4a',
 
+  /* recorded for unit 1 (also used by the study page and dictionary) */
+  'Yencha ullar?':          'unit1/how-are-you.m4a',
+  'Yaan usar ulle':         'unit1/i-am-fine.m4a',
+  'Erena pudar enchina?':   'unit1/what-is-your-name.m4a',
+  'Yenna pudar…':           'unit1/my-name-is.m4a',
+  'Solmelu':                'unit1/thank-you.m4a',
+  'Barpe':                  'unit1/goodbye.m4a',
+  'vanas aanda?':           'unit1/did-you-have-food.m4a',
+
   /* ---------- numbers ---------- */
   'onji':'numbers/onji.m4a', 'raDD':'numbers/radd.m4a', 'mUji':'numbers/muji.m4a',
   'nAl':'numbers/nal.m4a', 'ain':'numbers/ain.m4a', 'Aji':'numbers/aji.m4a',
@@ -71,6 +80,7 @@ const AUDIO_FILES = {
   'kuTuma':                'family-members/family.m4a',
   'kuTumbadalli':          'family-members/relatives.m4a',
   'sisTer':                'family-members/friends.m4a',
+  'dOsti':                 'unit1/friend.m4a',
 
   /* ---------- market: grains & staples ---------- */
   'Ari':   'grains-and-staples/Raw rice.m4a',
@@ -119,7 +129,6 @@ const AUDIO_FILES = {
   /* ---------- unit 2: greetings & register ---------- */
   'Namaskara! Bale.':   'unit2/hello-welcome.m4a',
   'Encha ullar?':       'unit2/how-are-you-formal.m4a',
-  'Yencha ullar?':      'unit2/how-are-you-formal.m4a',
   'encha ulla?':        'unit2/how-are-you-informal.m4a',
   'pudar enchine?':     'unit2/whats-your-name-formal.m4a',
 
@@ -140,6 +149,13 @@ const AUDIO_FILES = {
   'undu dAde?':                 'unit2/what-is-this.m4a',
   'Ir dUra pOvondullar?':       'unit2/where-are-you-going.m4a',
   'gaNTae EtAND?':              'unit2/what-time-is-it.m4a',
+
+  /* ---------- unit 3: proverbs ---------- */
+  'Dudde doddappa':                               'proverbs/money-is-everything-in-the-real-world.m4a',
+  'Haasige ittinathu kaaru pudpavodu.':           'proverbs/live-within-your-means.m4a',
+  'Idi murkundala munku mitthe!':                 'proverbs/though-beaten-he-still-argues.m4a',
+  'Jana marla jaatre marla?':                     'proverbs/people-behave-unreasonably-when-they-are-in-a-large-crowd.m4a',
+  'Mara puttinalpane, naramani poyinalpane':      'proverbs/a-tree-stays-where-it-was-grown.m4a',
 
   /* ---------- unit 4: rituals ---------- */
   'daiva':        'unit4/deity.m4a',

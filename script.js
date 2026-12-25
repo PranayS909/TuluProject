@@ -247,9 +247,9 @@ const ROADMAP_UNITS = [
       { type:'lesson', title:'Signboards & menus', status:'open',
         desc:'Read the kinds of signs you see around Mangaluru and Udupi.',
         items:['Hotel & bus stand','Place names','Shops'] },
-      { type:'chest', title:'Bonus: Proverbs & passages', status:'locked',
-        desc:'Tulu proverbs and short reading passages, once a Tulu speaker has chosen and translated them.',
-        items:['Proverbs with word-by-word meanings','Short reading passages'] },
+      { type:'chest', title:'Bonus: Proverbs', status:'open',
+        desc:'Five Tulu proverbs, with what they say word for word and what they really mean.',
+        items:['Proverbs with word-for-word meanings','Meaning quiz'] },
     ]
   },
   {

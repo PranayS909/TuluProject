@@ -22,7 +22,7 @@ const STUDY_SECTIONS = [
         { tulu:'Ulai bale', en:'Come in (polite / formal)' },
         { tulu:'Ulai bola', en:'Come in (casual / informal)' },
         { tulu:'Kullule', en:'Please sit down' },
-        { tulu:'Oona aanda?', en:'Did you have food?' },
+        { tulu:'vanas aanda?', en:'Did you have food?' },
         { tulu:'Cha aanda?', en:'Did you have tea / coffee?' },
         { tulu:'Namaskara', en:'Hello / Greetings' },
         { tulu:'Bale', en:'Come / Welcome' },

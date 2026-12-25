@@ -108,3 +108,7 @@
 .story-check{ margin-top:24px; }
 .story-check .card{ padding:clamp(24px, 4vw, 40px); }
 .story-check h2{ font-size:28px; letter-spacing:-0.02em; margin-bottom:20px; text-align:center; }
+
+/* opening illustration */
+.story-picture{ margin:0 auto 28px; max-width:440px; }
+.story-picture img{ width:100%; height:auto; display:block; }

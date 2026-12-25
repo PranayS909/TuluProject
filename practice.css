@@ -313,3 +313,18 @@
 .video-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 .video-credit{ margin-top:12px; font-size:13.5px; color:var(--text-muted); }
 .video-credit a{ color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
+
+/* proverbs (unit-engine.js "proverbs" step) */
+.proverb-list{ display:flex; flex-direction:column; gap:12px; }
+.proverb{
+  display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:4px 12px;
+  padding:20px 22px; border-radius:var(--radius-xl);
+  background:var(--wash); border:1px solid var(--line);
+}
+.proverb .num{ grid-row:span 3; padding-top:4px; }
+.proverb-tulu{ grid-column:2; }
+.proverb-line{ grid-column:2 / -1; }
+.proverb .play{ --size:44px; grid-column:3; grid-row:1; align-self:start; }
+.proverb-tulu{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:clamp(20px, 2.2vw, 23px); line-height:1.35; letter-spacing:-0.01em; color:var(--text-strong); margin-bottom:6px; }
+.proverb-line{ font-size:15px; line-height:1.55; color:var(--text); }
+.proverb-label{ display:block; font-size:12px; font-weight:500; color:var(--text-muted); margin-top:4px; }

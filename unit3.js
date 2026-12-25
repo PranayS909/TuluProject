@@ -37,6 +37,34 @@ const SIGNBOARDS = [
   { kn:'ಉಡುಪಿ', rom:'uḍupi', en:'Udupi' },
 ];
 
+// Five proverbs, drawn at random from a list of 30 supplied for the
+// course (four with crude or adult themes were left out of the draw).
+const PROVERBS = [
+  { tulu:'Dudde doddappa',
+    literal:'Money is the godfather.',
+    meaning:'Money is everything in the real world.' },
+  { tulu:'Haasige ittinathu kaaru pudpavodu.',
+    literal:'Stretch your legs as much as the bed.',
+    meaning:'Live within your means.' },
+  { tulu:'Idi murkundala munku mitthe!',
+    literal:'Though he drowned completely, his nose is still above the water.',
+    meaning:'Though beaten, he still argues.' },
+  { tulu:'Jana marla jaatre marla?',
+    literal:'Are the people foolish, or is the crowd foolish?',
+    meaning:'People behave unreasonably when they are in a large crowd.' },
+  { tulu:'Mara puttinalpane, naramani poyinalpane',
+    meaning:'A tree stays where it was grown, but a person can do well wherever they go.' },
+];
+
+// "What does this proverb mean?" — the other proverbs' meanings are the wrong answers.
+function proverbQuestions(list){
+  return list.map(p => ({
+    prompt:`What does "${p.tulu}" mean?`,
+    answer:p.meaning,
+    choices:[p.meaning, ...list.filter(x => x !== p).map(x => x.meaning).slice(0, 3)],
+  }));
+}
+
 // "Which letter makes this sound?" — built from the letter tables.
 function letterQuestions(letters, count){
   return shuffle(letters).slice(0, count).map(answer => ({
@@ -64,6 +92,8 @@ window.UNIT = {
     { type:'quiz', title:'Find the letter', desc:'Now the other way round: hear the sound in your head, then find the letter.', questions:letterQuestions([...KN_VOWELS, ...KN_CONSONANTS], 8) },
     { type:'read', title:'Words you already know', desc:'These are words from Units 1 and 2, now in Kannada script. First pick how it sounds, then what it means.', items:KNOWN_WORDS },
     { type:'read', title:'Reading signboards', desc:'Signs and menus across Tulu Nadu are mostly in Kannada script. Can you read these?', items:SIGNBOARDS,
-      note:'Coming later in this unit: Tulu proverbs and short reading passages. They need a Tulu speaker to choose and translate them properly.' },
+      note:'Coming later in this unit: short reading passages, once a Tulu speaker has chosen and translated them.' },
+    { type:'proverbs', kind:'Bonus', title:'Tulu proverbs', desc:'Five coastal sayings, with what they say word for word and what they really mean.', items:PROVERBS },
+    { type:'quiz', kind:'Bonus', title:'What does it mean?', desc:'Match each proverb to its meaning.', questions:proverbQuestions(PROVERBS) },
   ],
 };

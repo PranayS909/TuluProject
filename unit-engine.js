@@ -18,6 +18,7 @@
      alphabet  { letters:[{ kn, rom }] }                    letter chart
      letters   { letters:[{ kn, rom }], rounds? }           letter → sound quiz
      video     { youtube, start, end, videoTitle?, credit? }  YouTube clip
+     proverbs  { items:[{ tulu, literal?, meaning }] }      proverbs to read
 
    Any `tulu` text follows the learner's script choice (English letters,
    Kannada or Tulu Lipi). Kannada is auto-transliterated unless an item
@@ -71,6 +72,18 @@ function hear(term){
   if (!audioSrc(term)) return false;
   playTerm(term);
   return true;
+}
+
+// Runs fn after `ms`, or once the clip has finished if that's later,
+// so a recording isn't cut off or left playing over the next screen.
+function afterClip(clip, ms, fn){
+  setTimeout(() => {
+    if (!clip || clip.paused) return fn();
+    let moved = false;
+    const go = () => { if (!moved){ moved = true; fn(); } };
+    ['ended', 'pause', 'error'].forEach(ev => clip.addEventListener(ev, go));
+    setTimeout(go, 10000); // in case the recording stalls
+  }, ms);
 }
 
 /* ---------------------------------------------------------------
@@ -152,7 +165,7 @@ function initControls(){
 const KIND_LABEL = {
   learn:'Learn', alphabet:'Learn', quiz:'Quiz',
   match:'Game', drag:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
-  sort:'Game', read:'Read', letters:'Game', video:'Listen',
+  sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read',
 };
 
 function startUnit(unit){
@@ -169,7 +182,7 @@ function startUnit(unit){
   const stage = document.getElementById('stage');
   unit.steps.forEach((step, i) => {
     const kind = step.kind || KIND_LABEL[step.type] || 'Game';
-    const isGame = !['learn', 'alphabet', 'video'].includes(step.type);
+    const isGame = !['learn', 'alphabet', 'video', 'proverbs'].includes(step.type);
     const sec = el('section', 'u1-ex card');
     sec.dataset.ex = i;
     sec.hidden = true;
@@ -358,6 +371,33 @@ RENDERERS.video = (body, step, i) => {
   markComplete(i); // listening isn't graded
 };
 
+/* ----- proverbs: each saying with its word-for-word sense and meaning ----- */
+RENDERERS.proverbs = (body, step, i) => {
+  const list = el('div', 'proverb-list');
+  step.items.forEach((p, n) => {
+    const card = el('article', 'proverb');
+    card.innerHTML = `
+      <span class="num">${String(n + 1).padStart(2, '0')}</span>
+      <p class="proverb-tulu"></p>
+      ${p.literal ? `<p class="proverb-line"><span class="proverb-label">Word for word</span>${esc(p.literal)}</p>` : ''}
+      <p class="proverb-line"><span class="proverb-label">Meaning</span>${esc(p.meaning)}</p>
+      ${audioSrc(p.tulu) ? '<button type="button" class="play" aria-label="Hear this proverb"></button>' : ''}
+    `;
+    setTulu(card.querySelector('.proverb-tulu'), p.tulu, p.kn);
+    const play = card.querySelector('.play');
+    if (play) play.addEventListener('click', () => {
+      const clip = playTerm(p.tulu);
+      play.classList.add('is-playing');
+      ['ended', 'pause', 'error'].forEach(ev => clip.addEventListener(ev, () => play.classList.remove('is-playing')));
+    });
+    list.appendChild(card);
+  });
+  body.appendChild(list);
+  if (step.note) body.appendChild(el('p', 'lm-note', step.note));
+  body.appendChild(continueButton(i));
+  markComplete(i); // reading, not graded
+};
+
 /* ----- match: tap a Tulu chip, then its meaning ----- */
 RENDERERS.match = (body, step, i) => {
   const board = el('div', 'match-board');
@@ -530,7 +570,7 @@ RENDERERS.quiz = (body, step, i) => {
       btn.textContent = choice;
       btn.addEventListener('click', () => {
         wrap.querySelectorAll('.quiz-choice').forEach(b => { b.disabled = true; });
-        playTerm(quizAudioTerm(item));
+        const clip = playTerm(quizAudioTerm(item));
         const fb = card.querySelector('.quiz-feedback');
         if (choice === item.answer){
           score++;
@@ -543,7 +583,7 @@ RENDERERS.quiz = (body, step, i) => {
           fb.className = 'quiz-feedback is-wrong';
           wrap.querySelectorAll('.quiz-choice').forEach(b => { if (b.textContent === item.answer) b.classList.add('is-correct'); });
         }
-        setTimeout(() => { q++; render(); }, 1400);
+        afterClip(clip, 1400, () => { q++; render(); });
       });
       wrap.appendChild(btn);
     });
@@ -704,15 +744,9 @@ RENDERERS.dialogue = (body, step, i) => {
   // Move on after a short pause. If the other person speaks next, let the
   // current recording finish first, because a new clip stops the old one.
   function nextAfter(ms){
-    const clip = spoken;
-    setTimeout(() => {
-      const line = step.lines[n];
-      if (!clip || clip.paused || !line || line.who !== 'them') return next();
-      let moved = false;
-      const go = () => { if (!moved){ moved = true; next(); } };
-      ['ended', 'pause', 'error'].forEach(ev => clip.addEventListener(ev, go));
-      setTimeout(go, 6000); // in case the recording stalls
-    }, ms);
+    const line = step.lines[n];
+    if (line && line.who === 'them') afterClip(spoken, ms, next);
+    else setTimeout(next, ms);
   }
 
   function next(){
