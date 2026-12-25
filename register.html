@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sign in · Tulu · ತುಳು</title>
 <meta name="description" content="Create a free account to save your Tulu progress, earn XP and keep a daily streak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +51,7 @@
 
       <button type="button" class="btn btn-lg auth-google" id="googleBtn">Continue with Google</button>
 
-      <div class="auth-divider"><span>or use your email</span></div>
+      <div class="auth-divider" id="authDivider"><span>or use your email</span></div>
 
       <form class="auth-form" id="authForm" novalidate>
         <label class="auth-label" for="name" id="nameLabelWrap">
@@ -59,10 +62,11 @@
           Email
           <input class="auth-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
         </label>
-        <label class="auth-label" for="password">
+        <label class="auth-label" for="password" id="passwordLabelWrap">
           Password
           <input class="auth-input" type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
         </label>
+        <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
 
         <p class="auth-msg" id="authMsg" role="alert"></p>
 
@@ -74,6 +78,7 @@
         <button type="button" class="auth-link" id="switchBtn">Log in</button>
       </p>
       <p class="auth-fine">You don't need an account to learn. It just saves your XP and streak.</p>
+      <p class="auth-fine">By creating an account or signing in, you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
   </section>
 </main>
@@ -107,7 +112,7 @@
     </div>
     <div class="footer-bottom">
       <p>Free to learn without an account. Sign in only if you want your progress saved.</p>
-      <p>Free to use, no sign-up needed.</p>
+      <p class="footer-legal"><a href="privacy.html">Privacy Policy</a><span aria-hidden="true"> · </span><a href="terms.html">Terms of Service</a><span aria-hidden="true"> · </span>Free to use, no sign-up needed.</p>
     </div>
   </div>
 </footer>

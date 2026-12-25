@@ -18,6 +18,9 @@ supabaseClient.auth.onAuthStateChange(() => {
 
 // Where to send users after a successful login/signup.
 const REDIRECT_AFTER_AUTH = new URL("dashboard.html", window.location.href).toString();
+// Where the "reset your password" email link lands. This URL must be in
+// Supabase -> Authentication -> URL Configuration -> Redirect URLs.
+const RESET_PASSWORD_PAGE = new URL("reset-password.html", window.location.href).toString();
 
 const form = document.getElementById("authForm");
 const nameInput = document.getElementById("name");
@@ -30,8 +33,12 @@ const switchBtn = document.getElementById("switchBtn");
 const switchText = document.getElementById("switchText");
 const authTitle = document.getElementById("authTitle");
 const authSub = document.getElementById("authSub");
+const forgotBtn = document.getElementById("forgotBtn");
+const authDivider = document.getElementById("authDivider");
 
-let mode = "signup"; // "signup" | "login"
+let mode = "signup"; // "signup" | "login" | "reset"
+
+const SUBMIT_LABEL = { signup: "Create account", login: "Log in", reset: "Send reset link" };
 
 function showMessage(text, type) {
   msgEl.textContent = text;
@@ -46,36 +53,51 @@ function clearMessage() {
 function setLoading(isLoading) {
   submitBtn.disabled = isLoading;
   googleBtn.disabled = isLoading;
-  submitBtn.textContent = isLoading
-    ? "Please wait…"
-    : mode === "signup"
-      ? "Create account"
-      : "Log in";
+  submitBtn.textContent = isLoading ? "Please wait…" : SUBMIT_LABEL[mode];
 }
 
 function setMode(nextMode) {
   mode = nextMode;
   clearMessage();
+  form.classList.toggle("is-login", mode === "login");
+  form.classList.toggle("is-reset", mode === "reset");
+  // Google sign-in has no password to reset, so hide it in reset mode
+  googleBtn.hidden = mode === "reset";
+  authDivider.hidden = mode === "reset";
+  // let password managers fill the saved password when logging in
+  passwordInput.autocomplete = mode === "login" ? "current-password" : "new-password";
+  submitBtn.textContent = SUBMIT_LABEL[mode];
+
   if (mode === "signup") {
-    form.classList.remove("is-login");
     authTitle.textContent = "Create your account";
     authSub.textContent = "Start your Tulu journey. It's free.";
-    submitBtn.textContent = "Create account";
     switchText.textContent = "Already have an account?";
     switchBtn.textContent = "Log in";
-  } else {
-    form.classList.add("is-login");
+  } else if (mode === "login") {
     authTitle.textContent = "Welcome back";
     authSub.textContent = "Log in to keep your streak going.";
-    submitBtn.textContent = "Log in";
     switchText.textContent = "New here?";
     switchBtn.textContent = "Create an account";
+  } else {
+    authTitle.textContent = "Reset your password";
+    authSub.textContent = "Enter the email you signed up with and we'll send you a link to choose a new password.";
+    switchText.textContent = "Remembered it?";
+    switchBtn.textContent = "Back to log in";
   }
 }
 
 switchBtn.addEventListener("click", () => {
-  setMode(mode === "signup" ? "login" : "signup");
+  setMode(mode === "signup" ? "login" : mode === "login" ? "signup" : "login");
 });
+
+forgotBtn.addEventListener("click", () => {
+  setMode("reset");
+  emailInput.focus();
+});
+
+// reset-password.html links here with #forgot when a reset link has expired
+if (location.hash === "#forgot") setMode("reset");
+else if (location.hash === "#login") setMode("login");
 
 googleBtn.addEventListener("click", async () => {
   clearMessage();
@@ -95,6 +117,24 @@ form.addEventListener("submit", async (e) => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const name = nameInput.value.trim();
+
+  if (mode === "reset") {
+    if (!email) {
+      showMessage("Please enter your email.", "error");
+      return;
+    }
+    setLoading(true);
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: RESET_PASSWORD_PAGE });
+    setLoading(false);
+    if (error) {
+      showMessage(error.message, "error");
+      return;
+    }
+    // Same message whether or not the email has an account, so the form
+    // can't be used to find out who has signed up.
+    showMessage("If there's an account for that email, a reset link is on its way. Check your inbox (and spam folder).", "success");
+    return;
+  }
 
   if (!email || !password) {
     showMessage("Please fill in email and password.", "error");

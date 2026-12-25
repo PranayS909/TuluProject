@@ -75,6 +75,26 @@ Google") to a real backend that stores your users.
      wherever you serve the files from (whatever `index.html`'s URL
      is during local testing).
 
+## 5b. Turn on "Forgot password"
+
+The sign-in page has a **Forgot password?** link (in Log in mode). It
+emails a reset link that opens `reset-password.html`, where the learner
+picks a new password.
+
+1. **Authentication** → **URL Configuration** → **Redirect URLs**: add
+   the reset page for every address the site runs on, e.g.
+   `https://your-site.com/reset-password.html` and, while testing,
+   `http://127.0.0.1:5501/reset-password.html`. If it isn't listed,
+   Supabase ignores it and sends people to the Site URL instead.
+2. Optional: **Authentication** → **Emails** → **Reset Password** lets
+   you reword the email. Keep the `{{ .ConfirmationURL }}` link in it.
+3. Supabase's built-in email sender only sends a few emails per hour,
+   for testing. Before real learners use it, set up your own SMTP
+   provider under **Authentication** → **Emails** → **SMTP Settings**.
+4. Each link works only once and expires after a while (1 hour by
+   default). An old or used link shows "This link has expired" with a
+   button to request a new one.
+
 ## 6. Test it
 
 1. Serve the folder locally (e.g. `npx serve`, or the VS Code "Live
