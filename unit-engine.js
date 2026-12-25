@@ -182,7 +182,7 @@ function startUnit(unit){
   const stage = document.getElementById('stage');
   unit.steps.forEach((step, i) => {
     const kind = step.kind || KIND_LABEL[step.type] || 'Game';
-    const isGame = !['learn', 'alphabet', 'video', 'proverbs'].includes(step.type);
+    const isGame = isGraded(step);
     const sec = el('section', 'u1-ex card');
     sec.dataset.ex = i;
     sec.hidden = true;
@@ -225,6 +225,7 @@ function startUnit(unit){
   document.getElementById('nextBtn').addEventListener('click', () => goTo(ENGINE.cur + 1));
 
   initControls();
+  xpCounter();
   showStep(0);
 }
 
@@ -256,9 +257,98 @@ function showStep(i){
 }
 
 function markComplete(i){
+  const first = !ENGINE.done[i];
   ENGINE.done[i] = true;
   renderProgress();
   if (ENGINE.cur === i) document.getElementById('nextBtn').disabled = false;
+  if (first && isGraded(ENGINE.unit.steps[i])) awardXP(i);
+}
+
+/* ---------------------------------------------------------------
+   XP — each graded exercise shows its share of the unit's XP. The
+   shares add up to what complete_unit() awards on the server
+   (supabase-schema-progress.sql), so the animation never promises
+   more than the account actually gets. Keep these in step with it.
+--------------------------------------------------------------- */
+const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
+const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs'];
+const isGraded = (step) => !UNGRADED.includes(step.type);
+
+// XP for step i: the unit's total split evenly over its graded steps,
+// with any remainder going to the last one.
+function stepXP(i){
+  const graded = ENGINE.unit.steps.map((s, n) => isGraded(s) ? n : -1).filter(n => n >= 0);
+  const total = UNIT_XP[ENGINE.unit.key] || 0;
+  const each = Math.floor(total / graded.length);
+  return i === graded[graded.length - 1] ? total - each * (graded.length - 1) : each;
+}
+
+function xpCounter(){
+  let box = document.getElementById('xpTotal');
+  if (!box){
+    box = el('span', 'xp-total', '<b id="xpValue">0</b><span>XP</span>');
+    box.id = 'xpTotal';
+    box.setAttribute('aria-label', 'XP earned in this unit');
+    const tools = document.querySelector('.practice-tools');
+    (tools || document.querySelector('.practice-head')).appendChild(box);
+  }
+  return box;
+}
+
+function awardXP(i){
+  const amount = stepXP(i);
+  if (!amount) return;
+  ENGINE.xp = (ENGINE.xp || 0) + amount;
+  const target = ENGINE.xp;
+  const counter = xpCounter();
+  const sec = document.querySelector(`#stage > .u1-ex[data-ex="${i}"]`);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const bump = () => {
+    countUp(document.getElementById('xpValue'), target);
+    counter.classList.remove('is-bumped'); void counter.offsetWidth; counter.classList.add('is-bumped');
+  };
+  if (calm || !sec || !sec.getClientRects().length){ bump(); return; }
+
+  // 1. "+12 XP" bursts out of the finished exercise
+  const r = sec.getBoundingClientRect();
+  const pop = el('div', 'xp-pop', `<span class="xp-pop-ring" aria-hidden="true"></span><span class="xp-pop-text">+${amount}<small>XP</small></span>`);
+  pop.setAttribute('role', 'status');
+  pop.style.left = `${r.left + r.width / 2}px`;
+  pop.style.top = `${Math.max(120, Math.min(window.innerHeight - 120, r.top + Math.min(r.height, window.innerHeight) / 2))}px`;
+  // a ring of sparks: small dots flung outwards at even angles
+  for (let k = 0; k < 12; k++){
+    const spark = el('i', 'xp-spark');
+    spark.style.setProperty('--a', `${k * 30 + (k % 2 ? 8 : 0)}deg`);
+    spark.style.setProperty('--d', `${64 + (k % 3) * 18}px`);
+    pop.appendChild(spark);
+  }
+  document.body.appendChild(pop);
+
+  // 2. after a beat, it flies up into the XP counter, which ticks up
+  setTimeout(() => {
+    const c = counter.getBoundingClientRect();
+    const p = pop.getBoundingClientRect();
+    const dx = c.left + c.width / 2 - (p.left + p.width / 2);
+    const dy = c.top + c.height / 2 - (p.top + p.height / 2);
+    const fly = pop.animate([
+      { transform:'translate(-50%, -50%) scale(1)', opacity:1 },
+      { transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.35)`, opacity:.9 },
+    ], { duration:650, easing:'cubic-bezier(.5,0,.75,0)', fill:'forwards' });
+    fly.onfinish = () => { pop.remove(); bump(); };
+  }, 900);
+}
+
+// Ticks a number up to its new value.
+function countUp(node, to){
+  const from = Number(node.textContent) || 0;
+  const start = performance.now(), dur = 500;
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    node.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 function renderProgress(){

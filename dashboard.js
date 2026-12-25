@@ -39,7 +39,14 @@ document.addEventListener("DOMContentLoaded", init);
 async function init() {
   document.getElementById("logoutBtn").addEventListener("click", logout);
 
+  // Keep the nav's profile badge in step with the session (see account-nav.js).
+  // After a Google sign-in, Supabase saves the session only once this page
+  // has loaded, so the nav needs telling.
+  const refreshNav = () => { if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh(); };
+  supabaseClient.auth.onAuthStateChange(refreshNav);
+
   const { data: { session } } = await supabaseClient.auth.getSession();
+  refreshNav();
   if (!session) {
     window.location.href = "register.html";
     return;
@@ -241,5 +248,6 @@ async function enrollInCourse(userId, course, btn) {
 
 async function logout() {
   await supabaseClient.auth.signOut();
+  if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh();
   window.location.href = "index.html";
 }

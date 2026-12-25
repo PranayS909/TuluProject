@@ -10,6 +10,12 @@ const SUPABASE_ANON_KEY = "sb_publishable_e-HVubc_pv-VIK504oBDlA_cD_BaPm5";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Swap the nav's "Sign in" for the profile badge as soon as a sign-in
+// succeeds (see account-nav.js), rather than on the next page load.
+supabaseClient.auth.onAuthStateChange(() => {
+  if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh();
+});
+
 // Where to send users after a successful login/signup.
 const REDIRECT_AFTER_AUTH = new URL("dashboard.html", window.location.href).toString();
 

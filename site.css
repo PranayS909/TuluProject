@@ -245,6 +245,17 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 .nav-links + .nav-actions{ margin-left:0; }
 .nav-signin{ padding:8px 12px; font-size:15px; font-weight:500; color:var(--text); border-radius:50px; }
 .nav-signin:hover{ background:rgba(40,40,52,.06); }
+/* signed in: profile badge (initial) linking to the dashboard, see account-nav.js */
+.nav-profile{
+  display:inline-grid; place-items:center; flex-shrink:0;
+  width:36px; height:36px; border-radius:50%;
+  background:var(--accent-wash); border:1px solid var(--accent);
+  font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:17px; line-height:1;
+  color:var(--accent-ink);
+  transition:background .2s, box-shadow .2s;
+}
+.nav-profile:hover{ background:#dceef6; }
+.nav-profile[aria-current="page"]{ box-shadow:0 0 0 3px rgba(65,161,207,.25); }
 .nav-pill .btn{ border-radius:50px; }
 
 .nav-toggle{
@@ -269,6 +280,7 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 .site-nav--over:not(.is-scrolled):not(.is-open) .nav-signin:hover{ background:rgba(255,255,255,.12); }
 .site-nav--over:not(.is-scrolled):not(.is-open) .btn-primary{ border-color:#fff; color:#fff; }
 .site-nav--over:not(.is-scrolled):not(.is-open) .btn-primary:hover{ background:rgba(255,255,255,.12); }
+.site-nav--over:not(.is-scrolled):not(.is-open) .nav-profile{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.7); color:#fff; }
 
 @media (max-width:980px){
   .nav-signin{ display:none; }

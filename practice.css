@@ -328,3 +328,73 @@
 .proverb-tulu{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:clamp(20px, 2.2vw, 23px); line-height:1.35; letter-spacing:-0.01em; color:var(--text-strong); margin-bottom:6px; }
 .proverb-line{ font-size:15px; line-height:1.55; color:var(--text); }
 .proverb-label{ display:block; font-size:12px; font-weight:500; color:var(--text-muted); margin-top:4px; }
+
+/* ===================================================================
+   XP ANIMATION — "+12 XP" bursts from a finished exercise, then flies
+   into the running counter (unit-engine.js awardXP)
+=================================================================== */
+.xp-total{
+  display:inline-flex; align-items:baseline; gap:5px;
+  margin-left:auto; padding:6px 14px; border-radius:50px;
+  background:var(--accent-wash); border:1px solid #c7e2ef;
+  font-size:13px; font-weight:500; color:var(--accent-ink);
+}
+.xp-total b{
+  font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-weight:400;
+  font-size:20px; line-height:1; color:var(--accent-ink); font-feature-settings:"tnum" 1, "lnum" 1;
+  min-width:2ch; text-align:right;
+}
+.xp-total.is-bumped{ animation:xpBump .55s var(--ease); }
+@keyframes xpBump{
+  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(65,161,207,.45); }
+  35%{ transform:scale(1.14); background:var(--accent); color:#fff; }
+  100%{ transform:scale(1); box-shadow:0 0 0 14px rgba(65,161,207,0); }
+}
+.xp-total.is-bumped b{ animation:xpBumpText .55s var(--ease); }
+@keyframes xpBumpText{ 35%{ color:#fff; } }
+
+.xp-pop{
+  position:fixed; z-index:300; transform:translate(-50%, -50%);
+  display:grid; place-items:center; pointer-events:none;
+  width:150px; height:150px;
+}
+.xp-pop-text{
+  position:relative; z-index:1;
+  display:flex; align-items:baseline; gap:4px;
+  padding:12px 22px; border-radius:50px;
+  background:var(--color-dusk); color:#fff;
+  font-family:var(--font-serif); font-variation-settings:"SOFT" 100;
+  font-size:34px; line-height:1; letter-spacing:-0.02em;
+  box-shadow:0 14px 30px -10px rgba(31,31,41,.55);
+  animation:xpIn .5s cubic-bezier(.2,1.6,.4,1) both;
+}
+.xp-pop-text small{ font-family:var(--font-sans); font-variation-settings:normal; font-size:14px; font-weight:600; letter-spacing:.04em; color:#bfe2f2; }
+@keyframes xpIn{
+  0%{ transform:scale(.2) rotate(-8deg); opacity:0; }
+  60%{ transform:scale(1.15) rotate(2deg); opacity:1; }
+  100%{ transform:scale(1) rotate(0); }
+}
+/* a soft ring that ripples out behind the badge */
+.xp-pop-ring{
+  position:absolute; inset:0; margin:auto; width:90px; height:90px; border-radius:50%;
+  border:2px solid var(--accent);
+  animation:xpRing .8s ease-out .1s both;
+}
+@keyframes xpRing{
+  0%{ transform:scale(.4); opacity:.9; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+/* sparks flung outwards at even angles (set per spark as --a and --d) */
+.xp-spark{
+  position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%;
+  background:var(--accent);
+  animation:xpSpark .75s cubic-bezier(.15,.7,.35,1) .08s both;
+}
+.xp-spark:nth-child(3n){ background:#9fd0e6; width:6px; height:6px; }
+.xp-spark:nth-child(3n+1){ background:var(--success); }
+@keyframes xpSpark{
+  0%{ transform:rotate(var(--a)) translateY(0) scale(.6); opacity:1; }
+  70%{ opacity:1; }
+  100%{ transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.2); opacity:0; }
+}
+@media (max-width:640px){ .xp-total{ margin-left:0; } }
