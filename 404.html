@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- 404.html can be shown at any mistyped address (e.g. /old/folder/page.html),
+     where relative links would break. Point them all at the site root: the first
+     folder on GitHub project sites (user.github.io/Repo/), otherwise "/". -->
+<script>
+  (function(){
+    var parts = location.pathname.split('/').filter(Boolean);
+    var root = /\.github\.io$/.test(location.hostname) && parts.length ? '/' + parts[0] + '/' : '/';
+    if (location.protocol === 'file:') root = location.pathname.replace(/[^\/]*$/, '');
+    document.write('<base href="' + root + '">');
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Page Not Found · Tulu · ತುಳು</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+
+
+<main class="notfound">
+
+<header class="article-head page-top">
+  <div class="container container--article">
+    <p class="eyebrow">Page not found<span class="eyebrow-rule"></span>Error 404</p>
+    <h1 class="display">Ullara?</h1>
+    <p class="article-dek">That’s Tulu for <em>“Are you there?”</em> We looked everywhere, but this page isn’t here. It may have moved, or the link might have a small typo.</p>
+    <div class="notfound-actions">
+      <button type="button" class="scene-hear notfound-hear" id="ullaraBtn"><span class="play" aria-hidden="true"></span>Hear “Ullara?”</button>
+      <a href="index.html" class="btn btn-dark btn-lg">Go to the homepage <span class="arr-dot" aria-hidden="true">→</span></a>
+    </div>
+    <p class="notfound-path">You asked for <code id="missingPath"></code></p>
+    <p class="notfound-suggest card" id="suggest" hidden>Did you mean <a id="suggestLink" href="index.html"></a>?</p>
+  </div>
+</header>
+
+<section class="more">
+  <div class="container">
+    <header class="more-head">
+      <div>
+        <h2 class="h-md">Try one of these</h2>
+        <p>The most popular places to start.</p>
+      </div>
+    </header>
+    <div class="more-grid">
+      <a class="more-card card card-link" href="index.html#course"><span class="num">01</span><h3>The course</h3><p>Five units, from your first hello</p></a>
+      <a class="more-card card card-link" href="story.html"><span class="num">02</span><h3>Story time</h3><p>Little Red Riding Hood, in Tulu</p></a>
+      <a class="more-card card card-link" href="dictionary.html"><span class="num">03</span><h3>Dictionary</h3><p>Look up a Tulu or English word</p></a>
+      <a class="more-card card card-link" href="index.html#culture"><span class="num">04</span><h3>Culture</h3><p>Bhoota Kola, Kambala and more</p></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="site.js"></script>
+<script src="notfound.js"></script>
+</body>
+</html>

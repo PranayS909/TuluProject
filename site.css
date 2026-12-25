@@ -762,3 +762,15 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 .crumbs a{ color:var(--text); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:3px; }
 .crumbs a:hover{ text-decoration-color:currentColor; }
 .crumbs .sep{ color:var(--line-strong); }
+
+/* ---------- 404 page ---------- */
+/* no nav on this page, so less room is needed above the heading */
+.notfound .page-top{ padding-top:clamp(48px, 9vh, 96px); }
+.notfound .article-head h1{ font-size:clamp(64px, 11vw, 128px); }
+.notfound-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:28px; }
+.notfound-hear{ color:var(--text-strong); }
+.notfound-hear .play{ --size:44px; }
+.notfound-path{ margin-top:28px; font-size:14px; color:var(--text-muted); word-break:break-all; }
+.notfound-path code{ font-family:var(--font-mono); font-size:13px; padding:2px 6px; border-radius:4px; background:var(--wash); border:1px solid var(--line); color:var(--text-strong); }
+.notfound-suggest{ display:inline-block; margin-top:14px; padding:12px 18px; font-size:16px; color:var(--text); }
+.notfound-suggest a{ color:var(--accent-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
