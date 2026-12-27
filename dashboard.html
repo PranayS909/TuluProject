@@ -117,6 +117,44 @@
           </div>
           <div class="dash-week" id="dashWeek"></div>
         </section>
+
+        <!-- account settings -->
+        <section class="dash-card card" id="accountCard">
+          <div class="dash-card-head">
+            <h2>Your account</h2>
+          </div>
+          <p class="acct-email">Signed in as <strong id="acctEmail"></strong></p>
+
+          <form class="acct-form" id="nameForm" novalidate>
+            <label class="acct-label" for="nameInput">Name</label>
+            <div class="acct-row">
+              <input class="auth-input" type="text" id="nameInput" maxlength="80" autocomplete="name" placeholder="Your name">
+              <button type="submit" class="btn" id="nameSave">Save</button>
+            </div>
+            <p class="auth-msg" id="nameMsg" role="status"></p>
+          </form>
+
+          <div class="acct-item">
+            <div>
+              <p class="acct-label">Password</p>
+              <p class="acct-hint" id="passwordHint">Choose a new password for signing in with your email.</p>
+            </div>
+            <a href="reset-password.html" class="btn">Change password</a>
+          </div>
+
+          <details class="acct-danger" id="deleteBox">
+            <summary>Delete account</summary>
+            <p>This permanently deletes your account, XP, streak and unit progress. It can't be undone. Words you suggested stay in the course, but without your name.</p>
+            <form id="deleteForm" novalidate>
+              <label class="acct-label" for="deleteConfirm">Type <strong>DELETE</strong> to confirm</label>
+              <div class="acct-row">
+                <input class="auth-input" type="text" id="deleteConfirm" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <button type="submit" class="btn btn-danger" id="deleteBtn" disabled>Delete my account</button>
+              </div>
+              <p class="auth-msg" id="deleteMsg" role="alert"></p>
+            </form>
+          </details>
+        </section>
       </div>
     </div>
 

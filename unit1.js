@@ -167,6 +167,38 @@ const QUIZ_QUESTIONS = [
 
 
 /* ---------------------------------------------------------------
+   TONGUE TWISTERS (bonus). No recordings yet, so the "Say it with me"
+   pacer just lights up each word for learners to chant along.
+--------------------------------------------------------------- */
+const TWISTERS = [
+  { title:'The Grandmother Twist',
+    tulu:'Ammana amma ajji, ajjina amma pijji', kn:'ಅಮ್ಮನ ಅಮ್ಮ ಅಜ್ಜಿ, ಅಜ್ಜಿನ ಅಮ್ಮ ಪಿಜ್ಜಿ',
+    meaning:"Mother's mother is grandmother, grandmother's mother is great-grandmother.",
+    tip:'Repeating the double consonants (mm, jj) quickly without tripping over the vowel shifts between amma, ajji and pijji.' },
+  { title:'The Jackfruit & Mango Twist',
+    tulu:'Pela kai paccadi, kukku kai uppad', kn:'ಪೆಲಕಾಯಿ ಪಚ್ಚಡಿ, ಕುಕ್ಕುಕಾಯಿ ಉಪ್ಪಡ್',
+    meaning:'Jackfruit mash, raw mango pickle.',
+    tip:'Alternating rapidly between the hard k sounds and crisp p sounds.' },
+  { title:'The Little Bird Twist',
+    tulu:'Kariya kuruvi kariya marata kodit kullundu', kn:'ಕರಿಯ ಕುರುವಿ ಕರಿಯ ಮರತ ಕೊಡಿಟ್ ಕುಲ್ಲುಂಡು',
+    meaning:'A black sparrow is sitting on the tip of a black tree.',
+    tip:'Managing the rolling r and the t and d sounds in quick succession.' },
+  { title:'The Cat & Milk Twist',
+    tulu:'Puchche per parnd, per puchche parnd', kn:'ಪುಚ್ಚೆ ಪೇರ್ ಪರ್ಂಡ್, ಪೇರ್ ಪುಚ್ಚೆ ಪರ್ಂಡ್',
+    meaning:'The cat drank the milk, the milk drank the cat.',
+    tip:'Swapping the word order halfway through, while keeping the double ch in puchche crisp.' },
+];
+
+const TWISTER_PAIRS = TWISTERS.map(t => ({ tulu:t.tulu, kn:t.kn, en:t.meaning }));
+
+// Put the twister back together: the cat & milk one swaps its own words,
+// so the order is the whole puzzle.
+const TWISTER_BUILDS = [
+  { en:'The cat drank the milk, the milk drank the cat.', words:['Puchche', 'per', 'parnd', 'per', 'puchche', 'parnd'] },
+  { en:'A black sparrow is sitting on the tip of a black tree.', words:['Kariya', 'kuruvi', 'kariya', 'marata', 'kodit', 'kullundu'] },
+];
+
+/* ---------------------------------------------------------------
    UNIT CONFIG — run by unit-engine.js
 --------------------------------------------------------------- */
 const asCards = (list) => list.map(x => ({ tulu:x.term, en:x.def }));
@@ -181,6 +213,10 @@ window.UNIT = {
     { type:'listen', title:'Listen and pick', desc:'Play each clip without looking, then pick the phrase you heard.', items:asCards(LEARN_GREETINGS), rounds:6 },
     { type:'learn', title:'Numbers', desc:'Tap a card to hear it spoken and see the number.', items:asCards(LEARN_NUMBERS), note:NUMBERS_TENS_NOTE },
     { type:'drag', title:'Count the dots', desc:'Drag each word onto the tile with the same number of dots. You can also tap a word, then tap a tile.', pairs:NUMBERS_DRAG_PAIRS },
+    { type:'twisters', title:'Tongue twisters', desc:'Four playful Tulu tongue twisters. Press "Say it with me" and chant each word as it lights up, slow, then faster, then fastest!', items:TWISTERS,
+      note:'Tongue twisters change from village to village. If yours goes differently, <a class="text-link" href="contribute.html">tell us</a>.' },
+    { type:'match', kind:'Bonus', title:'Match the twisters', desc:'Tap a tongue twister, then what it means.', pairs:TWISTER_PAIRS },
+    { type:'build', kind:'Bonus', title:'Twist the order', desc:'Tap the words in the right order to rebuild each twister.', sentences:TWISTER_BUILDS },
     { type:'learn', title:'Family', desc:'Tap a card to hear it spoken and see who it means.', items:asCards(LEARN_FAMILY) },
     { type:'drag', title:"Who's who?", desc:'Drag each Tulu word onto the family member it means.', pairs:FAMILY_DRAG_PAIRS },
     { type:'learn', title:'Market words', desc:'Tap a card to hear it spoken and see what it means.', items:asCards(LEARN_MARKET) },

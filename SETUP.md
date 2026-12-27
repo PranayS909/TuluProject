@@ -164,6 +164,25 @@ calls a database function that awards XP and updates their streak.
 3. Learners who aren't signed in still get their progress remembered
    on their own device; the homepage course list uses that.
 
+## 10. Account settings (edit name, change password, delete account)
+
+The dashboard's **Your account** card lets learners change their name,
+change their password, and delete their account.
+
+1. Run `supabase-schema-account.sql` in the SQL Editor. It adds a
+   `delete_my_account()` function: the browser can't delete users by
+   itself, so this does it, but only for the person who is signed in.
+   Deleting removes the sign-in, profile, enrollments and unit
+   completions. Suggestions stay, with the name and account link removed.
+2. Editing the name needs nothing extra (the profile update is allowed
+   by the rules in `supabase-schema-progress.sql`).
+3. **Change password** opens `reset-password.html`, so make sure that
+   page is in your Redirect URLs (section 5b).
+4. Test deletion with a throwaway account first. If Supabase reports a
+   permissions error on `auth.users`, your project doesn't let database
+   functions delete users; deletion would then need a small Supabase
+   Edge Function using the service-role key instead.
+
 ## Suggest-a-word form (contribute.html)
 
 1. In **SQL Editor**, paste in `supabase-schema-suggestions.sql` and

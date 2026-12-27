@@ -19,6 +19,7 @@
      letters   { letters:[{ kn, rom }], rounds? }           letter → sound quiz
      video     { youtube, start, end, videoTitle?, credit? }  YouTube clip
      proverbs  { items:[{ tulu, literal?, meaning }] }      proverbs to read
+     twisters  { items:[{ title, tulu, kn?, meaning, tip? }] }  tongue twisters
 
    Any `tulu` text follows the learner's script choice (English letters,
    Kannada or Tulu Lipi). Kannada is auto-transliterated unless an item
@@ -165,7 +166,7 @@ function initControls(){
 const KIND_LABEL = {
   learn:'Learn', alphabet:'Learn', quiz:'Quiz',
   match:'Game', drag:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
-  sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read',
+  sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read', twisters:'Bonus',
 };
 
 /* ---------------------------------------------------------------
@@ -351,7 +352,7 @@ function markComplete(i){
    more than the account actually gets. Keep these in step with it.
 --------------------------------------------------------------- */
 const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
-const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs'];
+const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs', 'twisters'];
 const isGraded = (step) => !UNGRADED.includes(step.type);
 
 // XP for step i: the unit's total split evenly over its graded steps,
@@ -609,6 +610,72 @@ RENDERERS.proverbs = (body, step, i) => {
   body.appendChild(continueButton(i));
   markComplete(i); // reading, not graded
 };
+
+/* ----- twisters: tongue twisters with a "Say it with me" pacer that
+   lights up each word, in three rounds that get faster ----- */
+const TWISTER_ROUNDS = [
+  { label:'Slow', ms:850 },
+  { label:'Faster', ms:520 },
+  { label:'Fastest!', ms:300 },
+];
+
+RENDERERS.twisters = (body, step, i) => {
+  const list = el('div', 'twister-list');
+  step.items.forEach((t, n) => {
+    const card = el('article', 'twister');
+    card.innerHTML = `
+      <span class="num">${String(n + 1).padStart(2, '0')}</span>
+      <div class="twister-main">
+        <h3 class="twister-title">${esc(t.title)}</h3>
+        <p class="twister-line"></p>
+        <p class="twister-meaning"><span class="proverb-label">Meaning</span>${esc(t.meaning)}</p>
+        ${t.tip ? `<p class="twister-tip"><span class="proverb-label">The tricky bit</span>${esc(t.tip)}</p>` : ''}
+        <div class="twister-controls">
+          <button type="button" class="btn btn-sm btn-dark twister-go">Say it with me</button>
+          <span class="twister-round" aria-live="polite"></span>
+        </div>
+      </div>
+    `;
+    const line = card.querySelector('.twister-line');
+    setTulu(line, t.tulu, t.kn);
+    const btn = card.querySelector('.twister-go');
+    const round = card.querySelector('.twister-round');
+    btn.addEventListener('click', () => pace(line, t, btn, round));
+    list.appendChild(card);
+  });
+  body.appendChild(list);
+  if (step.note) body.appendChild(el('p', 'lm-note', step.note));
+  body.appendChild(continueButton(i));
+  markComplete(i); // practice for the voice, not graded
+};
+
+// Lights up the words of a twister one at a time, three times, faster each time.
+async function pace(line, t, btn, round){
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  // split whatever script is showing into word spans for the highlight
+  const words = line.textContent.trim().split(/\s+/);
+  line.innerHTML = words.map(w => `<span class="tw-word">${esc(w)}</span>`).join(' ');
+  const spans = Array.from(line.querySelectorAll('.tw-word'));
+
+  for (const r of TWISTER_ROUNDS){
+    round.textContent = r.label;
+    round.className = 'twister-round is-on';
+    await wait(700);
+    for (const s of spans){
+      spans.forEach(x => x.classList.remove('is-now'));
+      s.classList.add('is-now', 'is-said');
+      await wait(r.ms);
+    }
+    spans.forEach(x => x.classList.remove('is-now', 'is-said'));
+  }
+  round.textContent = 'Now try it three times fast on your own!';
+  round.className = 'twister-round';
+  setTulu(line, t.tulu, t.kn); // back to plain text, so the script switch still works
+  btn.disabled = false;
+  btn.textContent = 'Again';
+}
 
 /* ----- match: tap a Tulu chip, then its meaning ----- */
 RENDERERS.match = (body, step, i) => {
