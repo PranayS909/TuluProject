@@ -34,6 +34,8 @@ const COURSES = [
   { key: "unit-5", name: "Unit 5", title: "Out and About",     href: "unit5.html" },
 ];
 
+// Stories come from STORIES in stories-list.js (shared with the homepage).
+
 document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
@@ -124,10 +126,13 @@ function render(user, profile, enrollments) {
   renderWeek(streak);
   renderBadges(profile);
   renderCourses(user.id, enrollments);
+  renderStories();
   renderAccount(user, profile);
 
   document.getElementById("dashLoading").hidden = true;
   document.getElementById("dashContent").hidden = false;
+  // the page was hidden while loading, so jump to #stories (from the nav) now
+  if (location.hash === "#stories") document.getElementById("stories").scrollIntoView();
   requestAnimationFrame(() => { document.getElementById("levelFill").style.width = pct + "%"; });
 }
 
@@ -245,6 +250,40 @@ async function enrollInCourse(userId, course, btn) {
   }
 
   window.location.href = course.href;
+}
+
+/* ---------------------------------------------------------------
+   STORIES — progress comes from each story's own page, saved on
+   this device (stories don't award XP, so nothing is on the server)
+--------------------------------------------------------------- */
+function renderStories() {
+  const wrap = document.getElementById("dashStories");
+  wrap.innerHTML = "";
+  let started = 0;
+
+  STORIES.forEach((story) => {
+    const reached = storyProgress(story); // stories-list.js
+    if (reached) started++;
+
+    const row = document.createElement("a");
+    row.className = "dash-story";
+    row.href = story.href;
+    row.innerHTML = `
+      <img class="dash-story-img" src="${story.image}" alt="" loading="lazy">
+      <span class="dash-story-body">
+        <span class="dash-story-title">${story.title}</span>
+        <span class="dash-story-desc">${story.desc}</span>
+        <span class="dash-story-progress">
+          <span class="dash-story-bar" aria-hidden="true"><span style="width:${(reached / story.levels) * 100}%"></span></span>
+          ${reached ? `Level ${reached} of ${story.levels} unlocked` : `${story.levels} levels`}
+        </span>
+      </span>
+      <span class="dash-course-btn ${reached ? "is-continue" : "is-add"}">${reached ? "Continue →" : "Start"}</span>
+    `;
+    wrap.appendChild(row);
+  });
+
+  document.getElementById("storyCount").textContent = `${started} / ${STORIES.length} started`;
 }
 
 /* ---------------------------------------------------------------

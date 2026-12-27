@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initLeaderboard();
   initCourse();
+  initStories();
   initSceneAudio();
   initReveal();
   initFaqSchema();
@@ -408,6 +409,41 @@ function lessonItem(node, idx){
     </details>
   `;
   return li;
+}
+
+/* ---------- Stories ----------
+   One card per story in STORIES (stories-list.js), with this device's
+   progress, then a "coming soon" card for the stories still to come. */
+function initStories(){
+  const grid = document.getElementById('storyGrid');
+  if (!grid || typeof STORIES === 'undefined') return;
+
+  STORIES.forEach(story => {
+    const reached = storyProgress(story);
+    const card = document.createElement('a');
+    card.className = 'story-card card card-link';
+    card.href = story.href;
+    card.setAttribute('data-reveal', '');
+    card.innerHTML = `
+      <div class="story-card-media"><img src="${story.image}" alt="" loading="lazy"></div>
+      <div class="story-card-body">
+        <h3>${escapeHtml(story.title)}</h3>
+        <p>${escapeHtml(story.desc)}</p>
+        <span class="story-card-progress">
+          <span class="story-card-bar" aria-hidden="true"><span style="width:${(reached / story.levels) * 100}%"></span></span>
+          ${reached ? `Level ${reached} of ${story.levels} unlocked` : `${story.levels} levels`}
+        </span>
+        <span class="btn ${reached ? 'btn-dark' : 'btn-primary'} story-card-btn">${reached ? 'Continue' : 'Start the story'} <span class="arr" aria-hidden="true">→</span></span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const soon = document.createElement('div');
+  soon.className = 'story-card story-card--soon';
+  soon.setAttribute('data-reveal', '');
+  soon.innerHTML = '<p class="num">More soon</p><h3>More stories are on the way.</h3><p>New stories will appear here as they are recorded.</p>';
+  grid.appendChild(soon);
 }
 
 /* ---------- FAQ structured data ----------
