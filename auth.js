@@ -37,6 +37,19 @@ const forgotBtn = document.getElementById("forgotBtn");
 const authDivider = document.getElementById("authDivider");
 
 let mode = "signup"; // "signup" | "login" | "reset"
+let captchaToken = null;
+
+window.onTurnstileSuccess = (token) => {
+  captchaToken = token;
+};
+window.onTurnstileExpired = () => {
+  captchaToken = null;
+};
+
+function resetCaptcha() {
+  captchaToken = null;
+  if (window.turnstile) window.turnstile.reset();
+}
 
 const SUBMIT_LABEL = { signup: "Create account", login: "Log in", reset: "Send reset link" };
 
@@ -123,8 +136,16 @@ form.addEventListener("submit", async (e) => {
       showMessage("Please enter your email.", "error");
       return;
     }
+    if (!captchaToken) {
+      showMessage("Please complete the verification check.", "error");
+      return;
+    }
     setLoading(true);
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: RESET_PASSWORD_PAGE });
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: RESET_PASSWORD_PAGE,
+      captchaToken,
+    });
+    resetCaptcha();
     setLoading(false);
     if (error) {
       showMessage(error.message, "error");
@@ -144,6 +165,10 @@ form.addEventListener("submit", async (e) => {
     showMessage("Password must be at least 6 characters.", "error");
     return;
   }
+  if (!captchaToken) {
+    showMessage("Please complete the verification check.", "error");
+    return;
+  }
 
   setLoading(true);
 
@@ -155,8 +180,12 @@ form.addEventListener("submit", async (e) => {
     const { data, error } = await supabaseClient.auth.signUp({
       email,
       password,
-      options: { data: { full_name: name || null } },
+      options: {
+        data: { full_name: name || null },
+        captchaToken,
+      },
     });
+    resetCaptcha();
 
     setLoading(false);
 
@@ -175,7 +204,12 @@ form.addEventListener("submit", async (e) => {
       showMessage("Check your email to confirm your account.", "success");
     }
   } else {
-    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password,
+      options: { captchaToken },
+    });
+    resetCaptcha();
     setLoading(false);
 
     if (error) {

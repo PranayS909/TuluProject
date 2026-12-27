@@ -67,7 +67,13 @@
           <input class="auth-input" type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
         </label>
         <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
-
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAHDrP2WuYg1y6Uwt"
+          data-callback="onTurnstileSuccess"
+          data-expired-callback="onTurnstileExpired"
+          data-error-callback="onTurnstileExpired">
+        </div>
         <p class="auth-msg" id="authMsg" role="alert"></p>
 
         <button type="submit" class="btn btn-dark btn-lg auth-submit" id="submitBtn">Create account</button>
@@ -117,6 +123,7 @@
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="account-nav.js"></script>
 <script src="site.js"></script>
