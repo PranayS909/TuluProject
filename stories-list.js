@@ -14,6 +14,16 @@ const STORIES = [
     progressKey: "tuluStoryUnlocked", // highest level unlocked, set by story.js
     visitedKey: "tuluStoryLevel",     // set as soon as the story is opened
   },
+  {
+    title: "Anu’s Bisu Holiday",
+    desc: "A Tulu New Year by the sea, with whole conversations switching to Tulu.",
+    href: "story-bisu.html",
+    image: "images/anus-bisu-holiday.jpg",
+    photo: true, // a full-frame picture: fills its frame (cut-out illustrations sit on white)
+    levels: 5,
+    progressKey: "tuluBisuStoryUnlocked", // STORY_KEYS in story-bisu-data.js
+    visitedKey: "tuluBisuStoryLevel",
+  },
 ];
 
 // How far the learner has got on this device: 0 = not opened yet,

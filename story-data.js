@@ -17,18 +17,29 @@ const STORY_WORDS = [
   { level:1, tulu:'appae',     term:'appae',    en:'mother',        match:/\bmother\b/gi },
   { level:2, tulu:'Namaskara', term:'Namaskara', en:'hello / good morning', match:/\bgood morning\b/gi },
   { level:2, tulu:'Bale',      term:'Bale',     en:'come',          match:/\bCome\b/g },
+  { level:2, tulu:'kandele',   term:'kandele',  en:'morning',       match:/(?<!good )\bmorning\b/gi },
+  // Whole sentences: the English line is replaced by a recorded Tulu one.
+  { level:2, tulu:'Ulai bale', term:'Ulai bale', en:'Come in (for "Lift the latch")', match:/\bLift the latch\b/g },
+  { level:3, tulu:'undu dAde?', term:'undu dAde?', en:'What is this? (for "What’s that in your basket?")', match:/\bAnd what[’']s that in your basket\?/g },
+  { level:4, tulu:'Ir dUra pOvondullar?', term:'Ir dUra pOvondullar?', en:'Where are you going?', match:/\bWhere are you going so early\?/g },
+  { level:3, tulu:'onji',     term:'onji',     en:'one',           match:/\bOne\b/g },
   { level:3, tulu:'mUji',      term:'mUji',     en:'three',         match:/\bthree\b/gi },
   { level:3, tulu:'raDD',      term:'raDD',     en:'two',           match:/\btwo\b/gi },
   { level:3, tulu:'neer',      term:'Neer',     en:'water',         match:/\bwater\b/gi },
   { level:4, tulu:'pulli',     term:'pulli',    en:'grandchild (said as "my child", "my dear")', match:/\bmy (?:child|dear)\b/gi },
   { level:4, tulu:'Ullara?',   term:'Ullara?',  en:'Are you there? (for "Who’s there?")', match:/\bWho[’']s there\?/g },
+  { level:4, tulu:'maarga',    term:'maarga',   en:'road / path',   match:/\bpath\b/gi },
+  { level:4, tulu:'edoru',     term:'edoru',    en:'straight on',   match:/\bstraight\b/gi },
+  { level:4, tulu:'pira',      term:'pira',     en:'back',          match:/\bback\b/gi },
+  { level:4, tulu:'ooru',      term:'ooru',     en:'village / town', match:/\bvillage\b/gi },
+  { level:4, tulu:'bisilu',    term:'bisilu',   en:'sunshine',      match:/\bsunlight\b/gi },
 ];
 
 const STORY_LEVELS = [
   { level:1, title:'Family',         desc:'Grandmother and mother become Tulu.' },
-  { level:2, title:'Greetings',      desc:'Now the greetings switch too.' },
-  { level:3, title:'Numbers & water', desc:'Count in Tulu, and ask for water.' },
-  { level:4, title:'In conversation', desc:'The wolf and Grandma start speaking Tulu.' },
+  { level:2, title:'Greetings',      desc:'Now the greetings switch too, and Grandma invites the wolf in, in Tulu.' },
+  { level:3, title:'Numbers & water', desc:'Count from one in Tulu, ask for water, and ask what is in the basket.' },
+  { level:4, title:'On the path',    desc:'The wolf asks where she is going in Tulu, and the path, the village and the sunshine switch too.' },
   { level:5, title:'On your own',    desc:'Every Tulu word, with the meanings hidden. Can you follow along?', hideMeanings:true },
 ];
 

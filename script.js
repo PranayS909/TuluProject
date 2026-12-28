@@ -418,6 +418,7 @@ function initStories(){
   const grid = document.getElementById('storyGrid');
   if (!grid || typeof STORIES === 'undefined') return;
 
+  grid.classList.toggle('has-many', STORIES.length > 1);
   STORIES.forEach(story => {
     const reached = storyProgress(story);
     const card = document.createElement('a');
@@ -425,7 +426,7 @@ function initStories(){
     card.href = story.href;
     card.setAttribute('data-reveal', '');
     card.innerHTML = `
-      <div class="story-card-media"><img src="${story.image}" alt="" loading="lazy"></div>
+      <div class="story-card-media${story.photo ? ' story-card-media--photo' : ''}"><img src="${story.image}" alt="" loading="lazy"></div>
       <div class="story-card-body">
         <h3>${escapeHtml(story.title)}</h3>
         <p>${escapeHtml(story.desc)}</p>

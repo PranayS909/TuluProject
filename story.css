@@ -112,3 +112,5 @@
 /* opening illustration */
 .story-picture{ margin:0 auto 28px; max-width:440px; }
 .story-picture img{ width:100%; height:auto; display:block; }
+.story-picture--wide{ max-width:none; }
+.story-picture--wide img{ border-radius:var(--radius-lg); }

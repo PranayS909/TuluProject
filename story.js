@@ -1,6 +1,7 @@
 /* ===================================================================
-   STORY MODE — plays the recorded English narration
-   (audio/story/little-red-riding-hood.mp3). At each English word that
+   STORY MODE — shared by every story page (story.html,
+   story-bisu.html, ...). Plays the story's recorded English narration
+   (STORY_AUDIO in its timing file). At each English word that
    the current level swaps for Tulu, the narration pauses, the native
    Tulu recording plays, and the narration skips past the English word.
    Timings for those moments live in story-timing.js. Each level swaps
@@ -8,12 +9,16 @@
    the next.
 =================================================================== */
 
-const UNLOCK_KEY = 'tuluStoryUnlocked';
-const LEVEL_KEY = 'tuluStoryLevel';
+// Each story page loads its own data file. A story can set STORY_KEYS (where
+// its progress is saved) and STORY_CUTS (trims for its recording); without
+// them, Little Red Riding Hood's original settings are used.
+const UNLOCK_KEY = typeof STORY_KEYS !== 'undefined' ? STORY_KEYS.unlock : 'tuluStoryUnlocked';
+const LEVEL_KEY = typeof STORY_KEYS !== 'undefined' ? STORY_KEYS.level : 'tuluStoryLevel';
 const MAX_LEVEL = STORY_LEVELS.length;
 // How much extra English to cut around each swapped word, in seconds.
-const LEAD = 0.09;   // stop the narration this long before the English word starts
-const TAIL = 0.05;   // and resume this long after it ends
+const CUTS = typeof STORY_CUTS !== 'undefined' ? STORY_CUTS : { lead:0.09, tail:0.05 };
+const LEAD = CUTS.lead;   // stop the narration this long before the English word starts
+const TAIL = CUTS.tail;   // and resume this long after it ends
 const GAP = 150;     // ms of quiet either side of a Tulu clip, so it stands out
 const short = (w) => w.en.split(' (')[0];
 
@@ -63,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ---------------------------------------------------------------
    LEVELS
 --------------------------------------------------------------- */
-function activeWords(level){ return STORY_WORDS.filter(w => w.level <= Math.min(level, 4)); }
+function activeWords(level){ return STORY_WORDS.filter(w => w.level <= Math.min(level, MAX_LEVEL - 1)); }
 
 function renderLevelPills(){
   const wrap = document.getElementById('levelPills');
@@ -148,11 +153,23 @@ function segment(text, pi, words){
     if (h.start > at) segs.push({ type:'en', text:text.slice(at, h.start) });
     // keep a capital letter if the English word started a sentence
     const shown = /^[A-Z]/.test(h.orig) ? h.word.tulu.charAt(0).toUpperCase() + h.word.tulu.slice(1) : h.word.tulu;
-    segs.push({ type:'tulu', word:h.word, shown, timing:STORY_TIMING.words[`${pi}:${h.start}`] });
+    segs.push({ type:'tulu', word:h.word, shown, timing:(STORY_TIMING.words || {})[`${pi}:${h.start}`] || spanTiming(pi, h.start, h.end) });
     at = h.end;
   });
   if (at < text.length) segs.push({ type:'en', text:text.slice(at) });
   return segs;
+}
+
+// For stories timed word by word (STORY_TIMING.spans: per paragraph, a list
+// of [firstChar, endChar, start, end] for every spoken word): the swap runs
+// from the start of its first word to the end of its last.
+function spanTiming(pi, from, to){
+  const spans = STORY_TIMING.spans && STORY_TIMING.spans[pi];
+  if (!spans) return undefined;
+  const first = spans.find(s => s[0] >= from && s[0] < to);
+  const inside = spans.filter(s => s[0] >= from && s[0] < to);
+  if (!first) return undefined;
+  return [first[2], inside[inside.length - 1][3]];
 }
 
 function renderStory(){

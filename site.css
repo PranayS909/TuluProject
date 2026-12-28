@@ -800,3 +800,13 @@ input,select,textarea{ font:inherit; letter-spacing:inherit; color:inherit; }
 }
 .story-card--soon h3{ font-size:22px; line-height:1.25; letter-spacing:-0.015em; }
 .story-card--soon p:not(.num){ font-size:14.5px; color:var(--text-muted); line-height:1.55; }
+
+/* Two or more stories: side by side, each with its picture on top,
+   and the "more soon" card as a strip underneath. */
+.story-grid.has-many{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.story-grid.has-many .story-card:not(.story-card--soon){ grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+.story-grid.has-many .story-card-media{ border-right:0; border-bottom:1px solid var(--line); min-height:0; height:260px; }
+.story-grid.has-many .story-card-media img{ max-height:260px; }
+.story-grid.has-many .story-card--soon{ grid-column:1 / -1; padding:22px 28px; }
+@media (max-width:860px){ .story-grid.has-many{ grid-template-columns:1fr; } }
+.story-card-media--photo img{ object-fit:cover; padding:0; }
