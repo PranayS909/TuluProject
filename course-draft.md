@@ -17,6 +17,35 @@ This plan combines two sources:
 
 Live words are written the way the course spells them today. New words are given in Kannada script with the pronunciation from the word list.
 
+## Exercise types
+
+Every lesson opens with **Learn** cards: tap a card to hear the word and see what it means. Its **Exercises** line then lists the games that follow. Each unit ends with a **Checkpoint**.
+
+These game types already exist in the unit engine (`unit-engine.js`), so a lesson that uses them only needs its word list:
+
+| Game | What the learner does |
+|---|---|
+| **Match** | Tap a Tulu word, then its meaning. |
+| **Drag** | Drag words onto meanings, photos or dot counts. |
+| **Listen and pick** | Hear a word, then choose the right one. |
+| **Build** | Tap words or pieces in the right order. |
+| **Sort** | Put words into two or three groups. |
+| **Dialogue** | Role-play a short conversation, choosing each reply. |
+| **Quiz** | Answer multiple-choice questions. |
+| **Alphabet chart**, **Letter sounds**, **Read** | The Kannada script games used in Unit 8. |
+| **Video**, **Proverbs**, **Tongue twisters** | Special lessons for a clip, proverbs or twisters. |
+
+Four new game types would need building:
+
+| New game | Used in | What the learner does |
+|---|---|---|
+| **Family tree** | Lesson 2.4 | Fill in the empty boxes on a family tree. |
+| **Tap the picture** | Unit 4 | Hear a body part, then tap it on a photo. Needs photos of a face, a hand and a whole person. |
+| **Price tag** | Lesson 5.5 | Hear a price in Tulu, then tap the matching price tag. |
+| **Tense table** | Lesson 7.3 | Fill the missing past, present or future form of a verb. |
+
+A fifth, **Question and answer** (Unit 3 checkpoint: hear a question, pick a sensible reply), can be made from the existing Quiz with recorded questions.
+
 ## The 10 units at a glance
 
 | Unit | Title | What the learner can do by the end | Built from |
@@ -69,6 +98,8 @@ Live words are written the way the course spells them today. New words are given
 
 New, for this lesson: ಎಡ್ಡೆಪ್ಪುಲು, *eDDeppulu*, "Greetings". It's the root of the wishes in Unit 9 and Unit 10.
 
+**Exercises:** **Match** the greetings (live), then **Listen and pick** (live).
+
 ### Lesson 1.2: Yes, no and being polite (mixed)
 
 | Tulu | English | Tag |
@@ -81,7 +112,9 @@ New, for this lesson: ಎಡ್ಡೆಪ್ಪುಲು, *eDDeppulu*, "Greetings
 | ಬಲ *bala* | Come (casual) | New |
 | Kullule | Please sit down | Live |
 
-Teaching point: polite and casual forms (bale and bala, Ulai bale and Ulai bola). The live "Polite or casual?" sorting game fits here.
+Teaching point: polite and casual forms (bale and bala, Ulai bale and Ulai bola).
+
+**Exercises:** **Sort** into polite or casual (the live game, moved here from Unit 2), then a **Dialogue** (new script): a guest arrives at the door, and the learner picks *Ulai bale* or *Ulai bola*, then *Kullule*.
 
 ### Lesson 1.3: Numbers 1 to 20 (Live)
 
@@ -89,13 +122,17 @@ onji, raDD, mUji, nAl, ain, Aji, El, enma, orumba, patt, pattonji, padiraDD, pad
 
 The word list spells 8 as *eDma* and 12 as *padraaD*. Teach the course spelling first and show the other one as "also heard".
 
+**Exercises:** **Drag**: count the dots (live), then **Listen and pick** the number you hear.
+
 ### Bonus: Tongue twisters (Live)
 
-The four existing twisters, the "Say it with me" pacer, and the matching and ordering games.
+The four existing twisters.
 
-### Practice and checkpoint
+**Exercises:** **Tongue twisters** ("Say it with me" pacer), **Match** the twisters, **Build**: twist the order. All live.
 
-Uses the live games: match the greetings, listen and pick, count the dots. It ends with a quick quiz.
+### Checkpoint
+
+**Quiz**: the live "Quick quiz", covering greetings, numbers and polite words.
 
 ---
 
@@ -130,6 +167,8 @@ Teaching points:
 
 Tie-in: learners already know *yaan* from "Yaan usar ulle".
 
+**Exercises:** **Match** each pronoun to its meaning, then a **Quiz** on which "our" fits a situation (*namma* or *enkalna*), then **Sort** into near or far (*aar* / *mehr*, *akulu* / *mokulu*).
+
 ### Lesson 2.2: Names (Live)
 
 | Tulu | English |
@@ -140,9 +179,13 @@ Tie-in: learners already know *yaan* from "Yaan usar ulle".
 
 Tie-in: *enna* (my) from Lesson 2.1 appears inside "Yenna pudar".
 
+**Exercises:** **Dialogue**: meet someone and introduce yourself, then **Build** "Yenna pudar …" with your own name.
+
 ### Lesson 2.3: Close family (Live)
 
 appae (amma) for mother, amme (ayye / poppa) for father, mage (son), magal (daughter), bAlae (child), bAlelu / jOkulu (children), palaye (aNNe) (elder brother), paldi / pali (akka) (elder sister), megye (younger brother), megdi / tangaDi (younger sister), ajje (grandfather), ajji (abba) (grandmother).
+
+**Exercises:** **Drag**: "Who's who?", dropping each word onto the family member (live).
 
 ### Lesson 2.4: The wider family (mixed)
 
@@ -177,11 +220,11 @@ These are new:
 
 These are about family and friends in general, and are live: kuTuma (family), kuTumbadalli (relatives), dOsti (friend), sisTer (friends / well-wishers).
 
-### Practice and checkpoint
+**Exercises:** **Family tree** (new type): fill in the empty boxes. Then **Sort** relatives into mother's side or father's side.
 
-- **Live game:** "Who's who?", where learners drag each word onto a family member.
-- **Proposed new game:** a family tree where learners fill in the gaps.
-- **Quiz:** pronoun questions such as "Which word for *our* includes the listener?"
+### Checkpoint
+
+**Quiz** mixing pronouns, names and family words.
 
 ---
 
@@ -205,6 +248,8 @@ These are about family and friends in general, and are live: kuTuma (family), ku
 
 Tie-in: *encha* is the start of "Encha ullar?" (How are you?), which learners met in Unit 1.
 
+**Exercises:** **Match** each question word to its meaning, then **Listen and pick**.
+
 ### Lesson 3.2: This, that, here and there (New)
 
 | Tulu | English | Pronunciation |
@@ -213,6 +258,8 @@ Tie-in: *encha* is the start of "Encha ullar?" (How are you?), which learners me
 | ಅವ್ | That | av |
 | ಮುಲ್ಪ | Here | mulpa |
 | ಅಲ್ಪ | There | alpa |
+
+**Exercises:** **Sort** into near (*indu*, *mulpa*) or far (*av*, *alpa*).
 
 ### Lesson 3.3: Everyday questions (Live)
 
@@ -227,6 +274,8 @@ Tie-in: *encha* is the start of "Encha ullar?" (How are you?), which learners me
 | Ullara? | Are you there? |
 | encha ulla? | How are you? (casual) |
 
+**Exercises:** **Match**: "Everyday phrases", **Drag**: "Questions & verbs", and the **Dialogue** "At the shop". All live, from today's Unit 2.
+
 ### Lesson 3.4: Want and don't want (New)
 
 | Tulu | English | Pronunciation |
@@ -236,11 +285,11 @@ Tie-in: *encha* is the start of "Encha ullar?" (How are you?), which learners me
 
 To do: write 4 to 6 short example sentences with a Tulu speaker, for instance pairing these words with food from Unit 5.
 
-### Practice and checkpoint
+**Exercises:** **Dialogue**: someone offers you food, and you answer with *bohDu* or *boDchi*.
 
-- **Matching:** match each question word to its meaning.
-- **Live games:** "Everyday phrases" matching and the "At the shop" dialogue, both from today's Unit 2.
-- **Proposed new game:** listen to a question and pick a sensible answer.
+### Checkpoint
+
+**Question and answer** (new type): hear a question, pick a sensible answer.
 
 ---
 
@@ -267,6 +316,8 @@ To do: write 4 to 6 short example sentences with a Tulu speaker, for instance pa
 | ಕೆಕ್ಕಿಲ್ / ಕಂಟೆಲ್ | Neck | kekkil / kanTel |
 | ದೊಂಡೆ | Throat | donDe |
 
+**Exercises:** **Tap the picture** (new type): hear *kebi*, tap the ear on a photo of a face. Then **Listen and pick**.
+
 ### Lesson 4.2: Hands and fingers
 
 | Tulu | English | Pronunciation |
@@ -279,6 +330,8 @@ To do: write 4 to 6 short example sentences with a Tulu speaker, for instance pa
 | ನಡ್ಪತ್ ಬಿರೆಲ್ | Middle finger | naDpat birel |
 | ಉಂಗಿಲ ಬಿರೆಲ್ | Ring finger | ungila birel |
 | ಕಿನ್ನಿಬಿರೆಲ್ | Little finger | kinnibirel |
+
+**Exercises:** **Tap the picture** on a photo of a hand, then **Match** the five fingers.
 
 ### Lesson 4.3: The body
 
@@ -300,6 +353,8 @@ Left out on purpose: the word list's word for "breast" (ಮಿರೆ). It's accu
 
 Teaching point: *beri* is the back of the body. *pira* (Unit 9) is "back" as a direction.
 
+**Exercises:** **Tap the picture** on a photo of a whole person, then **Listen and pick**. A short **Quiz** checks *beri* (back of the body) against *pira* (back, the direction).
+
 ### Lesson 4.4: Colours
 
 | Tulu | English | Pronunciation |
@@ -314,11 +369,11 @@ Teaching point: *beri* is the back of the body. *pira* (Unit 9) is "back" as a d
 
 Tie-in: yellow (*manjolu*) and turmeric (*manjol*, Unit 6) are nearly the same word. Learners will enjoy spotting that.
 
-### Practice and checkpoint
+**Exercises:** **Match** each colour name to a colour swatch, then a **Quiz** such as "What colour is a banana?"
 
-- **Point to the body:** a drag game where learners drop words onto a photo of a person. The user will need to supply the photo, since the site uses no vector illustrations.
-- **Colour sort:** a sorting game.
-- **Quiz:** a short round mixing body parts and colours.
+### Checkpoint
+
+**Quiz** mixing body parts and colours. The picture games need your own photos of a face, a hand and a whole person, since the site uses no vector illustrations.
 
 ---
 
@@ -341,6 +396,8 @@ Tie-in: yellow (*manjolu*) and turmeric (*manjol*, Unit 6) are nearly the same w
 | Neer | Water |
 | Pela | Milk |
 
+**Exercises:** **Match** the staples (live).
+
 ### Lesson 5.2: Fish and seafood (Live)
 
 | Tulu | English |
@@ -353,6 +410,8 @@ Tie-in: yellow (*manjolu*) and turmeric (*manjol*, Unit 6) are nearly the same w
 | Yetti | Prawns |
 | Denji | Crab |
 | Noonji | Squid |
+
+**Exercises:** **Listen and pick**, then **Drag** each name onto a photo of the fish.
 
 ### Lesson 5.3: Vegetables (mixed)
 
@@ -375,6 +434,8 @@ These are new:
 | ಲಾಂಬು | Mushroom | laambu |
 | ತಾರಾಯಿ | Coconut | taaraayi |
 | ಬೇವರೆ ತೊಪ್ಪು | Neem leaves | behvare toppu |
+
+**Exercises:** **Match** the vegetables, then **Listen and pick**.
 
 ### Lesson 5.4: Fruit (mixed)
 
@@ -409,6 +470,8 @@ These are new:
 | Ginger | Inji | ಶುಂಠಿ shunThi |
 | Pineapple | Parangi Pelakaayi | ಪರೆಂಗಿಪೆಲಕಾಯಿ parengipelakaayi (removed from the list earlier, because it is the same word) |
 
+**Exercises:** **Sort** into vegetable or fruit (covers 5.3 and 5.4), then a short **Quiz** on the "also heard" words, such as gujje for jackfruit.
+
 ### Lesson 5.5: Prices and big numbers (mixed)
 
 - **Live:** the tens from 20 to 100 (irva, muppa, nalpa, aiva, ajipa, elpa, enpa, sonpa, nUdu), the question "nekk Eth?" (How much is this?), and the "At the shop" dialogue.
@@ -428,11 +491,11 @@ These are new:
 
 Teaching point: the hundreds are built from the numbers 2 to 9 plus *noodu* (hundred), so learners can work most of them out.
 
-### Practice and checkpoint
+**Exercises:** **Price tag** (new type): hear *ainoodu*, tap ₹500. Then a **Dialogue**: haggling at the stall, extending the live "At the shop" script.
 
-- **Live games:** "At the market" drag game and the shop dialogue.
-- **Proposed new game:** a price-tag listening game ("ainoodu", so tap 500).
-- **Story reward:** Anu's Bisu Holiday.
+### Checkpoint
+
+**Drag**: "At the market" (live), then a **Quiz**. Finishing the unit points the learner to the story *Anu's Bisu Holiday*.
 
 ---
 
@@ -467,6 +530,8 @@ Teaching point: the hundreds are built from the numbers 2 to 9 plus *noodu* (hun
 
 Culture tie-in: the *chaavaDi* (hall) and the tiled roof are features of the traditional Tulu Nadu *guttu* house. One photo would make this lesson much easier to follow.
 
+**Exercises:** **Drag** the words onto a photo of a traditional house (door, roof, veranda, courtyard).
+
 ### Lesson 6.2: Grains and pulses (New)
 
 | Tulu | English | Pronunciation |
@@ -482,6 +547,8 @@ Culture tie-in: the *chaavaDi* (hall) and the tiled roof are features of the tra
 | ಅಬರೆ | Field beans | abare |
 
 Teaching point: *Ari* (Unit 5) is raw rice and *nuppu* is cooked rice. English uses one word for both.
+
+**Exercises:** **Match** the grains, then a **Quiz** on *Ari* (raw rice) against *nuppu* (cooked rice).
 
 ### Lesson 6.3: The spice box (mixed)
 
@@ -508,6 +575,8 @@ These are new:
 | Coriander | koththambari | ಸಂಬರ sambara |
 | Mustard | Sarsu | ದಾಸೆಮಿ daasemi |
 
+**Exercises:** **Listen and pick**, then **Match** the "also heard" spice words to their course words.
+
 ### Lesson 6.4: Cooking (New)
 
 | Tulu | English | Pronunciation |
@@ -515,6 +584,8 @@ These are new:
 | ದಿಕ್ಕೆಲ್ | Stove | dikkel |
 | ಕನಕ್ | Firewood | kanak |
 | ಕಜಿಪು | Curry | kajipu |
+
+**Exercises:** **Sort** into cooking things (*dikkel*, *kanak*) or food (*nuppu*, *kajipu*).
 
 ### Lesson 6.5: At a Tuluva mess (Live, moved from today's Unit 5)
 
@@ -529,11 +600,11 @@ These are new:
 
 Practice: the live "Ordering lunch" dialogue.
 
-### Practice and checkpoint
+**Exercises:** **Match** the dishes, then the **Dialogue** "Ordering lunch" (live).
 
-- **Proposed new game:** "Where does it belong?", sorting words into house, kitchen or spice box. It uses the live sorting game.
-- **Live game:** the ordering dialogue.
-- **Quiz:** a short round to finish the unit.
+### Checkpoint
+
+**Sort** into house, kitchen or spice box, using the live "Where does it belong?" game, then a **Quiz**.
 
 ---
 
@@ -559,6 +630,8 @@ Teaching points:
 - *patt* means "catch" here, but it is also the number 10. A good "same sound, different meaning" moment.
 - *Kullule* (Please sit down, Unit 1) comes from the same root as *kuldu* (sit).
 
+**Exercises:** **Match** the verbs, then **Listen and pick**: hear a command, pick what it means.
+
 ### Lesson 7.2: Simple sentences (Live, from today's Unit 2)
 
 | Tulu | English |
@@ -570,6 +643,8 @@ Teaching points:
 | enkulu dinola pEpar Oduva | We read the newspaper daily |
 
 Teaching point: Tulu puts the verb last (subject, object, verb). Practice with the live "Build the sentence" game.
+
+**Exercises:** **Build** the sentence (live).
 
 ### Lesson 7.3: Past, present and future (New)
 
@@ -589,6 +664,8 @@ Teaching points:
 - **The "now" ending.** Every "now" form ends in *-ondulle*. Learners met *ulle* in "Yaan usar ulle" (I am fine).
 - **The future ending.** Most future forms end in *-pe*.
 - **A link to culture.** *nalpu* (dance) is related to *nalike* (dance), as in Pili Nalike (Unit 10).
+
+**Exercises:** **Sort** the verb forms into past, now or future, then a **Tense table** (new type): fill the gap, for example *toote* / ___ / *toope*.
 
 ### Lesson 7.4: Case endings (New)
 
@@ -611,11 +688,11 @@ Tie-ins:
 
 The example names come from the source page. Swapping them for everyday words, such as *ajjig* (to grandmother), would suit children better. A Tulu speaker should check any changes.
 
-### Practice and checkpoint
+**Exercises:** **Build** a word from its pieces (*ill* + *-D* = *illaD*), then a **Quiz**: "Which ending means *to*?"
 
-- **Proposed new game:** tense sorting into past, now or future, using the live sorting game.
-- **Live game:** "Build the sentence".
-- **Proposed new game:** "Add the ending", a quiz.
+### Checkpoint
+
+**Quiz** mixing verbs, tenses and endings, then **Build** two or three full sentences.
 
 ---
 
@@ -623,11 +700,11 @@ The example names come from the source page. Swapping them for everyday words, s
 
 **Goal:** read Tulu printed in the Kannada script.
 
-- **Lesson 8.1: Vowels.** The live vowel chart and letter sounds.
-- **Lesson 8.2: Consonants.** The live consonant chart, letter sounds and "Find the letter".
-- **Lesson 8.3: Words you already know.** Expand this from 10 words to about 40, drawn from Units 1 to 7. Every new word in this plan already comes in Kannada script (for example ತರೆ, ಇಲ್ಲ್, ಕೆಂಪು, ಕುಕ್ಕು), so this costs nothing to write.
-- **Lesson 8.4: Signboards and menus.** The live lesson. Consider adding fruit and vegetable names from Unit 5 as "market signs".
-- **Bonus: Proverbs.** The live lesson: five proverbs and a meaning quiz.
+- **Lesson 8.1: Vowels.** The live vowel chart and letter sounds. Exercises: **Alphabet chart** and **Letter sounds** (live).
+- **Lesson 8.2: Consonants.** The live consonant chart, letter sounds and "Find the letter". Exercises: **Alphabet chart**, **Letter sounds** and **Quiz**: "Find the letter" (live).
+- **Lesson 8.3: Words you already know.** Expand this from 10 words to about 40, drawn from Units 1 to 7. Every new word in this plan already comes in Kannada script (for example ತರೆ, ಇಲ್ಲ್, ಕೆಂಪು, ಕುಕ್ಕು), so this costs nothing to write. Exercises: **Read** the words (live game, with more words).
+- **Lesson 8.4: Signboards and menus.** The live lesson. Consider adding fruit and vegetable names from Unit 5 as "market signs". Exercises: **Read** the signboards (live).
+- **Bonus: Proverbs.** The live lesson: five proverbs and a meaning quiz. Exercises: **Proverbs** and **Quiz**: "What does it mean?" (live).
 
 Link from this unit to the Tulu Lipi page for learners who want the traditional Tigalari-based script.
 
@@ -652,6 +729,8 @@ Link from this unit to the Tulu Lipi page for learners who want the traditional 
 
 Tie-in: *alpa* and *mulpa* (there and here, Unit 3) fit naturally into direction practice.
 
+**Exercises:** **Match** the directions (live).
+
 ### Lesson 9.2: Taking an auto-rickshaw (Live)
 
 | Tulu | English |
@@ -659,6 +738,8 @@ Tie-in: *alpa* and *mulpa* (there and here, Unit 3) fit naturally into direction
 | Ir dUra pOvondullar? | Where are you going? |
 | Kudlag pova | Let's go to Mangaluru |
 | edoru nilpisi | Stop up ahead |
+
+**Exercises:** **Dialogue**: taking an auto-rickshaw (live).
 
 ### Lesson 9.3: Days of the week (Live)
 
@@ -671,6 +752,8 @@ Tie-in: *alpa* and *mulpa* (there and here, Unit 3) fit naturally into direction
 | Gurvara | Thursday |
 | Sukrara | Friday |
 | Sanyara | Saturday |
+
+**Exercises:** **Match** the days, then a **Quiz** such as "Which day comes after *Somara*?"
 
 ### Lesson 9.4: Times of day and wishes (mixed)
 
@@ -685,6 +768,8 @@ These wishes are new:
 
 Tie-in: *raatreda* in "Good night" comes from *raatri* (night), taught in the same lesson.
 
+**Exercises:** **Sort**: "Days, times or weather?" (live, covers 9.3 to 9.5), then a **Quiz** on the wishes: "It's bedtime. What do you say?"
+
 ### Lesson 9.5: Weather (Live)
 
 | Tulu | English |
@@ -692,6 +777,8 @@ Tie-in: *raatreda* in "Good night" comes from *raatri* (night), taught in the sa
 | barsa | Rain |
 | bisilu | Sunshine / heat |
 | chali | Cold |
+
+**Exercises:** Included in the 9.4 sorting game, plus **Listen and pick**.
 
 ### Bonus: Coastal slang (Live)
 
@@ -706,10 +793,11 @@ Tie-in: *raatreda* in "Good night" comes from *raatri* (night), taught in the sa
 
 Today the course has a "Coastal slang" bonus in both Unit 2 and Unit 5. This plan merges them into this one.
 
-### Practice and checkpoint
+**Exercises:** **Match** the slang (live).
 
-- **Live games:** match the directions, the auto-rickshaw dialogue, and "Days, times or weather?" sorting.
-- **Quiz:** a short round to finish the unit.
+### Checkpoint
+
+**Quiz**: the live "Quick quiz".
 
 ---
 
@@ -729,6 +817,8 @@ Today the course has a "Coastal slang" bonus in both Unit 2 and Unit 5. This pla
 | naga bana | A sacred grove of naga stones |
 | nagamandala | The multi-day serpent ceremony |
 
+**Exercises:** **Match** the ritual words (live).
+
 ### Lesson 10.2: Festivals and food (Live)
 
 | Tulu | English |
@@ -743,6 +833,8 @@ Today the course has a "Coastal slang" bonus in both Unit 2 and Unit 5. This pla
 | kori | Chicken curry |
 | rotti | Thin, crisp rice wafers |
 
+**Exercises:** **Drag**: festivals and food (live).
+
 ### Lesson 10.3: On the Yakshagana stage (Live)
 
 | Tulu | English |
@@ -754,6 +846,8 @@ Today the course has a "Coastal slang" bonus in both Unit 2 and Unit 5. This pla
 | chende | A loud, high cylindrical drum |
 | maddale | A barrel drum |
 | prasanga | A traditional Yakshagana play |
+
+**Exercises:** **Match** the stage words (live).
 
 ### Lesson 10.4: Wishes for special days (New)
 
@@ -768,9 +862,13 @@ Tie-ins:
 - *illokkel* (housewarming, Unit 6) also belongs here.
 - A proposed extra wish, "Happy Bisu", would need checking with a Tulu speaker.
 
+**Exercises:** **Match** each wish to its occasion, then a **Dialogue**: it's a friend's birthday, or a housewarming.
+
 ### Bonus: Paddana listening (Live)
 
 The YouTube clip of Divakara parava, sung by Vandana Rai Karkala.
+
+**Exercises:** **Video**: the clip, with a short listening note (live).
 
 ### Final checkpoint
 
