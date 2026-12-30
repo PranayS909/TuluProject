@@ -37,7 +37,7 @@ const COURSES = [
   // Units 8 to 10 were Units 3 to 5, so they keep their old progress keys.
   { key: "unit-3", name: "Unit 8", title: "Reading Tulu",      href: "unit8.html" },
   { key: "unit-5", name: "Unit 9", title: "Out and About",     href: "unit9.html" },
-  { key: "unit-4", name: "Unit 10", title: "Culture Deep-Dive", href: "unit10.html" },
+  { key: "unit-4", name: "Unit 10", title: "Culture and Celebrations", href: "unit10.html" },
 ];
 
 // Stories come from STORIES in stories-list.js (shared with the homepage).

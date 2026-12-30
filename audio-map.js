@@ -244,7 +244,9 @@ Object.entries(AUDIO_FILES).forEach(([term, file]) => {
 // encodeURI handles the file names that contain spaces.
 function audioSrc(term){
   if (!term) return null;
-  const file = AUDIO_FILES[term] || AUDIO_ALIASES[term.trim().toLowerCase()];
+  const key = term.trim().toLowerCase();
+  // "Neer?" (a one-word offer in a conversation) falls back to the "Neer" clip.
+  const file = AUDIO_FILES[term] || AUDIO_ALIASES[key] || AUDIO_ALIASES[key.replace(/[?!.]+$/, '')];
   return file ? encodeURI(`audio/${file}`) : null;
 }
 

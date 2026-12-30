@@ -1,6 +1,6 @@
 # Tulu course: 10-unit draft
 
-**Status:** draft for review. **All ten units are now on the website** (`unit1.js` to `unit10.js`). Units 1 to 7 are newly built; Units 8, 9 and 10 are the old Reading, Out and About and Culture units, moved. Unit 8 now reads about 40 words from Units 1 to 7 and has market signs; the Tuluva mess lesson has moved from Unit 9 into Unit 6.
+**Status:** draft for review. **All ten units are built on the website** (`unit1.js` to `unit10.js`), following the lessons and exercises below. Units 8, 9 and 10 are the old Reading, Out and About and Culture units, moved and expanded: Unit 8 reads about 40 words from Units 1 to 7, Unit 9 has the days quiz and the good morning and good night wishes, and Unit 10 has the wishes for special days and a course review. The Tuluva mess lesson has moved from Unit 9 into Unit 6.
 
 This plan combines two sources:
 

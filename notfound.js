@@ -10,7 +10,7 @@ const SITE_PAGES = [
   ['unit5.html', 'Unit 5: At the market'], ['unit6.html', 'Unit 6: Home and kitchen'],
   ['unit7.html', 'Unit 7: Actions and tenses'],
   ['unit8.html', 'Unit 8: Reading Tulu'], ['unit9.html', 'Unit 9: Out and about'],
-  ['unit10.html', 'Unit 10: Culture deep-dive'], ['story.html', 'Story time'],
+  ['unit10.html', 'Unit 10: Culture and celebrations'], ['story.html', 'Story time'],
   ['study.html', 'Words & phrases'], ['dictionary.html', 'Dictionary'],
   ['tulu-lipi.html', 'Learn Tulu Lipi'], ['transliterator.html', 'Transliterator & keyboard'],
   ['contribute.html', 'Suggest a word'], ['dashboard.html', 'Your dashboard'], ['register.html', 'Sign in'],
