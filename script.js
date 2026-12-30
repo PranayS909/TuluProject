@@ -246,7 +246,129 @@ const ROADMAP_UNITS = [
     ]
   },
   {
-    name:'Unit 3', title:'Reading Tulu', draft:true,
+    name:'Unit 3', title:'Asking Questions',
+    nodes:[
+      { type:'lesson', title:'Question words', status:'open',
+        desc:'Who, what, which, where, when, how and why.',
+        items:['Question words','Matching game','Which word do you need?'],
+        vocab:[
+          {tulu:'ehr', en:'who'}, {tulu:'ehreg', en:'to whom'},
+          {tulu:'daada', en:'what'}, {tulu:'ov', en:'which'},
+          {tulu:'olpa', en:'where'}, {tulu:'ehpa / edaga', en:'when'},
+          {tulu:'encha', en:'how'}, {tulu:'oyT', en:'in what'},
+          {tulu:'daaye', en:'why'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'This, That, Here & There', status:'open',
+        desc:'Point at things near you and far away.',
+        items:['Pointing words','Near or far?'],
+        vocab:[
+          {tulu:'indu', en:'this'}, {tulu:'av', en:'that'},
+          {tulu:'mulpa', en:'here'}, {tulu:'alpa', en:'there'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Everyday Questions', status:'open',
+        desc:'What is this, how much, what time, and did you eat?',
+        items:['Everyday questions','Questions & answers','At the shop'],
+        vocab:[
+          {tulu:'undu dAde?', en:'what is this?'},
+          {tulu:'nekk Eth?', en:'how much is this?'},
+          {tulu:'gaNTae EtAND?', en:'what time is it?'},
+          {tulu:'Ir dUra pOvondullar?', en:'where are you going? (polite)'},
+          {tulu:'vaNas aanDa?', en:'did you have food?'},
+          {tulu:'Cha aanda?', en:'did you have tea or coffee?'},
+          {tulu:'Ullara?', en:'are you there?'},
+        ],
+        source:[{label:'Raveesh Kumar — Common Phrases', url:'https://www.raveeshkumar.com/2009/05/learn-tulu-online-commonly-used-phrases.html'}] },
+      { type:'lesson', title:'Want & Don’t Want', status:'open',
+        desc:'Say yes or no when someone offers you food and drink.',
+        items:['Want and don’t want','At a friend’s house'],
+        vocab:[ {tulu:'bohDu', en:'want'}, {tulu:'boDchi', en:'don’t want'} ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'trophy', title:'Unit 3 Complete', status:'open',
+        desc:'You can ask simple questions and answer the ones people ask you.',
+        items:['Question and answer checkpoint'] },
+    ]
+  },
+  {
+    name:'Unit 4', title:'My Body and Colours',
+    nodes:[
+      { type:'lesson', title:'Head & Face', status:'open',
+        desc:'From your hair down to your neck.',
+        items:['Face words','Matching game','More of the face'],
+        vocab:[
+          {tulu:'tare', en:'head'}, {tulu:'kucchi / kujal', en:'hair'},
+          {tulu:'munDa', en:'forehead'}, {tulu:'kurbu', en:'eyebrow'},
+          {tulu:'kaNN', en:'eye'}, {tulu:'kaNNarenke', en:'eyelid'},
+          {tulu:'kebi', en:'ear'}, {tulu:'moonku', en:'nose'},
+          {tulu:'keppe', en:'cheek'}, {tulu:'bimma', en:'lip'},
+          {tulu:'kooli / paru', en:'tooth'}, {tulu:'naalayi', en:'tongue'},
+          {tulu:'kekkil / kanTel', en:'neck'}, {tulu:'donDe', en:'throat'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Hands & Fingers', status:'open',
+        desc:'Your hand, arm, palm and every finger.',
+        items:['Hand words','Match the fingers','Hand and arm'],
+        vocab:[
+          {tulu:'kai', en:'hand'}, {tulu:'raTTe', en:'arm'},
+          {tulu:'angai', en:'palm'}, {tulu:'birel', en:'finger'},
+          {tulu:'kombabirel', en:'thumb'}, {tulu:'naDpat birel', en:'middle finger'},
+          {tulu:'ungila birel', en:'ring finger'}, {tulu:'kinnibirel', en:'little finger'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'The Body', status:'open',
+        desc:'Chest, back, legs and feet, and the two words for “back”.',
+        items:['Body words','Name the body','Head to toe','Which “back”?'],
+        vocab:[
+          {tulu:'tigale', en:'chest'}, {tulu:'tigaledagooDu', en:'rib cage'},
+          {tulu:'beri', en:'back'}, {tulu:'berimullu', en:'spine'},
+          {tulu:'naTTel', en:'waist'}, {tulu:'maTTel', en:'lap'},
+          {tulu:'kaar', en:'leg'}, {tulu:'tuDe', en:'thigh'},
+          {tulu:'morampu', en:'knee'}, {tulu:'paada', en:'foot'},
+          {tulu:'elkoTe', en:'skeleton'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Colours', status:'open',
+        desc:'Seven colours, and the colours of things around you.',
+        items:['Colour words','Match the colours','What colour is it?'],
+        vocab:[
+          {tulu:'boldu', en:'white'}, {tulu:'kappu', en:'black'},
+          {tulu:'kempu', en:'red'}, {tulu:'manjolu', en:'yellow'},
+          {tulu:'pacche', en:'green'}, {tulu:'neeli', en:'blue'},
+          {tulu:'gulaabi', en:'pink'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'trophy', title:'Unit 4 Complete', status:'open',
+        desc:'You can name the parts of your body and the colours around you.',
+        items:['Checkpoint quiz'] },
+    ]
+  },
+  {
+    name:'Unit 5', title:'At the Market',
+    nodes:[
+      { type:'lesson', title:'Staples, fish, vegetables and fruit', status:'locked',
+        desc:'Shopping words, from rice and fish to mangoes, and bigger numbers for prices.',
+        items:['Being built'] },
+    ]
+  },
+  {
+    name:'Unit 6', title:'Home and Kitchen',
+    nodes:[
+      { type:'lesson', title:'The house, the spice box and cooking', status:'locked',
+        desc:'Rooms of the house, grains, spices, cooking words and eating at a Tuluva mess.',
+        items:['Being built'] },
+    ]
+  },
+  {
+    name:'Unit 7', title:'Actions and Tenses',
+    nodes:[
+      { type:'lesson', title:'Verbs, sentences and tenses', status:'locked',
+        desc:'Important verbs, simple sentences, past, present and future, and case endings.',
+        items:['Being built'] },
+    ]
+  },
+  {
+    name:'Unit 8', title:'Reading Tulu', draft:true,
     nodes:[
       { type:'lesson', title:'Kannada vowels', status:'open',
         desc:'Most modern Tulu is printed in the Kannada script. Start with the vowels.',
@@ -266,7 +388,27 @@ const ROADMAP_UNITS = [
     ]
   },
   {
-    name:'Unit 4', title:'Culture Deep-Dive',
+    name:'Unit 9', title:'Out and About', draft:true,
+    nodes:[
+      { type:'lesson', title:'Directions & transport', status:'open',
+        desc:'Left, right, straight on, and taking an auto-rickshaw.',
+        items:['Direction words','Auto-rickshaw conversation'] },
+      { type:'lesson', title:'Days, time & weather', status:'open',
+        desc:'Days of the week, times of day, rain and sunshine.',
+        items:['Days of the week','Times of day','Weather'] },
+      { type:'lesson', title:'At a Tuluva mess', status:'open',
+        desc:'Order coastal dishes, ask for water and praise the cook.',
+        items:['Dishes','Ordering conversation'] },
+      { type:'chest', title:'Bonus: Coastal slang', status:'open',
+        desc:'Casual words you might hear among friends on the coast.',
+        items:['Slang words','Matching game'] },
+      { type:'trophy', title:'Unit 9 quiz', status:'open',
+        desc:'A short round mixing everything from this unit.',
+        items:['Quiz'] },
+    ]
+  },
+  {
+    name:'Unit 10', title:'Culture Deep-Dive',
     nodes:[
       { type:'lesson', title:'Ritual words', status:'open',
         desc:'Words from Bhoota Kola, the Paddana tradition and Nagaradhane.',
@@ -285,32 +427,19 @@ const ROADMAP_UNITS = [
         items:['Sorting game','Quiz'] },
     ]
   },
-  {
-    name:'Unit 5', title:'Out and About', draft:true,
-    nodes:[
-      { type:'lesson', title:'Directions & transport', status:'open',
-        desc:'Left, right, straight on, and taking an auto-rickshaw.',
-        items:['Direction words','Auto-rickshaw conversation'] },
-      { type:'lesson', title:'Days, time & weather', status:'open',
-        desc:'Days of the week, times of day, rain and sunshine.',
-        items:['Days of the week','Times of day','Weather'] },
-      { type:'lesson', title:'At a Tuluva mess', status:'open',
-        desc:'Order coastal dishes, ask for water and praise the cook.',
-        items:['Dishes','Ordering conversation'] },
-      { type:'chest', title:'Bonus: Coastal slang', status:'open',
-        desc:'Casual words you might hear among friends on the coast.',
-        items:['Slang words','Matching game'] },
-      { type:'trophy', title:'Unit 5 quiz', status:'open',
-        desc:'A short round mixing everything from this unit.',
-        items:['Quiz'] },
-    ]
-  },
 ];
 
 // Units with a practice page of their own
 const UNIT_PRACTICE = {
-  'Unit 1':'unit1.html', 'Unit 2':'unit2.html', 'Unit 3':'unit3.html',
-  'Unit 4':'unit4.html', 'Unit 5':'unit5.html',
+  'Unit 1':'unit1.html', 'Unit 2':'unit2.html', 'Unit 3':'unit3.html', 'Unit 4':'unit4.html',
+  'Unit 8':'unit8.html', 'Unit 9':'unit9.html', 'Unit 10':'unit10.html',
+};
+// Progress key each practice page saves under (window.UNIT.key). Units 8 to 10
+// were Units 3 to 5 before the course grew to ten units, so they keep their old
+// keys and nobody loses progress.
+const UNIT_KEY = {
+  'Unit 1':'unit-1', 'Unit 2':'unit-2', 'Unit 3':'unit-questions', 'Unit 4':'unit-body',
+  'Unit 8':'unit-3', 'Unit 9':'unit-5', 'Unit 10':'unit-4',
 };
 
 const STATUS_LABEL = { complete:'Complete', current:'Up next', open:'Available', locked:'Coming soon' };
@@ -329,7 +458,7 @@ function initCourse(){
   const doneUnits = typeof TuluProgress !== 'undefined' ? TuluProgress.localDone() : [];
 
   ROADMAP_UNITS.forEach((unit, u) => {
-    if (doneUnits.includes(`unit-${u + 1}`)){
+    if (doneUnits.includes(UNIT_KEY[unit.name])){
       unit.nodes.forEach(n => { if (n.status !== 'locked') n.status = 'complete'; });
     }
     const states = unit.nodes.map(n => n.status).filter(s => s !== 'locked');
@@ -348,7 +477,7 @@ function initCourse(){
     card.innerHTML = `
       <header class="unit-head">
         <div>
-          <p class="unit-label">${unit.name} · ${unit.nodes.length} lessons</p>
+          <p class="unit-label">${unit.name} · ${unit.nodes.length} lesson${unit.nodes.length === 1 ? "" : "s"}</p>
           <h3 class="unit-title">${unit.title}</h3>
         </div>
         <span class="unit-state is-${unitState}">${unitStateLabel}</span>
@@ -370,13 +499,13 @@ function initCourse(){
   // Point "Continue" at the first unit not yet finished on this device.
   const btn = document.getElementById('continueBtn');
   if (btn){
-    const next = ROADMAP_UNITS.findIndex((unit, u) => UNIT_PRACTICE[unit.name] && !doneUnits.includes(`unit-${u + 1}`));
+    const next = ROADMAP_UNITS.findIndex((unit, u) => UNIT_PRACTICE[unit.name] && !doneUnits.includes(UNIT_KEY[unit.name]));
     if (next === -1){
       btn.href = 'unit1.html';
       btn.textContent = 'Review from Unit 1';
     } else {
       btn.href = UNIT_PRACTICE[ROADMAP_UNITS[next].name];
-      btn.textContent = doneUnits.length ? `Continue: Unit ${next + 1}` : 'Start Unit 1';
+      btn.textContent = doneUnits.length ? `Continue: ${ROADMAP_UNITS[next].name}` : 'Start Unit 1';
     }
   }
 

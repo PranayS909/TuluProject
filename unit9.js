@@ -1,5 +1,5 @@
 /* ===================================================================
-   UNIT 5: OUT AND ABOUT — content only (games live in unit-engine.js).
+   UNIT 9: OUT AND ABOUT (was Unit 5; internal key still unit-5) — content only (games live in unit-engine.js).
    Directions, time and weather, eating out, and coastal slang.
 
    DRAFT CONTENT: these words came from a planning list and have NOT
@@ -119,7 +119,8 @@ const QUIZ = [
 --------------------------------------------------------------- */
 window.UNIT = {
   key:'unit-5',
-  title:'Unit 5',
+  title:'Unit 9',
+  next:{ href:'unit10.html', label:'Go to Unit 10' },
   draft:true,
   steps:[
     { type:'learn', title:'Directions & places', desc:'Getting around town.', items:DIRECTIONS },

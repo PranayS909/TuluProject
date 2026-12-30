@@ -6,8 +6,9 @@
 const SITE_PAGES = [
   ['index.html', 'Home'],
   ['unit1.html', 'Unit 1: First words'], ['unit2.html', 'Unit 2: Me, You and My Family'],
-  ['unit3.html', 'Unit 3: Reading Tulu'], ['unit4.html', 'Unit 4: Culture deep-dive'],
-  ['unit5.html', 'Unit 5: Out and about'], ['story.html', 'Story time'],
+  ['unit3.html', 'Unit 3: Asking questions'], ['unit4.html', 'Unit 4: My body and colours'],
+  ['unit8.html', 'Unit 8: Reading Tulu'], ['unit9.html', 'Unit 9: Out and about'],
+  ['unit10.html', 'Unit 10: Culture deep-dive'], ['story.html', 'Story time'],
   ['study.html', 'Words & phrases'], ['dictionary.html', 'Dictionary'],
   ['tulu-lipi.html', 'Learn Tulu Lipi'], ['transliterator.html', 'Transliterator & keyboard'],
   ['contribute.html', 'Suggest a word'], ['dashboard.html', 'Your dashboard'], ['register.html', 'Sign in'],

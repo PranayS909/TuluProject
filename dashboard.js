@@ -29,9 +29,12 @@ const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 const COURSES = [
   { key: "unit-1", name: "Unit 1", title: "First Words",       href: "unit1.html" },
   { key: "unit-2", name: "Unit 2", title: "Me, You and My Family", href: "unit2.html" },
-  { key: "unit-3", name: "Unit 3", title: "Reading Tulu",      href: "unit3.html" },
-  { key: "unit-4", name: "Unit 4", title: "Culture Deep-Dive", href: "unit4.html" },
-  { key: "unit-5", name: "Unit 5", title: "Out and About",     href: "unit5.html" },
+  { key: "unit-questions", name: "Unit 3", title: "Asking Questions", href: "unit3.html" },
+  { key: "unit-body", name: "Unit 4", title: "My Body and Colours", href: "unit4.html" },
+  // Units 8 to 10 were Units 3 to 5, so they keep their old progress keys.
+  { key: "unit-3", name: "Unit 8", title: "Reading Tulu",      href: "unit8.html" },
+  { key: "unit-5", name: "Unit 9", title: "Out and About",     href: "unit9.html" },
+  { key: "unit-4", name: "Unit 10", title: "Culture Deep-Dive", href: "unit10.html" },
 ];
 
 // Stories come from STORIES in stories-list.js (shared with the homepage).
@@ -188,13 +191,13 @@ function renderCourses(userId, enrollments) {
   const wrap = document.getElementById("dashCourses");
   wrap.innerHTML = "";
 
-  COURSES.forEach((course, i) => {
+  COURSES.forEach((course) => {
     const status = enrollments.get(course.key);
 
     const row = document.createElement("div");
     row.className = `dash-course${status === "complete" ? " is-complete" : ""}`;
     row.innerHTML = `
-      <span class="dash-course-icon" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <span class="dash-course-icon" aria-hidden="true">${course.name.replace("Unit ", "").padStart(2, "0")}</span>
       <span class="dash-course-body">
         <span class="dash-course-name">${course.name}${status === "complete" ? " · complete" : ""}</span>
         <span class="dash-course-title">${course.title}</span>

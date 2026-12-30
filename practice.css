@@ -484,3 +484,6 @@
 .tree-node.is-you{ border-color:var(--text-strong); background:var(--text-strong); }
 .tree-node.is-you .drop-label{ color:#fff; }
 @media (max-width:560px){ .tree-node{ flex-basis:calc(50% - 5px); min-width:0; } }
+
+/* colour swatch for the colours game (Unit 4): a plain CSS square */
+.drop-swatch{ width:44px; height:44px; border-radius:var(--radius-lg); border:1px solid var(--line-strong); }

@@ -1,7 +1,7 @@
 /* ===================================================================
    UNIT ENGINE — runs every practice unit from a plain data object.
 
-   A unit page defines `window.UNIT` (see unit1.js … unit5.js):
+   A unit page defines `window.UNIT` (see unit1.js … unit10.js):
      { key:'unit-1', title:'First words', draft:false, steps:[ … ] }
 
    Step types (each step also takes title, desc, and optional kind):
@@ -354,7 +354,8 @@ function markComplete(i){
    (supabase-schema-progress.sql), so the animation never promises
    more than the account actually gets. Keep these in step with it.
 --------------------------------------------------------------- */
-const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
+// Must match complete_unit() in supabase-schema-progress.sql.
+const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-questions':100, 'unit-body':120, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
 const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs', 'twisters'];
 const isGraded = (step) => !UNGRADED.includes(step.type);
 
@@ -781,6 +782,7 @@ RENDERERS.drag = (body, step, i) => {
     const tile = el('div', 'drop-tile');
     tile.innerHTML = `
       ${p.dots ? `<span class="drop-dots" aria-hidden="true">${'<i></i>'.repeat(p.dots)}</span>` : ''}
+      ${p.swatch ? `<span class="drop-swatch" aria-hidden="true" style="background:${esc(p.swatch)}"></span>` : ''}
       <span class="drop-label">${esc(p.en)}</span>
       <span class="drop-fill"></span>
     `;

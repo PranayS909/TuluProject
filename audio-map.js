@@ -5,7 +5,7 @@
    The recordings in audio/ are named after the English meaning
    (e.g. family-members/husband.m4a), so each Tulu term is listed here
    with its file. Keys must match the term exactly as written in the
-   word lists (vocab-data.js / unit1–5.js). Where the two lists spell a
+   word lists (vocab-data.js / unit*.js). Where the two lists spell a
    word differently, both spellings are listed.
 
    To add a recording: put the file in audio/<folder>/ and add a line.
