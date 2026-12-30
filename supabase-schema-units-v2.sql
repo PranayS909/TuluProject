@@ -6,6 +6,7 @@
 --   unit-body       Unit 4: My Body and Colours  120 XP
 --   unit-market     Unit 5: At the Market        150 XP
 --   unit-home       Unit 6: Home and Kitchen     150 XP
+--   unit-verbs      Unit 7: Actions and Tenses   150 XP
 -- The old Units 3, 4 and 5 are now Units 8, 10 and 9. They keep their
 -- keys (unit-3, unit-4, unit-5), so nobody's progress or XP changes.
 --
@@ -36,6 +37,7 @@ begin
     when 'unit-body'      then 120  -- Unit 4: My Body and Colours
     when 'unit-market'    then 150  -- Unit 5: At the Market
     when 'unit-home'      then 150  -- Unit 6: Home and Kitchen
+    when 'unit-verbs'     then 150  -- Unit 7: Actions and Tenses
     -- Units 8 to 10 keep the keys they had as Units 3 to 5.
     when 'unit-3' then 120
     when 'unit-4' then 120

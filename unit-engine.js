@@ -356,7 +356,7 @@ function markComplete(i){
    more than the account actually gets. Keep these in step with it.
 --------------------------------------------------------------- */
 // Must match complete_unit() in supabase-schema-progress.sql.
-const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-questions':100, 'unit-body':120, 'unit-market':150, 'unit-home':150, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
+const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-questions':100, 'unit-body':120, 'unit-market':150, 'unit-home':150, 'unit-verbs':150, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
 const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs', 'twisters'];
 const isGraded = (step) => !UNGRADED.includes(step.type);
 
@@ -831,6 +831,9 @@ RENDERERS.drag = (body, step, i) => {
 RENDERERS.tree = (body, step, i) => {
   const tray = el('div', 'drag-tray');
   const tree = el('div', 'tree');
+  // layout:'table' draws the same game as a grid with no connecting lines
+  // (Unit 7's tense table); doneText replaces the family-tree wording.
+  if (step.layout === 'table') tree.classList.add('is-table');
   const status = el('p', 'u1-ex-status');
   status.setAttribute('aria-live', 'polite');
   body.append(tray, tree, status);
@@ -841,7 +844,7 @@ RENDERERS.tree = (body, step, i) => {
   let selectedChip = null, placed = 0;
   const chips = new Map();
   const update = () => {
-    status.textContent = placed === blanks.length ? 'Family tree complete!' : `${placed} / ${blanks.length} placed`;
+    status.textContent = placed === blanks.length ? (step.doneText || 'Family tree complete!') : `${placed} / ${blanks.length} placed`;
   };
 
   shuffle(blanks).forEach(n => {
@@ -865,6 +868,12 @@ RENDERERS.tree = (body, step, i) => {
     });
     tray.appendChild(chip);
   });
+
+  if (step.columns){
+    const head = el('div', 'tree-row is-head');
+    step.columns.forEach(c => head.appendChild(el('div', 'drop-tile tree-node', `<span class="drop-label">${esc(c)}</span>`)));
+    tree.appendChild(head);
+  }
 
   step.rows.forEach(row => {
     const r = el('div', 'tree-row');

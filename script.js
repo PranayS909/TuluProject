@@ -449,9 +449,45 @@ const ROADMAP_UNITS = [
   {
     name:'Unit 7', title:'Actions and Tenses',
     nodes:[
-      { type:'lesson', title:'Verbs, sentences and tenses', status:'locked',
-        desc:'Important verbs, simple sentences, past, present and future, and case endings.',
-        items:['Being built'] },
+      { type:'lesson', title:'Important Verbs', status:'open',
+        desc:'Go, come, sit, stand, see, do, catch and leave.',
+        items:['Verb words','Matching game','Do what you are told'],
+        vocab:[
+          {tulu:'pohla', en:'go'}, {tulu:'bala', en:'come'},
+          {tulu:'kuldu', en:'sit'}, {tulu:'untudu', en:'stand'},
+          {tulu:'toola', en:'see / look'}, {tulu:'malpu', en:'do'},
+          {tulu:'patt', en:'catch / hold'}, {tulu:'buDu', en:'leave'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Simple Sentences', status:'open',
+        desc:'Short sentences, and why the verb comes last.',
+        items:['Sentence cards','Build the sentence','Who’s going?'],
+        vocab:[
+          {tulu:'yAn pOpae', en:'I go'}, {tulu:'Aye pOpe', en:'he goes'},
+          {tulu:'mOlu pOpal', en:'she goes'}, {tulu:'yAn sAleg pOpae', en:'I go to school'},
+          {tulu:'enkulu dinola pEpar Oduva', en:'we read the newspaper daily'},
+        ] },
+      { type:'lesson', title:'Past, Now & Future', status:'open',
+        desc:'Say what you did, are doing and will do, by changing the ending.',
+        items:['Two verbs in full','Past, now or future?','Tense table'],
+        vocab:[
+          {tulu:'toote', en:'I saw'}, {tulu:'toovondulle', en:'I am seeing'},
+          {tulu:'toope', en:'I will see'}, {tulu:'parte', en:'I drank'},
+          {tulu:'parondulle', en:'I am drinking'}, {tulu:'parpe', en:'I will drink'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu Grammar', url:'https://tulunadamahathme.in/Learningsource/tulu-grammar'}] },
+      { type:'lesson', title:'Case Endings', status:'open',
+        desc:'The endings that mean to, in, from and of.',
+        items:['Ending cards','Build the word','Which ending?'],
+        vocab:[
+          {tulu:'-g', en:'to (sAleg, to school)'}, {tulu:'-D / -Da', en:'in / at (illaD, in the house)'},
+          {tulu:'-rd', en:'from / by'}, {tulu:'-a', en:'of / ’s'},
+          {tulu:'-e', en:'the one doing it'}, {tulu:'-n', en:'the one it is done to'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu Grammar', url:'https://tulunadamahathme.in/Learningsource/tulu-grammar'}] },
+      { type:'trophy', title:'Unit 7 Complete', status:'open',
+        desc:'You can give simple commands, build sentences and talk about past, present and future.',
+        items:['Checkpoint quiz','Final sentences'] },
     ]
   },
   {
@@ -464,11 +500,11 @@ const ROADMAP_UNITS = [
         desc:'Every consonant, with its built-in "a" sound.',
         items:['Consonant chart','Letter-to-sound game','Find the letter'] },
       { type:'lesson', title:'Words you already know', status:'open',
-        desc:'Read words from Units 1 and 2 written in Kannada script.',
-        items:['Numbers','Family','Greetings'] },
+        desc:'Read about 40 words from Units 1 to 7 written in Kannada script.',
+        items:['Units 1 to 4','Units 5 to 7'] },
       { type:'lesson', title:'Signboards & menus', status:'open',
         desc:'Read the kinds of signs you see around Mangaluru and Udupi.',
-        items:['Hotel & bus stand','Place names','Shops'] },
+        items:['Hotel & bus stand','Place names','Shops','Market signs'] },
       { type:'chest', title:'Bonus: Proverbs', status:'open',
         desc:'Five Tulu proverbs, with what they say word for word and what they really mean.',
         items:['Proverbs with word-for-word meanings','Meaning quiz'] },
@@ -516,7 +552,7 @@ const ROADMAP_UNITS = [
 // Units with a practice page of their own
 const UNIT_PRACTICE = {
   'Unit 1':'unit1.html', 'Unit 2':'unit2.html', 'Unit 3':'unit3.html', 'Unit 4':'unit4.html',
-  'Unit 5':'unit5.html', 'Unit 6':'unit6.html',
+  'Unit 5':'unit5.html', 'Unit 6':'unit6.html', 'Unit 7':'unit7.html',
   'Unit 8':'unit8.html', 'Unit 9':'unit9.html', 'Unit 10':'unit10.html',
 };
 // Progress key each practice page saves under (window.UNIT.key). Units 8 to 10
@@ -524,7 +560,7 @@ const UNIT_PRACTICE = {
 // keys and nobody loses progress.
 const UNIT_KEY = {
   'Unit 1':'unit-1', 'Unit 2':'unit-2', 'Unit 3':'unit-questions', 'Unit 4':'unit-body',
-  'Unit 5':'unit-market', 'Unit 6':'unit-home',
+  'Unit 5':'unit-market', 'Unit 6':'unit-home', 'Unit 7':'unit-verbs',
   'Unit 8':'unit-3', 'Unit 9':'unit-5', 'Unit 10':'unit-4',
 };
 

@@ -14,7 +14,7 @@ alter table public.profiles add column if not exists last_active_on date;
 -- 2. One row per unit a learner has finished.
 create table if not exists public.unit_completions (
   user_id uuid not null references public.profiles (id) on delete cascade,
-  unit_key text not null,                 -- 'unit-1', 'unit-2', 'unit-questions', 'unit-body', 'unit-market', 'unit-home', 'unit-3' … 'unit-5'
+  unit_key text not null,                 -- 'unit-1', 'unit-2', 'unit-questions', 'unit-body', 'unit-market', 'unit-home', 'unit-verbs', 'unit-3' … 'unit-5'
   completed_at timestamptz not null default now(),
   primary key (user_id, unit_key)
 );
@@ -51,6 +51,7 @@ begin
     when 'unit-body'      then 120  -- Unit 4: My Body and Colours
     when 'unit-market'    then 150  -- Unit 5: At the Market
     when 'unit-home'      then 150  -- Unit 6: Home and Kitchen
+    when 'unit-verbs'     then 150  -- Unit 7: Actions and Tenses
     -- Units 8 to 10 keep the keys they had as Units 3 to 5.
     when 'unit-3' then 120
     when 'unit-4' then 120

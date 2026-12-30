@@ -221,7 +221,7 @@ const asCards = (list) => list.map(x => ({ tulu:x.term, kn:x.kn, en:x.def }));
 window.UNIT = {
   key:'unit-home', // new in the 10-unit course
   title:'Unit 6',
-  next:{ href:'unit8.html', label:'Go to Unit 8: Reading Tulu' },
+  next:{ href:'unit7.html', label:'Go to Unit 7' },
   steps:[
     // 6.1 The house
     { type:'learn', title:'Outside the house', desc:'Tap a card to see what each word means.', items:asCards(LEARN_OUTSIDE), note:OUTSIDE_NOTE },

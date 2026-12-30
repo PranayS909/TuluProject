@@ -502,3 +502,16 @@
 .price-tag.is-correct{ border-color:var(--success); background:var(--success-wash); color:var(--success); }
 .price-tag.is-wrong{ border-color:var(--danger); background:var(--danger-wash); color:var(--danger); }
 @media (max-width:560px){ .price-tags{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+
+/* tree game drawn as a table (Unit 7 tense table): no connectors, fixed columns */
+.tree.is-table{ gap:10px; }
+.tree.is-table .tree-row::before{ display:none; }
+.tree.is-table .tree-row{ flex-wrap:nowrap; }
+.tree.is-table .tree-node{ max-width:none; min-height:72px; }
+.tree.is-table .tree-row.is-head .tree-node{ min-height:0; border:0; background:none; padding:4px; }
+.tree.is-table .tree-row.is-head .drop-label{ font-size:13px; font-weight:600; color:var(--text-muted, #666); text-transform:uppercase; letter-spacing:.04em; }
+@media (max-width:560px){
+  .tree.is-table .tree-row{ gap:6px; }
+  .tree.is-table .tree-node{ flex-basis:0; padding:8px 4px; }
+  .tree.is-table .tree-node .drop-label{ font-size:13px; }
+}
