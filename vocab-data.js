@@ -61,7 +61,7 @@ const STUDY_SECTIONS = [
   {
     id:'family', title:'Family',
     desc:'Tulu kinship terms are very specific — a different word for almost every relation.',
-    crosslink:{ label:'Practice family words in Unit 1 →', href:'unit1.html' },
+    crosslink:{ label:'Practice family words in Unit 2 →', href:'unit2.html' },
     groups:[
       { name:'Immediate Family', items:[
         { tulu:'appae (amma)', en:'Mother / Mummy' },
@@ -111,7 +111,7 @@ const STUDY_SECTIONS = [
   {
     id:'market', title:'Market Words',
     desc:'What you’ll actually hear and say at a Mangalorean market.',
-    crosslink:{ label:'Practice market words in Unit 2 →', href:'unit2.html' },
+    crosslink:{ label:'Practice market words in Unit 5 →', href:'unit5.html' },
     groups:[
       { name:'Grains & Staples', items:[
         { tulu:'Ari', en:'Raw rice (the absolute core staple of Tulunadu)' },

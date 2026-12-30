@@ -1,9 +1,11 @@
 -- ===================================================================
 -- Ten-unit course (run once in the Supabase SQL editor).
 --
--- Adds the two new units to complete_unit():
+-- Adds the new units to complete_unit():
 --   unit-questions  Unit 3: Asking Questions     100 XP
 --   unit-body       Unit 4: My Body and Colours  120 XP
+--   unit-market     Unit 5: At the Market        150 XP
+--   unit-home       Unit 6: Home and Kitchen     150 XP
 -- The old Units 3, 4 and 5 are now Units 8, 10 and 9. They keep their
 -- keys (unit-3, unit-4, unit-5), so nobody's progress or XP changes.
 --
@@ -32,6 +34,8 @@ begin
     when 'unit-2' then 100
     when 'unit-questions' then 100  -- Unit 3: Asking Questions
     when 'unit-body'      then 120  -- Unit 4: My Body and Colours
+    when 'unit-market'    then 150  -- Unit 5: At the Market
+    when 'unit-home'      then 150  -- Unit 6: Home and Kitchen
     -- Units 8 to 10 keep the keys they had as Units 3 to 5.
     when 'unit-3' then 120
     when 'unit-4' then 120

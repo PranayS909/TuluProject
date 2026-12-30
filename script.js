@@ -346,17 +346,104 @@ const ROADMAP_UNITS = [
   {
     name:'Unit 5', title:'At the Market',
     nodes:[
-      { type:'lesson', title:'Staples, fish, vegetables and fruit', status:'locked',
-        desc:'Shopping words, from rice and fish to mangoes, and bigger numbers for prices.',
-        items:['Being built'] },
+      { type:'lesson', title:'Staples', status:'open',
+        desc:'Rice, flour, lentils, oil, ghee, water and milk.',
+        items:['Staple words','Matching game'],
+        vocab:[
+          {tulu:'Ari', en:'raw rice'}, {tulu:'Urpel Ari', en:'boiled (parboiled) rice'},
+          {tulu:'Nuji', en:'broken rice'}, {tulu:'Artha', en:'flour'},
+          {tulu:'Baajil', en:'beaten rice (poha)'}, {tulu:'Bele', en:'lentils'},
+          {tulu:'Enme', en:'cooking oil'}, {tulu:'Nenpu', en:'ghee'},
+          {tulu:'Neer', en:'water'}, {tulu:'Pela', en:'milk'},
+        ] },
+      { type:'lesson', title:'Fish & Seafood', status:'open',
+        desc:'Name the fish properly and the stall keeper will notice.',
+        items:['Fish words','Which fish?','At the fish stall'],
+        vocab:[
+          {tulu:'Meen', en:'fish'}, {tulu:'Bangude', en:'mackerel'},
+          {tulu:'Anjal / Surmai', en:'kingfish'}, {tulu:'Boothai', en:'sardines'},
+          {tulu:'Muru', en:'reef cod'}, {tulu:'Yetti', en:'prawns'},
+          {tulu:'Denji', en:'crab'}, {tulu:'Noonji', en:'squid'},
+        ] },
+      { type:'lesson', title:'Vegetables', status:'open',
+        desc:'From onions and chillies to gourds, coconut and neem leaves.',
+        items:['Vegetable words','Matching game','Which vegetable?'],
+        vocab:[
+          {tulu:'Ulli / Nirulli', en:'onion'}, {tulu:'Bollulli', en:'garlic'},
+          {tulu:'Inji', en:'ginger'}, {tulu:'Paji Munchi', en:'green chilli'},
+          {tulu:'Kanchala', en:'bitter gourd'}, {tulu:'Bende', en:'okra'},
+          {tulu:'baTaaTe', en:'potato'}, {tulu:'badane', en:'brinjal'},
+          {tulu:'irekohs', en:'cabbage'}, {tulu:'taaraayi', en:'coconut'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Fruit', status:'open',
+        desc:'Mangoes, bananas, jackfruit and more, and the second words you may hear for some of them.',
+        items:['Fruit words','Vegetable or fruit?','Also heard'],
+        vocab:[
+          {tulu:'Pelakaayi', en:'jackfruit'}, {tulu:'Gua', en:'guava'},
+          {tulu:'Booruda', en:'watermelon'}, {tulu:'kukku', en:'mango'},
+          {tulu:'parnd', en:'banana'}, {tulu:'naarangaay', en:'lemon'},
+          {tulu:'chikku', en:'chikoo'}, {tulu:'nellikaay', en:'gooseberry'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Prices & Big Numbers', status:'open',
+        desc:'The tens, the hundreds and a thousand, then bargaining at the fish stall.',
+        items:['Price tags','Bigger prices','Haggling at the fish stall'],
+        vocab:[
+          {tulu:'aiva', en:'50'}, {tulu:'nUdu', en:'100'},
+          {tulu:'irnoodu', en:'200'}, {tulu:'ainoodu', en:'500'},
+          {tulu:'saara', en:'1000'}, {tulu:'nekk Eth?', en:'how much is this?'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'trophy', title:'Unit 5 Complete', status:'open',
+        desc:'You can shop for food, name what you buy and understand the price.',
+        items:['At the market','Checkpoint quiz'] },
     ]
   },
   {
     name:'Unit 6', title:'Home and Kitchen',
     nodes:[
-      { type:'lesson', title:'The house, the spice box and cooking', status:'locked',
-        desc:'Rooms of the house, grains, spices, cooking words and eating at a Tuluva mess.',
-        items:['Being built'] },
+      { type:'lesson', title:'The House', status:'open',
+        desc:'The parts of a traditional Tulu Nadu house, from the courtyard to the roof tiles.',
+        items:['Outside the house','Inside the house','Around the house','Inside or outside?'],
+        vocab:[
+          {tulu:'ill', en:'house'}, {tulu:'illokkel', en:'housewarming'},
+          {tulu:'jaal', en:'courtyard'}, {tulu:'jagali', en:'veranda'},
+          {tulu:'baakil / kaDi', en:'door'}, {tulu:'kanDi', en:'window'},
+          {tulu:'chaavaDi', en:'hall'}, {tulu:'aDpil', en:'kitchen'},
+          {tulu:'maaD', en:'roof'}, {tulu:'ohDu / ohDil', en:'roof tile'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Grains & Pulses', status:'open',
+        desc:'Ragi, wheat and the dals, and the difference between raw and cooked rice.',
+        items:['Grain words','Matching game','Raw rice or cooked rice?'],
+        vocab:[
+          {tulu:'nuppu', en:'cooked rice'}, {tulu:'raagi', en:'finger millet'},
+          {tulu:'gohdi', en:'wheat'}, {tulu:'urdu', en:'black gram'},
+          {tulu:'togari', en:'toor dal'}, {tulu:'kuDu', en:'horse gram'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'The Spice Box', status:'open',
+        desc:'Salt, pepper, turmeric and the rest of the masala tin.',
+        items:['Spice words','Which spice?','Also heard'],
+        vocab:[
+          {tulu:'Uppu', en:'salt'}, {tulu:'Churki', en:'black pepper'},
+          {tulu:'Thore', en:'cumin'}, {tulu:'Sarsu', en:'mustard seeds'},
+          {tulu:'manjal / manjol', en:'turmeric'}, {tulu:'mette', en:'fenugreek'},
+          {tulu:'ing', en:'asafoetida'}, {tulu:'beeja', en:'cashew'},
+        ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'Cooking', status:'open',
+        desc:'The stove, the firewood and the curry.',
+        items:['Cooking words','Cooking thing or food?'],
+        vocab:[ {tulu:'dikkel', en:'stove'}, {tulu:'kanak', en:'firewood'}, {tulu:'kajipu', en:'curry'} ],
+        source:[{label:'Tulunada Mahathme — Learn Tulu', url:'https://tulunadamahathme.in/'}] },
+      { type:'lesson', title:'At a Tuluva Mess', status:'open',
+        desc:'Order coastal dishes, ask for water and praise the cook.',
+        items:['Dishes','Match the dishes','Ordering lunch'] },
+      { type:'trophy', title:'Unit 6 Complete', status:'open',
+        desc:'You can name the parts of a house, talk about the kitchen and order a meal.',
+        items:['Where does it belong?','Checkpoint quiz'] },
     ]
   },
   {
@@ -396,9 +483,6 @@ const ROADMAP_UNITS = [
       { type:'lesson', title:'Days, time & weather', status:'open',
         desc:'Days of the week, times of day, rain and sunshine.',
         items:['Days of the week','Times of day','Weather'] },
-      { type:'lesson', title:'At a Tuluva mess', status:'open',
-        desc:'Order coastal dishes, ask for water and praise the cook.',
-        items:['Dishes','Ordering conversation'] },
       { type:'chest', title:'Bonus: Coastal slang', status:'open',
         desc:'Casual words you might hear among friends on the coast.',
         items:['Slang words','Matching game'] },
@@ -432,6 +516,7 @@ const ROADMAP_UNITS = [
 // Units with a practice page of their own
 const UNIT_PRACTICE = {
   'Unit 1':'unit1.html', 'Unit 2':'unit2.html', 'Unit 3':'unit3.html', 'Unit 4':'unit4.html',
+  'Unit 5':'unit5.html', 'Unit 6':'unit6.html',
   'Unit 8':'unit8.html', 'Unit 9':'unit9.html', 'Unit 10':'unit10.html',
 };
 // Progress key each practice page saves under (window.UNIT.key). Units 8 to 10
@@ -439,6 +524,7 @@ const UNIT_PRACTICE = {
 // keys and nobody loses progress.
 const UNIT_KEY = {
   'Unit 1':'unit-1', 'Unit 2':'unit-2', 'Unit 3':'unit-questions', 'Unit 4':'unit-body',
+  'Unit 5':'unit-market', 'Unit 6':'unit-home',
   'Unit 8':'unit-3', 'Unit 9':'unit-5', 'Unit 10':'unit-4',
 };
 

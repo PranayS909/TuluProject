@@ -487,3 +487,18 @@
 
 /* colour swatch for the colours game (Unit 4): a plain CSS square */
 .drop-swatch{ width:44px; height:44px; border-radius:var(--radius-lg); border:1px solid var(--line-strong); }
+
+/* price game (Unit 5): price tags to tap */
+.price-said .price-word{ font-family:var(--font-serif); font-size:1.4em; color:var(--text-strong); margin-left:6px; }
+.price-tags{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:8px; }
+.price-tag{
+  padding:18px 10px; border-radius:var(--radius-lg);
+  background:var(--surface); border:1px solid var(--line-strong);
+  font-size:20px; font-weight:600; color:var(--text-strong); font-variant-numeric:tabular-nums;
+  transition:border-color .2s, background .2s;
+}
+.price-tag:hover:not(:disabled){ border-color:var(--accent); background:var(--accent-wash); }
+.price-tag:disabled{ cursor:default; }
+.price-tag.is-correct{ border-color:var(--success); background:var(--success-wash); color:var(--success); }
+.price-tag.is-wrong{ border-color:var(--danger); background:var(--danger-wash); color:var(--danger); }
+@media (max-width:560px){ .price-tags{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }

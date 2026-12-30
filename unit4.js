@@ -188,7 +188,7 @@ const asCards = (list) => list.map(x => ({ tulu:x.term, kn:x.kn, en:x.def }));
 window.UNIT = {
   key:'unit-body', // new in the 10-unit course; old Unit 4 (unit-4) is now Unit 10
   title:'Unit 4',
-  next:{ href:'unit8.html', label:'Go to Unit 8: Reading Tulu' },
+  next:{ href:'unit5.html', label:'Go to Unit 5' },
   steps:[
     // 4.1 Head and face
     { type:'learn', title:'Head and face', desc:'Tap a card to see what each word means.', items:asCards(LEARN_HEAD), note:HEAD_NOTE },

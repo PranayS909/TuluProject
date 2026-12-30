@@ -31,6 +31,8 @@ const COURSES = [
   { key: "unit-2", name: "Unit 2", title: "Me, You and My Family", href: "unit2.html" },
   { key: "unit-questions", name: "Unit 3", title: "Asking Questions", href: "unit3.html" },
   { key: "unit-body", name: "Unit 4", title: "My Body and Colours", href: "unit4.html" },
+  { key: "unit-market", name: "Unit 5", title: "At the Market", href: "unit5.html" },
+  { key: "unit-home", name: "Unit 6", title: "Home and Kitchen", href: "unit6.html" },
   // Units 8 to 10 were Units 3 to 5, so they keep their old progress keys.
   { key: "unit-3", name: "Unit 8", title: "Reading Tulu",      href: "unit8.html" },
   { key: "unit-5", name: "Unit 9", title: "Out and About",     href: "unit9.html" },

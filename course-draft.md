@@ -1,6 +1,6 @@
 # Tulu course: 10-unit draft
 
-**Status:** draft for review. **Units 1 to 4 are now built on the website** (`unit1.js` to `unit4.js`). The old Reading, Out and About and Culture units have moved to Units 8, 9 and 10 (`unit8.js`, `unit9.js`, `unit10.js`); the mess lesson stays in Unit 9 until Unit 6 is built. Units 5 to 7 are not built yet.
+**Status:** draft for review. **Units 1 to 6 are now built on the website** (`unit1.js` to `unit6.js`). The old Reading, Out and About and Culture units have moved to Units 8, 9 and 10 (`unit8.js`, `unit9.js`, `unit10.js`), and the Tuluva mess lesson has moved from Unit 9 into Unit 6. Unit 7 is not built yet.
 
 This plan combines two sources:
 

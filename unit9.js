@@ -1,6 +1,7 @@
 /* ===================================================================
    UNIT 9: OUT AND ABOUT (was Unit 5; internal key still unit-5) — content only (games live in unit-engine.js).
-   Directions, time and weather, eating out, and coastal slang.
+   Directions, time and weather, and coastal slang. (The Tuluva mess
+   lesson moved to Unit 6, Home and Kitchen.)
 
    DRAFT CONTENT: these words came from a planning list and have NOT
    been checked by a Tulu speaker. Some may be regional, some may be
@@ -63,38 +64,7 @@ const WEATHER = [
   { tulu:'chali', en:'cold', bin:'weather' },
 ];
 
-const EATING_OUT = [
-  { tulu:'Neer Dosa', en:'thin, lacy rice crêpes' },
-  { tulu:'Kori Rotti', en:'chicken curry with crisp rice wafers' },
-  { tulu:'Bangude Pulimunchi', en:'mackerel in a sour, spicy masala' },
-  { tulu:'Urpel Ari', en:'boiled (parboiled) rice' },
-  { tulu:'Onji glass neer korle', en:'Please give me a glass of water' },
-  { tulu:'Vanas bhaari laikeyundu', en:'The food is very tasty' },
-];
 
-const MESS_DIALOGUE = [
-  { who:'them', tulu:'Ulai bale', en:'Come in' },
-  { who:'them', tulu:'Kullule', en:'Please sit down' },
-  { who:'you', goal:'Ask for a glass of water.', options:[
-    { tulu:'Onji glass neer korle', en:'Please give me a glass of water', correct:true },
-    { tulu:'Vanas bhaari laikeyundu', en:'The food is very tasty' },
-    { tulu:'nekk Eth?', en:'How much is this?' },
-  ]},
-  { who:'you', goal:'Order the dish with crisp rice wafers.', options:[
-    { tulu:'Kori Rotti', en:'Chicken curry with rice wafers', correct:true },
-    { tulu:'Neer Dosa', en:'Lacy rice crêpes' },
-    { tulu:'Bangude Pulimunchi', en:'Mackerel in sour, spicy masala' },
-  ]},
-  { who:'you', goal:'Tell them the food was delicious.', options:[
-    { tulu:'Vanas bhaari laikeyundu', en:'The food is very tasty', correct:true },
-    { tulu:'Onji glass neer korle', en:'Please give me a glass of water' },
-  ]},
-  { who:'you', goal:'Thank them and say goodbye.', options:[
-    { tulu:'Solmelu', en:'Thank you', correct:true },
-    { tulu:'Ullara?', en:'Are you there?' },
-  ]},
-  { who:'them', tulu:'Barpe', en:'Goodbye' },
-];
 
 const SLANG = [
   { tulu:'Maare', en:'friend / mate' },
@@ -109,7 +79,7 @@ const QUIZ = [
   { prompt:'What does "edoru" mean?', answer:'forward / straight on', choices:['forward / straight on', 'back', 'left', 'road'] },
   { prompt:'How do you say "Monday"?', answer:'Somara', choices:['Somara', 'Aitara', 'Budara', 'Sanyara'] },
   { prompt:'What does "barsa" mean?', answer:'rain', choices:['rain', 'cold', 'night', 'sea'] },
-  { prompt:'Which phrase asks for water?', answer:'Onji glass neer korle', choices:['Onji glass neer korle', 'Vanas bhaari laikeyundu', 'edoru nilpisi', 'Kudlag pova'] },
+  { prompt:'How do you ask the driver to stop up ahead?', answer:'edoru nilpisi', choices:['edoru nilpisi', 'Kudlag pova', 'tenta', 'maarga'] },
   { prompt:'What does "kadal" mean?', answer:'sea / beach', choices:['sea / beach', 'shop', 'town / village', 'road'] },
   { prompt:'What does "kandele" mean?', answer:'morning', choices:['morning', 'evening', 'afternoon', 'night'] },
 ];
@@ -119,6 +89,7 @@ const QUIZ = [
 --------------------------------------------------------------- */
 window.UNIT = {
   key:'unit-5',
+  version:2, // the mess lesson moved to Unit 6, so saved step positions changed
   title:'Unit 9',
   next:{ href:'unit10.html', label:'Go to Unit 10' },
   draft:true,
@@ -130,8 +101,6 @@ window.UNIT = {
     { type:'sort', title:'Days, times or weather?', desc:'Tap a word, then tap its group.',
       bins:[ { key:'days', label:'Days of the week' }, { key:'time', label:'Times of day' }, { key:'weather', label:'Weather' } ],
       items:[...shuffle(DAYS).slice(0, 4), ...TIMES, ...WEATHER] },
-    { type:'learn', title:'At a Tuluva mess', desc:'Coastal dishes and the phrases to order them.', items:EATING_OUT },
-    { type:'dialogue', title:'Ordering lunch', desc:'Choose what to say at each turn.', speaker:'Waiter', lines:MESS_DIALOGUE },
     { type:'learn', kind:'Bonus', title:'Coastal slang', desc:'Casual words you might hear among friends.', items:SLANG,
       note:'Slang changes fast and differs between towns, and some of these are shared with coastal Kannada. Check with a Tulu speaker before using them.' },
     { type:'match', kind:'Bonus', title:'Match the slang', desc:'Tap a word, then its meaning.', pairs:SLANG },

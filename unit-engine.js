@@ -166,7 +166,7 @@ function initControls(){
 const KIND_LABEL = {
   learn:'Learn', alphabet:'Learn', quiz:'Quiz',
   match:'Game', drag:'Game', tree:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
-  sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read', twisters:'Bonus',
+  sort:'Game', price:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read', twisters:'Bonus',
 };
 
 /* ---------------------------------------------------------------
@@ -269,6 +269,7 @@ function startUnit(unit){
     </div>
     <div class="u1-done-actions">
       <button class="btn btn-lg" type="button" id="replayBtn">Play the unit again</button>
+      ${unit.also ? `<a href="${unit.also.href}" class="btn btn-lg">${esc(unit.also.label)}</a>` : ''}
       ${unit.next
         ? `<a href="${unit.next.href}" class="btn btn-dark btn-lg">${esc(unit.next.label)} <span class="arr-dot" aria-hidden="true">→</span></a>`
         : `<a href="index.html#course" class="btn btn-dark btn-lg">Back to the course <span class="arr-dot" aria-hidden="true">→</span></a>`}
@@ -355,7 +356,7 @@ function markComplete(i){
    more than the account actually gets. Keep these in step with it.
 --------------------------------------------------------------- */
 // Must match complete_unit() in supabase-schema-progress.sql.
-const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-questions':100, 'unit-body':120, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
+const UNIT_XP = { 'unit-1':100, 'unit-2':100, 'unit-questions':100, 'unit-body':120, 'unit-market':150, 'unit-home':150, 'unit-3':120, 'unit-4':120, 'unit-5':150 };
 const UNGRADED = ['learn', 'alphabet', 'video', 'proverbs', 'twisters'];
 const isGraded = (step) => !UNGRADED.includes(step.type);
 
@@ -1089,6 +1090,61 @@ RENDERERS.listen = (body, step, i) => {
           btn.classList.add('is-wrong');
           wrap.querySelectorAll('.quiz-choice').forEach(b => { if (b.dataset.tulu === answer.tulu) b.classList.add('is-correct'); });
           fb.textContent = `It was "${answer.tulu}", meaning "${answer.en}".`;
+          fb.className = 'quiz-feedback is-wrong';
+        }
+        setTimeout(() => { r++; render(); }, 1700);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+  render();
+};
+
+/* ----- price: hear (or read) a price in Tulu, tap the matching tag -----
+   items: [{ tulu, kn, en:'₹500' }]. Items with a recording are played;
+   the rest are shown written, so the game works before recordings exist. */
+RENDERERS.price = (body, step, i) => {
+  const rounds = shuffle(step.items.slice()).slice(0, Math.min(step.rounds || 6, step.items.length));
+  const box = el('div', 'quiz-card listen');
+  body.appendChild(box);
+  let r = 0, score = 0;
+
+  function render(){
+    if (r >= rounds.length){
+      box.innerHTML = `<p class="quiz-final">You read ${score} / ${rounds.length} prices right.</p>`;
+      ENGINE.quizScores[i] = { score, total: rounds.length };
+      markComplete(i);
+      return;
+    }
+    const answer = rounds[r];
+    const heard = !!audioSrc(answer.tulu);
+    const others = shuffle(step.items.filter(it => it !== answer)).slice(0, 3);
+    box.innerHTML = `
+      <p class="quiz-progress">Price ${r + 1} of ${rounds.length}</p>
+      ${heard
+        ? '<button type="button" class="listen-play"><span class="play" aria-hidden="true"></span><span>Hear the price</span></button>'
+        : '<p class="quiz-question price-said">The stall keeper says <strong class="price-word"></strong></p>'}
+      <p class="quiz-question">Which price tag is it?</p>
+      <div class="price-tags"></div>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    `;
+    if (heard) box.querySelector('.listen-play').addEventListener('click', () => playTerm(answer.tulu));
+    else setTulu(box.querySelector('.price-word'), answer.tulu, answer.kn);
+    const wrap = box.querySelector('.price-tags');
+    shuffle([answer, ...others]).forEach(opt => {
+      const btn = el('button', 'price-tag', esc(opt.en));
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        wrap.querySelectorAll('.price-tag').forEach(b => { b.disabled = true; });
+        const fb = box.querySelector('.quiz-feedback');
+        if (opt === answer){
+          score++;
+          btn.classList.add('is-correct');
+          fb.textContent = `Correct! "${answer.tulu}" is ${answer.en}.`;
+          fb.className = 'quiz-feedback is-correct';
+        } else {
+          btn.classList.add('is-wrong');
+          fb.textContent = `"${answer.tulu}" is ${answer.en}.`;
           fb.className = 'quiz-feedback is-wrong';
         }
         setTimeout(() => { r++; render(); }, 1700);
