@@ -5,7 +5,7 @@
 =================================================================== */
 const SITE_PAGES = [
   ['index.html', 'Home'],
-  ['unit1.html', 'Unit 1: First words'], ['unit2.html', 'Unit 2: Everyday Tulu'],
+  ['unit1.html', 'Unit 1: First words'], ['unit2.html', 'Unit 2: Me, You and My Family'],
   ['unit3.html', 'Unit 3: Reading Tulu'], ['unit4.html', 'Unit 4: Culture deep-dive'],
   ['unit5.html', 'Unit 5: Out and about'], ['story.html', 'Story time'],
   ['study.html', 'Words & phrases'], ['dictionary.html', 'Dictionary'],

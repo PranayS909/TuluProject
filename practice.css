@@ -469,3 +469,18 @@
   animation:xpIn .35s cubic-bezier(.2,1.6,.4,1) both;
 }
 @media (prefers-reduced-motion: reduce){ .twister-line .tw-word.is-now{ transform:none; } }
+
+/* ----- tree: family tree (Unit 2). Generations stack top to bottom,
+   joined by a thin line; clues and "You" are told apart from blanks. */
+.tree{ display:flex; flex-direction:column; align-items:center; gap:22px; margin-top:8px; }
+.tree-row{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; }
+.tree-row + .tree-row::before{
+  content:""; position:absolute; top:-22px; left:50%; width:1px; height:22px; background:var(--line-strong);
+}
+.tree-node{ flex:1 1 0; max-width:170px; min-width:0; min-height:84px; text-align:center; }
+.tree-node .drop-label{ font-size:16px; }
+.tree-node.is-given{ border-color:var(--line-strong); background:var(--wash); cursor:pointer; }
+.tree-node.is-given .drop-fill{ color:var(--text-strong); }
+.tree-node.is-you{ border-color:var(--text-strong); background:var(--text-strong); }
+.tree-node.is-you .drop-label{ color:#fff; }
+@media (max-width:560px){ .tree-node{ flex-basis:calc(50% - 5px); min-width:0; } }

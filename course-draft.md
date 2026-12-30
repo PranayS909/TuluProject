@@ -1,6 +1,6 @@
 # Tulu course: 10-unit draft
 
-**Status:** draft for review. Nothing here is live yet.
+**Status:** draft for review. **Units 1 and 2 are now built on the website** (`unit1.js`, `unit2.js`); Units 3 to 10 are not built yet.
 
 This plan combines two sources:
 

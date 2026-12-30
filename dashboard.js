@@ -28,7 +28,7 @@ const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 // Mirrors the units on the homepage course list (script.js ROADMAP_UNITS).
 const COURSES = [
   { key: "unit-1", name: "Unit 1", title: "First Words",       href: "unit1.html" },
-  { key: "unit-2", name: "Unit 2", title: "Everyday Tulu",     href: "unit2.html" },
+  { key: "unit-2", name: "Unit 2", title: "Me, You and My Family", href: "unit2.html" },
   { key: "unit-3", name: "Unit 3", title: "Reading Tulu",      href: "unit3.html" },
   { key: "unit-4", name: "Unit 4", title: "Culture Deep-Dive", href: "unit4.html" },
   { key: "unit-5", name: "Unit 5", title: "Out and About",     href: "unit5.html" },

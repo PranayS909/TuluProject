@@ -165,7 +165,7 @@ function initControls(){
 --------------------------------------------------------------- */
 const KIND_LABEL = {
   learn:'Learn', alphabet:'Learn', quiz:'Quiz',
-  match:'Game', drag:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
+  match:'Game', drag:'Game', tree:'Game', build:'Game', listen:'Listen', dialogue:'Conversation',
   sort:'Game', read:'Read', letters:'Game', video:'Listen', proverbs:'Read', twisters:'Bonus',
 };
 
@@ -180,8 +180,10 @@ const progressKey = (unit) => `tuluUnitProgress:${unit.key}`;
 function loadProgress(unit){
   try {
     const s = JSON.parse(localStorage.getItem(progressKey(unit)));
-    // ignore saves from an older version of the unit with different steps
+    // ignore saves from an older version of the unit with different steps.
+    // A unit sets `version` when its steps change but their number doesn't.
     if (!s || !Array.isArray(s.done) || s.done.length !== unit.steps.length) return null;
+    if ((s.version || 1) !== (unit.version || 1)) return null;
     return s;
   } catch (e){ return null; }
 }
@@ -189,6 +191,7 @@ function loadProgress(unit){
 function saveProgress(){
   try {
     localStorage.setItem(progressKey(ENGINE.unit), JSON.stringify({
+      version: ENGINE.unit.version || 1,
       cur: ENGINE.cur, done: ENGINE.done, furthest: ENGINE.furthest,
       xp: ENGINE.xp || 0, quizScores: ENGINE.quizScores, completed: !!ENGINE.completed,
     }));
@@ -812,6 +815,100 @@ RENDERERS.drag = (body, step, i) => {
       chip.classList.remove('is-selected');
       selectedChip = null;
       setTimeout(() => tile.classList.remove('is-wrong'), 500);
+    }
+  }
+  update();
+};
+
+/* ----- tree: place family words on a family tree ----- */
+// step.rows: generations, top first. Each node is { tulu, kn, en },
+// with `given:true` for a clue that starts filled in, or `you:true`
+// for the learner's own box. Works like drag: tap or drag a chip
+// onto its box.
+RENDERERS.tree = (body, step, i) => {
+  const tray = el('div', 'drag-tray');
+  const tree = el('div', 'tree');
+  const status = el('p', 'u1-ex-status');
+  status.setAttribute('aria-live', 'polite');
+  body.append(tray, tree, status);
+  if (step.note) body.appendChild(el('p', 'u1-ex-note', step.note));
+
+  const nodes = step.rows.flat();
+  const blanks = nodes.filter(n => !n.given && !n.you);
+  let selectedChip = null, placed = 0;
+  const chips = new Map();
+  const update = () => {
+    status.textContent = placed === blanks.length ? 'Family tree complete!' : `${placed} / ${blanks.length} placed`;
+  };
+
+  shuffle(blanks).forEach(n => {
+    const chip = el('button', 'drag-chip');
+    chip.type = 'button';
+    chip.draggable = true;
+    chip.dataset.idx = String(nodes.indexOf(n));
+    setTulu(chip, n.tulu, n.kn);
+    chip.classList.toggle('has-audio', !!audioSrc(n.tulu));
+    chips.set(n, chip);
+    chip.addEventListener('click', () => {
+      if (chip.classList.contains('is-placed')) return;
+      hear(n.tulu);
+      tray.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('is-selected'));
+      chip.classList.add('is-selected');
+      selectedChip = chip;
+    });
+    chip.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', chip.dataset.idx);
+      hear(n.tulu);
+    });
+    tray.appendChild(chip);
+  });
+
+  step.rows.forEach(row => {
+    const r = el('div', 'tree-row');
+    row.forEach(n => {
+      const box = el('div', 'drop-tile tree-node');
+      box.innerHTML = `<span class="drop-label">${esc(n.en)}</span><span class="drop-fill"></span>`;
+      if (n.you){
+        box.classList.add('is-you', 'is-filled');
+      } else if (n.given){
+        box.classList.add('is-given', 'is-filled');
+        setTulu(box.querySelector('.drop-fill'), n.tulu, n.kn);
+        box.addEventListener('click', () => hear(n.tulu));
+      } else {
+        box.addEventListener('click', () => {
+          if (!selectedChip || box.classList.contains('is-filled')) return;
+          attempt(selectedChip, box, n);
+        });
+        box.addEventListener('dragover', (e) => e.preventDefault());
+        box.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (box.classList.contains('is-filled')) return;
+          const src = nodes[Number(e.dataTransfer.getData('text/plain'))];
+          const chip = src && chips.get(src);
+          if (chip && !chip.classList.contains('is-placed')) attempt(chip, box, n);
+        });
+      }
+      r.appendChild(box);
+    });
+    tree.appendChild(r);
+  });
+
+  function attempt(chip, box, n){
+    if (chips.get(n) === chip){
+      chip.classList.add('is-placed');
+      chip.classList.remove('is-selected');
+      chip.disabled = true;
+      box.classList.add('is-filled');
+      setTulu(box.querySelector('.drop-fill'), n.tulu, n.kn);
+      placed++;
+      selectedChip = null;
+      update();
+      if (placed === blanks.length) markComplete(i);
+    } else {
+      box.classList.add('is-wrong');
+      chip.classList.remove('is-selected');
+      selectedChip = null;
+      setTimeout(() => box.classList.remove('is-wrong'), 500);
     }
   }
   update();
