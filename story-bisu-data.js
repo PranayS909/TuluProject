@@ -14,7 +14,7 @@
 const STORY_TITLE = 'Anu’s Bisu Holiday';
 
 // Progress is saved separately from Little Red Riding Hood.
-const STORY_KEYS = { unlock:'tuluBisuStoryUnlocked', level:'tuluBisuStoryLevel' };
+const STORY_KEYS = { unlock:'tuluBisuStoryUnlocked', level:'tuluBisuStoryLevel', activity:'story-bisu' };
 
 // Each entry swaps every match of `match` for the Tulu, from `level` on.
 // `term` is the key in audio-map.js; `tulu` is how it's shown.

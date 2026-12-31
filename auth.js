@@ -36,6 +36,10 @@ const authSub = document.getElementById("authSub");
 const forgotBtn = document.getElementById("forgotBtn");
 const authDivider = document.getElementById("authDivider");
 
+// Children sign in with a username their parent chose (see family.js).
+// Must match CHILD_EMAIL_DOMAIN in supabase/functions/family/index.ts.
+const CHILD_EMAIL_DOMAIN = "kids.learntulu.invalid";
+
 let mode = "signup"; // "signup" | "login" | "reset"
 let captchaToken = null;
 
@@ -80,6 +84,13 @@ function setMode(nextMode) {
   // let password managers fill the saved password when logging in
   passwordInput.autocomplete = mode === "login" ? "current-password" : "new-password";
   submitBtn.textContent = SUBMIT_LABEL[mode];
+  // a username isn't an email, so logging in needs a plain text box
+  const isLogin = mode === "login";
+  document.getElementById("emailLabel").textContent = isLogin ? "Email or child's username" : "Email";
+  emailInput.type = isLogin ? "text" : "email";
+  emailInput.placeholder = isLogin ? "you@example.com or username" : "you@example.com";
+  emailInput.autocomplete = isLogin ? "username" : "email";
+  emailInput.autocapitalize = "none";
 
   if (mode === "signup") {
     authTitle.textContent = "Create your account";
@@ -136,6 +147,10 @@ form.addEventListener("submit", async (e) => {
       showMessage("Please enter your email.", "error");
       return;
     }
+    if (!email.includes("@")) {
+      showMessage("Signing in with a username? Ask your parent to set a new password from their Settings page.", "error");
+      return;
+    }
     if (!captchaToken) {
       showMessage("Please complete the verification check.", "error");
       return;
@@ -158,7 +173,7 @@ form.addEventListener("submit", async (e) => {
   }
 
   if (!email || !password) {
-    showMessage("Please fill in email and password.", "error");
+    showMessage(mode === "login" ? "Please fill in both boxes." : "Please fill in email and password.", "error");
     return;
   }
   if (password.length < 6) {
@@ -205,7 +220,7 @@ form.addEventListener("submit", async (e) => {
     }
   } else {
     const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
+      email: email.includes("@") ? email : `${email.toLowerCase()}@${CHILD_EMAIL_DOMAIN}`,
       password,
       options: { captchaToken },
     });

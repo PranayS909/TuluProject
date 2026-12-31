@@ -113,7 +113,7 @@ picks a new password.
 `register.html` now redirects to **`dashboard.html`** after a
 successful sign-up or login (instead of straight to the homepage).
 
-- `dashboard.js` uses the same `SUPABASE_URL` / `SUPABASE_ANON_KEY` —
+- `account-shared.js` (used by the dashboard and settings) has the same `SUPABASE_URL` / `SUPABASE_ANON_KEY` —
   paste them in there too.
 - It checks for a logged-in session on load and bounces back to
   `register.html` if there isn't one, so it's not publicly viewable.
@@ -136,7 +136,8 @@ wire that up.
 
 ## 8. Courses on the dashboard
 
-The dashboard has a **Units** card listing all five practice units.
+The dashboard is the home page for signed-in learners. It lists all ten
+practice units under **Your course**.
 
 1. Run `supabase-schema-enrollments.sql` in the SQL Editor (same way
    as the first schema file) — it adds an `enrollments` table with
@@ -166,7 +167,8 @@ calls a database function that awards XP and updates their streak.
 
 ## 10. Account settings (edit name, change password, delete account)
 
-The dashboard's **Your account** card lets learners change their name,
+The **Your account** card on the Settings page (`settings.html`, opened from the
+profile icon) lets learners change their name,
 change their password, and delete their account.
 
 1. Run `supabase-schema-account.sql` in the SQL Editor. It adds a
@@ -183,6 +185,68 @@ change their password, and delete their account.
    functions delete users; deletion would then need a small Supabase
    Edge Function using the service-role key instead.
 
+## 11. Family accounts and the weekly report
+
+Parents add children from the **Family** card on the Settings page. Children
+sign in with a username, so they don't need an email.
+
+**Database.** Run `supabase-schema-family.sql` in the SQL Editor, after
+all the other schema files (including `supabase-schema-units-v2.sql` and
+the suggestions one). If you ever re-run `supabase-schema-account.sql`,
+run this one again afterwards: it replaces `delete_my_account()`.
+
+**Email service.** Create a [Resend](https://resend.com) account, verify a
+domain you own under **Domains**, and create an API key.
+
+**Server functions.** With the
+[Supabase CLI](https://supabase.com/docs/guides/cli), from this folder:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npx supabase secrets set CRON_SECRET=<a long random password> RESEND_API_KEY=<your key> SITE_URL=https://your-site.com "REPORT_FROM=Learn Tulu <reports@your-site.com>"
+npx supabase functions deploy family weekly-report
+```
+
+**Try it before scheduling.** This emails every parent who has turned
+the report on, once per week at most:
+
+```bash
+curl -X POST https://<your-project-ref>.supabase.co/functions/v1/weekly-report -H "x-cron-secret: <the same CRON_SECRET>"
+```
+
+It answers with how many were sent. Before the first Sunday it covers the
+week up to last Sunday. To send a week again while testing, empty the
+`report_log` table.
+
+**Schedule.** Under **Integrations**, turn on `pg_cron` and `pg_net`.
+Then run this in the SQL Editor with your own values:
+
+```sql
+select vault.create_secret('<the same CRON_SECRET>', 'weekly_report_secret');
+
+select cron.schedule('weekly-report', '30 12-14 * * 0', $$
+  select net.http_post(
+    url := 'https://<your-project-ref>.supabase.co/functions/v1/weekly-report',
+    headers := jsonb_build_object('x-cron-secret',
+      (select decrypted_secret from vault.decrypted_secrets where name = 'weekly_report_secret')),
+    timeout_milliseconds := 60000)
+$$);
+```
+
+That's Sundays at 6 pm, 7 pm and 8 pm in India. The later runs only pick
+up reports that failed earlier; nobody is emailed twice. Results are
+in the function's **Logs**.
+
+**Good to know**
+
+- A child who forgets their password asks their parent, who sets a new
+  one on their Settings page.
+- Reports count practice from the day the child's account is made.
+- Before inviting real families, check which children's privacy rules
+  apply to you (for example India's DPDP Act, or COPPA in the US). They
+  can ask for more proof of a parent's consent than a tick box.
+
 ## Suggest-a-word form (contribute.html)
 
 1. In **SQL Editor**, paste in `supabase-schema-suggestions.sql` and
@@ -194,7 +258,7 @@ change their password, and delete their account.
 ## Notes
 
 - Never commit your **service role** key anywhere in this front-end
-  code — only the **anon** key belongs in `auth.js`, `dashboard.js`
+  code — only the **anon** key belongs in `auth.js`, `account-shared.js`
   and `contribute.js`.
 - In **Authentication → URL Configuration → Redirect URLs**, make sure
   both `dashboard.html` and `index.html` are covered (add the full

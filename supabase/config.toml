@@ -1,0 +1,7 @@
+# Both functions check the caller themselves: `family` verifies the
+# signed-in parent, `weekly-report` needs the CRON_SECRET header.
+[functions.family]
+verify_jwt = false
+
+[functions.weekly-report]
+verify_jwt = false

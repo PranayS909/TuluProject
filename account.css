@@ -1,5 +1,5 @@
 /* ===================================================================
-   ACCOUNT PAGES — dashboard.html and register.html. Loads after site.css.
+   ACCOUNT PAGES — dashboard, settings, sign-in. Loads after site.css.
 =================================================================== */
 
 /* ---------- dashboard ---------- */
@@ -25,13 +25,17 @@
 @keyframes spin{ to{ transform:rotate(360deg); } }
 
 .dash-stats{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-bottom:16px; }
-@media (max-width:620px){ .dash-stats{ grid-template-columns:1fr; } }
+@media (max-width:620px){ .dash-stats{ gap:10px; } .dash-stats .dash-stat-card{ padding:16px 14px; } }
 .dash-stat-card{ padding:24px; display:flex; flex-direction:column; gap:4px; }
 .dash-stat-num{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:clamp(36px, 4vw, 48px); line-height:1.05; letter-spacing:-0.02em; color:var(--text-strong); font-feature-settings:"lnum" 1, "tnum" 1; }
 .dash-stat-label{ font-size:14px; color:var(--text-muted); }
 
-.dash-grid{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; align-items:start; }
-@media (max-width:900px){ .dash-grid{ grid-template-columns:1fr; } }
+.dash--narrow{ max-width:760px; }
+.dash-two{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+@media (max-width:780px){ .dash-two{ grid-template-columns:1fr; } }
+.dash-section{ margin-top:clamp(40px, 6vw, 64px); scroll-margin-top:calc(var(--nav-h) + 24px); }
+.dash-section-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; margin-bottom:20px; }
+#family, #accountCard{ scroll-margin-top:calc(var(--nav-h) + 24px); }
 .dash-col{ display:flex; flex-direction:column; gap:16px; }
 .dash-card{ padding:24px 24px 20px; }
 .dash-card-head{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:18px; }
@@ -51,9 +55,10 @@
 .dash-day-dot.is-today{ box-shadow:0 0 0 3px var(--accent-wash), 0 0 0 4px var(--accent); }
 
 /* courses */
-.dash-courses{ border-top:1px solid var(--line); }
-.dash-course{ display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); }
-.dash-course:last-child{ border-bottom:none; }
+.dash-courses{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+@media (max-width:780px){ .dash-courses{ grid-template-columns:1fr; } }
+.dash-course{ display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:16px; }
+.dash-course.is-next{ border-color:var(--accent); }
 .dash-course-icon{
   width:44px; height:44px; border-radius:var(--radius-xl);
   display:grid; place-items:center;
@@ -98,7 +103,15 @@
 .dash-badge-desc{ font-size:13px; color:var(--text-muted); }
 .dash-badge.is-locked .dash-badge-name{ color:var(--text-muted); }
 
-.dash-foot{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+.dash-links{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+@media (max-width:900px){ .dash-links{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:420px){ .dash-links{ grid-template-columns:1fr; } }
+.dash-links a{ padding:18px; display:flex; flex-direction:column; gap:4px; }
+.dash-links strong{ font-family:var(--font-serif); font-weight:400; font-size:20px; color:var(--text-strong); }
+.dash-links span{ font-size:14px; line-height:1.5; color:var(--text-muted); }
+
+/* language, land, culture, tools, lessons, faq (section-page.js) */
+.section-page > .section:first-of-type{ padding-top:0; background:none; border-top:0; }
 
 /* ---------- sign in / sign up ---------- */
 .auth{
@@ -189,24 +202,18 @@
 .btn-danger:hover:not(:disabled){ background:var(--danger-wash); }
 .btn-danger:disabled{ opacity:.4; }
 
-/* ---------- dashboard: stories ---------- */
-.dash-stories{ display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
-.dash-story{
-  display:grid; grid-template-columns:72px minmax(0,1fr) auto; align-items:center; gap:14px;
-  padding:10px 12px 10px 10px; border-radius:var(--radius-xl);
-  border:1px solid var(--line); background:var(--surface);
-  transition:border-color .2s, background .2s;
-}
-.dash-story:hover{ border-color:var(--accent); background:var(--accent-wash); }
-.dash-story-img{ width:72px; height:72px; object-fit:cover; border-radius:var(--radius-lg); background:var(--wash); }
-.dash-story-body{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-.dash-story-title{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:18px; line-height:1.25; color:var(--text-strong); }
-.dash-story-desc{ font-size:13.5px; line-height:1.45; color:var(--text-muted); }
-.dash-story-progress{ display:flex; align-items:center; gap:8px; margin-top:4px; font-size:12.5px; color:var(--text-muted); }
-.dash-story-bar{ width:64px; height:4px; border-radius:4px; background:var(--line); overflow:hidden; flex-shrink:0; }
-.dash-story-bar > span{ display:block; height:100%; background:var(--accent); }
-@media (max-width:460px){
-  .dash-story{ grid-template-columns:56px minmax(0,1fr); }
-  .dash-story-img{ width:56px; height:56px; }
-  .dash-story .dash-course-btn{ grid-column:1 / -1; justify-self:start; }
-}
+/* ---------- dashboard: family (family.js) ---------- */
+.fam-gap{ margin-bottom:14px; }
+.fam-child{ padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+.fam-name{ font-size:16px; font-weight:500; color:var(--text-strong); }
+.fam-line{ font-size:14px; line-height:1.5; color:var(--text); margin-top:6px; }
+.fam-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.fam-child .acct-row, .fam-child .auth-msg{ margin-top:12px; }
+.fam-check{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; color:var(--text); margin-bottom:14px; cursor:pointer; }
+.fam-check input{ margin-top:4px; flex-shrink:0; }
+.fam-check a{ color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px; }
+.auth-form .fam-check{ margin-bottom:0; }
+.fam-more{ margin-top:10px; }
+.fam-more summary{ cursor:pointer; font-size:14px; font-weight:500; color:var(--accent-ink); }
+.fam-more[open] summary{ margin-bottom:14px; }
+.fam-more .auth-msg{ margin-top:8px; }

@@ -13,6 +13,7 @@
 // its progress is saved) and STORY_CUTS (trims for its recording); without
 // them, Little Red Riding Hood's original settings are used.
 const UNLOCK_KEY = typeof STORY_KEYS !== 'undefined' ? STORY_KEYS.unlock : 'tuluStoryUnlocked';
+const ACTIVITY_KEY = typeof STORY_KEYS !== 'undefined' ? STORY_KEYS.activity : 'story-red'; // for the parents' report
 const LEVEL_KEY = typeof STORY_KEYS !== 'undefined' ? STORY_KEYS.level : 'tuluStoryLevel';
 const MAX_LEVEL = STORY_LEVELS.length;
 // How much extra English to cut around each swapped word, in seconds.
@@ -331,6 +332,7 @@ function showCheck(){
 
   const render = () => {
     if (q >= order.length){
+      if (typeof TuluProgress !== 'undefined') TuluProgress.recordPractice(ACTIVITY_KEY);
       const nextLevel = STATE.level + 1;
       if (nextLevel <= MAX_LEVEL && nextLevel > STATE.unlocked){
         STATE.unlocked = nextLevel;

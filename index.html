@@ -30,6 +30,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<!-- In the head so signed-in learners are sent on before this page shows.
+     Their language, land, culture, tools, lessons and FAQ pages take these
+     sections from here (section-page.js), so keep the section ids. -->
+<script src="account-nav.js"></script>
 </head>
 <body>
 
@@ -210,7 +214,7 @@
 
 <!-- ============ SCENE: a first word ============
      Background image: set --scene-image in site.css. -->
-<section class="section--tight">
+<section class="section--tight" id="first-word">
   <div class="container">
     <div class="scene" data-reveal>
       <div class="scene-grid">
@@ -526,8 +530,8 @@
 
 <script src="audio-map.js"></script>
 <script src="progress.js"></script>
-<script src="account-nav.js"></script>
 <script src="stories-list.js"></script>
+<script src="leaderboard.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

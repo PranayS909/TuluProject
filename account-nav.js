@@ -1,7 +1,8 @@
 /* ===================================================================
    ACCOUNT NAV — when the learner is signed in, swap the nav's
-   "Sign in" links for a profile badge (their initial) that opens the
-   dashboard; when they sign out, put "Sign in" back.
+   "Sign in" links for a profile badge (their initial) that opens their
+   settings, and make the dashboard their home page; when they sign out,
+   put everything back.
 
    Reads the session Supabase already keeps in this browser, so pages
    don't need to load the whole Supabase library just for the nav. The
@@ -43,25 +44,25 @@ const TuluAccountNav = (function(){
     const initial = name.trim().charAt(0).toUpperCase() || 'Y';
 
     // update badges already shown (the name may have changed)
-    swapped.forEach((_, badge) => { badge.textContent = initial; badge.title = `${name}: your dashboard`; });
+    swapped.forEach((_, badge) => { badge.textContent = initial; badge.title = `${name}: settings`; });
 
     document.querySelectorAll('.nav-signin').forEach(link => {
       const badge = document.createElement('a');
-      badge.href = 'dashboard.html';
+      badge.href = 'settings.html';
       badge.className = 'nav-profile';
-      badge.title = `${name}: your dashboard`;
-      badge.setAttribute('aria-label', `Your dashboard (signed in as ${name})`);
+      badge.title = `${name}: settings`;
+      badge.setAttribute('aria-label', `Settings (signed in as ${name})`);
       badge.textContent = initial;
-      if (/dashboard\.html$/.test(location.pathname)) badge.setAttribute('aria-current', 'page');
+      if (/settings\.html$/.test(location.pathname)) badge.setAttribute('aria-current', 'page');
       link.replaceWith(badge);
       swapped.set(badge, link);
     });
     // the copy of "Sign in" inside the mobile menu
-    document.querySelectorAll('.nav-links-extra[data-account]').forEach(a => { a.href = 'dashboard.html'; a.textContent = 'Your dashboard'; });
+    document.querySelectorAll('.nav-links-extra[data-account]').forEach(a => { a.href = 'settings.html'; a.textContent = 'Settings'; });
     document.querySelectorAll('.nav-links-extra[href="register.html"]').forEach(a => {
       a.dataset.account = '';
-      a.href = 'dashboard.html';
-      a.textContent = 'Your dashboard';
+      a.href = 'settings.html';
+      a.textContent = 'Settings';
     });
   }
 
@@ -75,8 +76,70 @@ const TuluAccountNav = (function(){
     });
   }
 
+  // The nav's main button: "Start learning", or "Dashboard" once signed in.
+  function setMainButton(signedIn){
+    document.querySelectorAll('.nav-actions > .btn').forEach(btn => {
+      if (!btn.dataset.label){ btn.dataset.label = btn.textContent; btn.dataset.href = btn.getAttribute('href'); }
+      btn.textContent = signedIn ? 'Dashboard' : btn.dataset.label;
+      btn.setAttribute('href', signedIn ? 'dashboard.html' : btn.dataset.href);
+      btn.hidden = signedIn && onDashboard;
+    });
+  }
+
+  /* ----- index.html is only for visitors ----- */
+  const onDashboard = /\/dashboard(\.html)?$/.test(location.pathname);
+  const isHomepage = (path) => /\/(index(\.html)?)?$/.test(path);
+
+  // Where each part of the homepage lives for signed-in learners.
+  const PLACES = {
+    '#course':'dashboard.html#course', '#roadmap':'dashboard.html#course',
+    '#stories':'dashboard.html#stories', '#leaderboard':'dashboard.html#leaderboard',
+    '#language':'language.html', '#history':'language.html', '#first-word':'language.html',
+    '#land':'land.html', '#culture':'culture.html', '#tools':'tools.html', '#faq':'faq.html',
+  };
+  const placeFor = (hash) => PLACES[hash] || 'dashboard.html';
+
+  // account-shared.js sets this flag when the saved session turned out to
+  // be dead, so the learner isn't bounced between pages.
+  function isSignedIn(){
+    try { if (sessionStorage.getItem('tuluStayOnHomepage') === '1') return false; } catch (e){ /* storage blocked */ }
+    return !!signedInUser();
+  }
+
+  function leaveHomepage(){
+    if (isHomepage(location.pathname) && isSignedIn()) location.replace(placeFor(location.hash));
+  }
+  leaveHomepage();
+
+  // Send links to the homepage straight to the right page.
+  function skipHomepage(e){
+    const link = e.target.closest && e.target.closest('a[href]');
+    if (link && link.origin === location.origin && isHomepage(link.pathname) && isSignedIn()) link.href = placeFor(link.hash);
+  }
+  document.addEventListener('pointerdown', skipHomepage, true); // before a new-tab click
+  document.addEventListener('click', skipHomepage, true);
+
+  // Signed-in learners also get a "Land" link in the nav.
+  function setLandLink(signedIn){
+    const nav = document.getElementById('navLinks');
+    if (!nav) return;
+    const existing = nav.querySelector('[data-land]');
+    if (!signedIn){ if (existing) existing.remove(); return; }
+    if (existing) return;
+    const language = Array.from(nav.querySelectorAll('a')).find(a => a.hash === '#language');
+    if (!language) return;
+    const link = document.createElement('a');
+    link.href = 'land.html';
+    link.textContent = 'Land';
+    link.dataset.land = '';
+    language.after(link);
+  }
+
   function refresh(){
+    leaveHomepage();
     const user = signedInUser();
+    setMainButton(!!user);
+    setLandLink(!!user);
     if (user) showBadges(user);
     else showSignIn();
   }
@@ -90,5 +153,5 @@ const TuluAccountNav = (function(){
   // another tab changed the session
   window.addEventListener('storage', (e) => { if (!e.key || e.key.startsWith(STORAGE_KEY)) refresh(); });
 
-  return { refresh };
+  return { refresh, isSignedIn };
 })();

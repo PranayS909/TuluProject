@@ -77,101 +77,94 @@
       </div>
     </div>
 
-    <div class="dash-grid">
-      <div class="dash-col">
-        <!-- courses -->
-        <section class="dash-card card">
-          <div class="dash-card-head">
-            <h2>Units</h2>
-            <span class="dash-level-next" id="courseCount">0 / 0 started</span>
-          </div>
-          <div class="dash-courses" id="dashCourses"></div>
-        </section>
-
-        <!-- stories (list lives in DASH_STORIES in dashboard.js) -->
-        <section class="dash-card card" id="stories">
-          <div class="dash-card-head">
-            <h2>Stories</h2>
-            <span class="dash-level-next" id="storyCount"></span>
-          </div>
-          <div class="dash-stories" id="dashStories"></div>
-          <p class="dash-level-hint">More stories are on the way.</p>
-        </section>
-
-        <!-- badges -->
-        <section class="dash-card card">
-          <div class="dash-card-head">
-            <h2>Badges</h2>
-            <span class="dash-level-next" id="badgeCount">0 / 0 earned</span>
-          </div>
-          <div class="dash-badges" id="dashBadges"></div>
-        </section>
-      </div>
-
-      <div class="dash-col">
-        <!-- level progress -->
-        <section class="dash-card card">
-          <div class="dash-card-head">
-            <h2>Level <span id="levelNow">1</span></h2>
-            <span class="dash-level-next" id="levelXpLabel">0 / 500 XP</span>
-          </div>
-          <div class="progress" role="progressbar" aria-label="Progress to the next level"><span id="levelFill"></span></div>
-          <p class="dash-level-hint" id="levelHint">Earn 500 XP to reach Level 2.</p>
-        </section>
-
-        <!-- weekly streak -->
-        <section class="dash-card card">
-          <div class="dash-card-head">
-            <h2>This week</h2>
-            <span class="dash-level-next" id="weekStreakLabel">0 day streak</span>
-          </div>
-          <div class="dash-week" id="dashWeek"></div>
-        </section>
-
-        <!-- account settings -->
-        <section class="dash-card card" id="accountCard">
-          <div class="dash-card-head">
-            <h2>Your account</h2>
-          </div>
-          <p class="acct-email">Signed in as <strong id="acctEmail"></strong></p>
-
-          <form class="acct-form" id="nameForm" novalidate>
-            <label class="acct-label" for="nameInput">Name</label>
-            <div class="acct-row">
-              <input class="auth-input" type="text" id="nameInput" maxlength="80" autocomplete="name" placeholder="Your name">
-              <button type="submit" class="btn" id="nameSave">Save</button>
-            </div>
-            <p class="auth-msg" id="nameMsg" role="status"></p>
-          </form>
-
-          <div class="acct-item">
-            <div>
-              <p class="acct-label">Password</p>
-              <p class="acct-hint" id="passwordHint">Choose a new password for signing in with your email.</p>
-            </div>
-            <a href="reset-password.html" class="btn">Change password</a>
-          </div>
-
-          <details class="acct-danger" id="deleteBox">
-            <summary>Delete account</summary>
-            <p>This permanently deletes your account, XP, streak and unit progress. It can't be undone. Words you suggested stay in the course, but without your name.</p>
-            <form id="deleteForm" novalidate>
-              <label class="acct-label" for="deleteConfirm">Type <strong>DELETE</strong> to confirm</label>
-              <div class="acct-row">
-                <input class="auth-input" type="text" id="deleteConfirm" autocomplete="off" autocapitalize="characters" spellcheck="false">
-                <button type="submit" class="btn btn-danger" id="deleteBtn" disabled>Delete my account</button>
-              </div>
-              <p class="auth-msg" id="deleteMsg" role="alert"></p>
-            </form>
-          </details>
-        </section>
-      </div>
+    <div class="dash-two">
+      <!-- weekly streak -->
+      <section class="dash-card card">
+        <div class="dash-card-head">
+          <h2>This week</h2>
+          <span class="dash-level-next" id="weekStreakLabel">0 day streak</span>
+        </div>
+        <div class="dash-week" id="dashWeek"></div>
+      </section>
+      <!-- level progress -->
+      <section class="dash-card card">
+        <div class="dash-card-head">
+          <h2>Level <span id="levelNow">1</span></h2>
+          <span class="dash-level-next" id="levelXpLabel">0 / 500 XP</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Progress to the next level"><span id="levelFill"></span></div>
+        <p class="dash-level-hint" id="levelHint">Earn 500 XP to reach Level 2.</p>
+      </section>
     </div>
 
-    <div class="dash-foot">
-      <a href="index.html#course" class="btn">See the full course</a>
-      <button class="btn" id="logoutBtn" type="button">Log out</button>
+    <!-- course: filled in by renderCourses() -->
+    <section class="dash-section" id="course">
+      <header class="dash-section-head">
+        <h2 class="h-lg">Your course</h2>
+        <a class="arrow-link" href="lessons.html">See every lesson <span class="arr" aria-hidden="true">→</span></a>
+      </header>
+      <div class="course-bar card">
+        <div class="course-bar-stat"><strong id="courseCount">0 / 0</strong><span>units complete</span></div>
+        <div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" id="courseBar"><span id="courseFill"></span></div>
+        <div class="course-bar-links">
+          <a href="study.html" class="btn btn-sm">Study words &amp; phrases</a>
+          <a href="dictionary.html" class="btn btn-sm">Dictionary</a>
+        </div>
+      </div>
+      <div class="dash-courses" id="dashCourses"></div>
+    </section>
+
+    <!-- stories: cards shared with the homepage (stories-list.js) -->
+    <section class="dash-section" id="stories">
+      <header class="dash-section-head">
+        <h2 class="h-lg">Stories</h2>
+      </header>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <section class="dash-section">
+      <header class="dash-section-head">
+        <h2 class="h-lg">More about Tulu</h2>
+      </header>
+      <div class="dash-links">
+        <a class="card card-link" href="language.html"><strong>The language</strong><span>Its script, its literature and its relatives</span></a>
+        <a class="card card-link" href="land.html"><strong>The land</strong><span>Tulu Nadu and its six eras</span></a>
+        <a class="card card-link" href="culture.html"><strong>The culture</strong><span>Rituals, festivals, theatre and food</span></a>
+        <a class="card card-link" href="tools.html"><strong>Tools</strong><span>Read, type and look up Tulu</span></a>
+      </div>
+    </section>
+
+    <div class="dash-section">
+      <!-- badges -->
+      <section class="dash-card card">
+        <div class="dash-card-head">
+          <h2>Badges</h2>
+          <span class="dash-level-next" id="badgeCount">0 / 0 earned</span>
+        </div>
+        <div class="dash-badges" id="dashBadges"></div>
+      </section>
     </div>
+
+    <!-- leaderboard: rows come from leaderboard.js -->
+    <section class="dash-section" id="leaderboard">
+      <header class="dash-section-head">
+        <h2 class="h-lg">Leaderboard</h2>
+      </header>
+      <div class="board card">
+        <div class="board-tabs" role="tablist">
+          <button class="seg lb-tab is-active" data-range="weekly" role="tab" aria-selected="true">This week</button>
+          <button class="seg lb-tab" data-range="alltime" role="tab" aria-selected="false">All time</button>
+        </div>
+        <div class="lb-table" id="lbTable" role="table" aria-label="Leaderboard">
+          <div class="lb-row lb-row--head" role="row">
+            <span role="columnheader">Rank</span>
+            <span role="columnheader">Learner</span>
+            <span role="columnheader">Streak</span>
+            <span role="columnheader">Points</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -212,6 +205,8 @@
 <script src="account-nav.js"></script>
 <script src="site.js"></script>
 <script src="stories-list.js"></script>
+<script src="leaderboard.js"></script>
+<script src="account-shared.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

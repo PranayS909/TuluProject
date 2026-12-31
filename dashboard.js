@@ -1,16 +1,12 @@
 /* ===================================================================
-   LEARNING DASHBOARD
-   Requires a logged-in Supabase session. Reads streak/xp from the
-   `profiles` row created automatically on sign-up (see
-   supabase-schema.sql) and unit status from `enrollments`, which
-   complete_unit() marks 'complete' (see supabase-schema-progress.sql).
-   Badges are derived client-side from xp/streak thresholds.
+   DASHBOARD — the home page for signed-in learners. (index.html sends
+   them here; see account-nav.js.) Streak and progress first, then the
+   course and the stories, then badges and the leaderboard.
+   Reads streak/xp from `profiles` and unit status from `enrollments`,
+   which complete_unit() marks 'complete' (supabase-schema-progress.sql).
+   The session, unit list and helpers are in account-shared.js; account
+   settings are on settings.html.
 =================================================================== */
-const SUPABASE_URL = "https://qgeejjbwhpfuhscidogc.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_e-HVubc_pv-VIK504oBDlA_cD_BaPm5";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 const XP_PER_LEVEL = 500;
 
 const BADGES = [
@@ -25,73 +21,13 @@ const BADGES = [
 
 const DAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 
-// Mirrors the units on the homepage course list (script.js ROADMAP_UNITS).
-const COURSES = [
-  { key: "unit-1", name: "Unit 1", title: "First Words",       href: "unit1.html" },
-  { key: "unit-2", name: "Unit 2", title: "Me, You and My Family", href: "unit2.html" },
-  { key: "unit-questions", name: "Unit 3", title: "Asking Questions", href: "unit3.html" },
-  { key: "unit-body", name: "Unit 4", title: "My Body and Colours", href: "unit4.html" },
-  { key: "unit-market", name: "Unit 5", title: "At the Market", href: "unit5.html" },
-  { key: "unit-home", name: "Unit 6", title: "Home and Kitchen", href: "unit6.html" },
-  { key: "unit-verbs", name: "Unit 7", title: "Actions and Tenses", href: "unit7.html" },
-  // Units 8 to 10 were Units 3 to 5, so they keep their old progress keys.
-  { key: "unit-3", name: "Unit 8", title: "Reading Tulu",      href: "unit8.html" },
-  { key: "unit-5", name: "Unit 9", title: "Out and About",     href: "unit9.html" },
-  { key: "unit-4", name: "Unit 10", title: "Culture and Celebrations", href: "unit10.html" },
-];
-
-// Stories come from STORIES in stories-list.js (shared with the homepage).
-
 document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
-  document.getElementById("logoutBtn").addEventListener("click", logout);
-
-  // Keep the nav's profile badge in step with the session (see account-nav.js).
-  // After a Google sign-in, Supabase saves the session only once this page
-  // has loaded, so the nav needs telling.
-  const refreshNav = () => { if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh(); };
-  supabaseClient.auth.onAuthStateChange(refreshNav);
-
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  refreshNav();
-  if (!session) {
-    window.location.href = "register.html";
-    return;
-  }
-
-  const user = session.user;
-
-  let profile = await fetchProfile(user.id);
-
-  // Fallback in case the DB trigger hasn't run yet / profile is missing.
-  if (!profile) {
-    profile = {
-      id: user.id,
-      email: user.email,
-      full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
-      xp: 0,
-      streak: 0,
-    };
-  }
-
-  const enrollments = await fetchEnrollments(user.id);
-
+  const user = await requireSession(); // account-shared.js
+  if (!user) return;
+  const [profile, enrollments] = await Promise.all([loadProfile(user), fetchEnrollments(user.id)]);
   render(user, profile, enrollments);
-}
-
-async function fetchProfile(userId) {
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("full_name, email, xp, streak")
-    .eq("id", userId)
-    .single();
-
-  if (error) {
-    console.warn("Could not load profile:", error.message);
-    return null;
-  }
-  return data;
 }
 
 // Map of unit_key → 'in_progress' | 'complete'
@@ -132,13 +68,12 @@ function render(user, profile, enrollments) {
   renderWeek(streak);
   renderBadges(profile);
   renderCourses(user.id, enrollments);
-  renderStories();
-  renderAccount(user, profile);
+  initLeaderboard(); // leaderboard.js
+  renderStoryCards(document.getElementById("storyGrid")); // stories-list.js
 
   document.getElementById("dashLoading").hidden = true;
   document.getElementById("dashContent").hidden = false;
-  // the page was hidden while loading, so jump to #stories (from the nav) now
-  if (location.hash === "#stories") document.getElementById("stories").scrollIntoView();
+  jumpToHash();
   requestAnimationFrame(() => { document.getElementById("levelFill").style.width = pct + "%"; });
 }
 
@@ -194,15 +129,18 @@ function renderCourses(userId, enrollments) {
   const wrap = document.getElementById("dashCourses");
   wrap.innerHTML = "";
 
+  // "Continue learning" goes to the first unit not yet complete.
+  const next = COURSES.find((c) => enrollments.get(c.key) !== "complete");
+
   COURSES.forEach((course) => {
     const status = enrollments.get(course.key);
 
     const row = document.createElement("div");
-    row.className = `dash-course${status === "complete" ? " is-complete" : ""}`;
+    row.className = `dash-course card${status === "complete" ? " is-complete" : ""}${course === next ? " is-next" : ""}`;
     row.innerHTML = `
       <span class="dash-course-icon" aria-hidden="true">${course.name.replace("Unit ", "").padStart(2, "0")}</span>
       <span class="dash-course-body">
-        <span class="dash-course-name">${course.name}${status === "complete" ? " · complete" : ""}</span>
+        <span class="dash-course-name">${course.name}${status === "complete" ? " · complete" : course === next ? " · up next" : ""}</span>
         <span class="dash-course-title">${course.title}</span>
       </span>
     `;
@@ -228,11 +166,11 @@ function renderCourses(userId, enrollments) {
     wrap.appendChild(row);
   });
 
-  document.getElementById("courseCount").textContent =
-    `${[...enrollments.values()].filter((s) => s === "complete").length} / ${COURSES.length} complete`;
+  const done = COURSES.filter((c) => enrollments.get(c.key) === "complete").length;
+  document.getElementById("courseCount").textContent = `${done} / ${COURSES.length}`;
+  document.getElementById("courseBar").setAttribute("aria-valuenow", String(Math.round((done / COURSES.length) * 100)));
+  document.getElementById("courseFill").style.width = `${(done / COURSES.length) * 100}%`;
 
-  // "Continue learning" goes to the first unit not yet complete.
-  const next = COURSES.find((c) => enrollments.get(c.key) !== "complete");
   const cta = document.getElementById("dashCta");
   if (cta) {
     cta.href = next ? next.href : COURSES[0].href;
@@ -256,140 +194,4 @@ async function enrollInCourse(userId, course, btn) {
   }
 
   window.location.href = course.href;
-}
-
-/* ---------------------------------------------------------------
-   STORIES — progress comes from each story's own page, saved on
-   this device (stories don't award XP, so nothing is on the server)
---------------------------------------------------------------- */
-function renderStories() {
-  const wrap = document.getElementById("dashStories");
-  wrap.innerHTML = "";
-  let started = 0;
-
-  STORIES.forEach((story) => {
-    const reached = storyProgress(story); // stories-list.js
-    if (reached) started++;
-
-    const row = document.createElement("a");
-    row.className = "dash-story";
-    row.href = story.href;
-    row.innerHTML = `
-      <img class="dash-story-img" src="${story.image}" alt="" loading="lazy">
-      <span class="dash-story-body">
-        <span class="dash-story-title">${story.title}</span>
-        <span class="dash-story-desc">${story.desc}</span>
-        <span class="dash-story-progress">
-          <span class="dash-story-bar" aria-hidden="true"><span style="width:${(reached / story.levels) * 100}%"></span></span>
-          ${reached ? `Level ${reached} of ${story.levels} unlocked` : `${story.levels} levels`}
-        </span>
-      </span>
-      <span class="dash-course-btn ${reached ? "is-continue" : "is-add"}">${reached ? "Continue →" : "Start"}</span>
-    `;
-    wrap.appendChild(row);
-  });
-
-  document.getElementById("storyCount").textContent = `${started} / ${STORIES.length} started`;
-}
-
-/* ---------------------------------------------------------------
-   ACCOUNT SETTINGS — edit name, change password, delete account
---------------------------------------------------------------- */
-function setMsg(el, text, type) {
-  el.textContent = text;
-  el.className = "auth-msg " + (type === "error" ? "is-error" : type === "success" ? "is-success" : "");
-}
-
-function renderAccount(user, profile) {
-  document.getElementById("acctEmail").textContent = user.email || profile.email || "";
-
-  // Google-only accounts have no password yet; they can still set one.
-  const providers = (user.app_metadata && user.app_metadata.providers) || [];
-  if (!providers.includes("email")) {
-    document.getElementById("passwordHint").textContent =
-      "You sign in with Google. You can also set a password, to sign in with your email instead.";
-  }
-
-  // --- edit name ---
-  const nameForm = document.getElementById("nameForm");
-  const nameInput = document.getElementById("nameInput");
-  const nameSave = document.getElementById("nameSave");
-  const nameMsg = document.getElementById("nameMsg");
-  nameInput.value = profile.full_name || "";
-
-  nameForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const name = nameInput.value.trim();
-    if (!name) { setMsg(nameMsg, "Please enter a name.", "error"); return; }
-    nameSave.disabled = true;
-    setMsg(nameMsg, "Saving…");
-
-    // the profile row (what the dashboard shows) …
-    const { error } = await supabaseClient.from("profiles").update({ full_name: name }).eq("id", user.id);
-    // … and the sign-in record, which the nav's profile badge reads
-    const { error: metaError } = await supabaseClient.auth.updateUser({ data: { full_name: name } });
-    nameSave.disabled = false;
-
-    if (error || metaError) {
-      setMsg(nameMsg, (error || metaError).message, "error");
-      return;
-    }
-    document.getElementById("dashHello").textContent = `Welcome back, ${name}.`;
-    document.getElementById("dashAvatar").textContent = name.charAt(0).toUpperCase();
-    if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh();
-    setMsg(nameMsg, "Saved.", "success");
-  });
-
-  // --- delete account ---
-  const deleteForm = document.getElementById("deleteForm");
-  const deleteConfirm = document.getElementById("deleteConfirm");
-  const deleteBtn = document.getElementById("deleteBtn");
-  const deleteMsg = document.getElementById("deleteMsg");
-
-  deleteConfirm.addEventListener("input", () => {
-    deleteBtn.disabled = deleteConfirm.value.trim().toUpperCase() !== "DELETE";
-  });
-
-  deleteForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (deleteBtn.disabled) return;
-    deleteBtn.disabled = true;
-    deleteConfirm.disabled = true;
-    setMsg(deleteMsg, "Deleting your account…");
-
-    // delete_my_account() is defined in supabase-schema-account.sql
-    const { error } = await supabaseClient.rpc("delete_my_account");
-    if (error) {
-      console.warn("Could not delete account:", error.message);
-      setMsg(deleteMsg, "Sorry, we couldn't delete your account just now. Please try again, or contact us.", "error");
-      deleteConfirm.disabled = false;
-      deleteBtn.disabled = false;
-      return;
-    }
-
-    // The account is gone: sign out (the server may already have ended the
-    // session) and forget this device's progress and sign-in.
-    await supabaseClient.auth.signOut().catch(() => {});
-    clearLocalAccountData();
-    if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh();
-    setMsg(deleteMsg, "Your account has been deleted. Taking you to the homepage…", "success");
-    setTimeout(() => { window.location.href = "index.html"; }, 1800);
-  });
-}
-
-// Removes saved progress and the sign-in token from this browser. Display
-// settings (script choice, slow audio) are kept.
-function clearLocalAccountData() {
-  try {
-    const keep = new Set(["tuluScript", "tuluAudioRate"]);
-    Object.keys(localStorage).forEach((key) => {
-      if ((key.startsWith("tulu") && !keep.has(key)) || /^sb-.*-auth-token/.test(key)) localStorage.removeItem(key);
-    });
-  } catch (e) { /* storage blocked: nothing to clear */ }
-}
-
-async function logout() {
-  await supabaseClient.auth.signOut();
-  if (typeof TuluAccountNav !== "undefined") TuluAccountNav.refresh();
-  window.location.href = "index.html";
 }

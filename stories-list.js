@@ -37,3 +37,33 @@ function storyProgress(story) {
     return 0; // storage blocked
   }
 }
+
+// Draws one card per story, with this device's progress, then a "coming
+// soon" card. Used by the homepage and the dashboard.
+function renderStoryCards(grid) {
+  grid.classList.toggle('has-many', STORIES.length > 1);
+  STORIES.forEach(story => {
+    const reached = storyProgress(story);
+    const card = document.createElement('a');
+    card.className = 'story-card card card-link';
+    card.href = story.href;
+    card.innerHTML = `
+      <div class="story-card-media${story.photo ? ' story-card-media--photo' : ''}"><img src="${story.image}" alt="" loading="lazy"></div>
+      <div class="story-card-body">
+        <h3>${story.title}</h3>
+        <p>${story.desc}</p>
+        <span class="story-card-progress">
+          <span class="story-card-bar" aria-hidden="true"><span style="width:${(reached / story.levels) * 100}%"></span></span>
+          ${reached ? `Level ${reached} of ${story.levels} unlocked` : `${story.levels} levels`}
+        </span>
+        <span class="btn ${reached ? 'btn-dark' : 'btn-primary'} story-card-btn">${reached ? 'Continue' : 'Start the story'} <span class="arr" aria-hidden="true">→</span></span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const soon = document.createElement('div');
+  soon.className = 'story-card story-card--soon';
+  soon.innerHTML = '<p class="num">More soon</p><h3>More stories are on the way.</h3><p>New stories will appear here as they are recorded.</p>';
+  grid.appendChild(soon);
+}

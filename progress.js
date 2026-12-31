@@ -52,5 +52,21 @@ const TuluProgress = (() => {
     }
   }
 
-  return { completeUnit, localDone };
+  // Notes that a child practised something today, for the weekly report
+  // their parent gets. Does nothing for anyone but child accounts.
+  // activity: a unit key, 'story-red' or 'story-bisu'.
+  async function recordPractice(activity){
+    const c = getClient();
+    if (!c) return;
+    try {
+      const { data:{ session } } = await c.auth.getSession();
+      if (!session || !(session.user.app_metadata || {}).is_child) return;
+      const { error } = await c.rpc('record_practice', { p_activity: activity });
+      if (error) throw error;
+    } catch (err){
+      console.warn('Could not record practice:', err.message || err);
+    }
+  }
+
+  return { completeUnit, localDone, recordPractice };
 })();

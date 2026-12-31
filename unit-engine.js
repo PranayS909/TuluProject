@@ -280,7 +280,7 @@ function startUnit(unit){
 
   document.getElementById('stepCount').textContent = `${unit.steps.length} steps`;
   document.getElementById('prevBtn').addEventListener('click', () => goTo(ENGINE.cur - 1));
-  document.getElementById('nextBtn').addEventListener('click', () => goTo(ENGINE.cur + 1));
+  document.getElementById('nextBtn').addEventListener('click', () => { notePractice(ENGINE.cur); goTo(ENGINE.cur + 1); });
 
   // "Start over", shown once there's progress to throw away
   const restart = el('button', 'progress-restart', ENGINE.completed ? 'Play from the start' : 'Start over');
@@ -340,7 +340,18 @@ function showStep(i, opts = {}){
   if (i === total) finishUnit(opts.resumed);
 }
 
+// Tells the parents' weekly report that a child really did a step: a
+// finished exercise, or a study step they moved on from. (Study steps are
+// marked complete as soon as the page loads, so that alone doesn't count.)
+const practised = new Set(); // steps already reported since the page opened
+function notePractice(i){
+  if (i >= ENGINE.unit.steps.length || practised.has(i)) return;
+  practised.add(i);
+  if (typeof TuluProgress !== 'undefined') TuluProgress.recordPractice(ENGINE.unit.key);
+}
+
 function markComplete(i){
+  if (isGraded(ENGINE.unit.steps[i])) notePractice(i);
   const first = !ENGINE.done[i];
   ENGINE.done[i] = true;
   renderProgress();
