@@ -337,16 +337,27 @@ function showStep(i, opts = {}){
   const restart = document.getElementById('restartUnit');
   if (restart && i > 0) restart.hidden = false;
   saveProgress();
+  tellPage('tulu:step', { step:i, total });
   if (i === total) finishUnit(opts.resumed);
 }
 
 // Tells the parents' weekly report that a child really did a step: a
 // finished exercise, or a study step they moved on from. (Study steps are
 // marked complete as soon as the page loads, so that alone doesn't count.)
+// Learning mode (learning-mode.js) listens for these to time the session
+// and add up how it went.
+const tellPage = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
+
+function recordScore(i, result){
+  ENGINE.quizScores[i] = result;
+  tellPage('tulu:score', { step:i, ...result });
+}
+
 const practised = new Set(); // steps already reported since the page opened
 function notePractice(i){
   if (i >= ENGINE.unit.steps.length || practised.has(i)) return;
   practised.add(i);
+  tellPage('tulu:practised', { step:i });
   if (typeof TuluProgress !== 'undefined') TuluProgress.recordPractice(ENGINE.unit.key);
 }
 
@@ -566,7 +577,7 @@ RENDERERS.learn = (body, step, i) => {
 function continueButton(i){
   const btn = el('button', 'btn btn-dark btn-lg ex-next-btn', 'Continue <span class="arr-dot" aria-hidden="true">→</span>');
   btn.type = 'button';
-  btn.addEventListener('click', () => goTo(i + 1));
+  btn.addEventListener('click', () => { notePractice(i); goTo(i + 1); });
   return btn;
 }
 
@@ -947,7 +958,7 @@ RENDERERS.quiz = (body, step, i) => {
   function render(){
     if (q >= questions.length){
       card.innerHTML = `<p class="quiz-final">You got ${score} / ${questions.length} right.</p>`;
-      ENGINE.quizScores[i] = { score, total: questions.length };
+      recordScore(i, { score, total: questions.length });
       markComplete(i);
       return;
     }
@@ -1079,7 +1090,7 @@ RENDERERS.listen = (body, step, i) => {
   function render(){
     if (r >= rounds.length){
       box.innerHTML = `<p class="quiz-final">You recognised ${score} / ${rounds.length} by ear.</p>`;
-      ENGINE.quizScores[i] = { score, total: rounds.length };
+      recordScore(i, { score, total: rounds.length });
       markComplete(i);
       return;
     }
@@ -1132,7 +1143,7 @@ RENDERERS.price = (body, step, i) => {
   function render(){
     if (r >= rounds.length){
       box.innerHTML = `<p class="quiz-final">You read ${score} / ${rounds.length} prices right.</p>`;
-      ENGINE.quizScores[i] = { score, total: rounds.length };
+      recordScore(i, { score, total: rounds.length });
       markComplete(i);
       return;
     }
@@ -1351,7 +1362,7 @@ RENDERERS.read = (body, step, i) => {
   function render(){
     if (r >= items.length){
       box.innerHTML = `<p class="quiz-final">You read ${items.length} words. ${score} / ${items.length * 2} answers right.</p>`;
-      ENGINE.quizScores[i] = { score, total: items.length * 2 };
+      recordScore(i, { score, total: items.length * 2 });
       markComplete(i);
       return;
     }
@@ -1370,7 +1381,7 @@ RENDERERS.letters = (body, step, i) => {
   function render(){
     if (r >= rounds.length){
       box.innerHTML = `<p class="quiz-final">You got ${score} / ${rounds.length} letters right.</p>`;
-      ENGINE.quizScores[i] = { score, total: rounds.length };
+      recordScore(i, { score, total: rounds.length });
       markComplete(i);
       return;
     }

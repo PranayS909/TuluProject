@@ -1,0 +1,82 @@
+/* ===================================================================
+   LEARNING MODE — the look of a unit while someone is studying: dark,
+   with no menu or footer. Works by changing the colour roles from site.css,
+   so the exercises themselves need few extra rules. See learning-mode.js.
+=================================================================== */
+html.is-learning{
+  color-scheme:dark;
+  --color-dusk:#2b617f; /* filled chips and speech bubbles: visible on dark */
+  --bg:#15161f;
+  --surface:#23252f;
+  --wash:#1c1e28;
+  --text-strong:#f7f7f3;
+  --text:#d9dbd8;
+  --text-muted:#a9adb3;
+  --line:#363945;
+  --line-strong:#565b69;
+  --ink:#eceee9;
+  --accent:#5bb8e3;
+  --accent-ink:#8fd2f2;
+  --accent-wash:#1b3545;
+  --success:#83d0a6;
+  --success-wash:#1b3329;
+  --danger:#f29c9c;
+  --danger-wash:#412528;
+}
+.is-learning body{
+  background:radial-gradient(120% 60% at 50% 0, #1d3a4d 0, rgba(29,58,77,0) 70%) no-repeat, var(--bg);
+  min-height:100vh;
+}
+.is-learning .site-nav, .is-learning .footer, .is-learning .crumbs,
+.is-learning .practice-head .eyebrow, .is-learning .practice-head .lede,
+.is-learning .script-hint{ display:none; }
+
+.is-learning .practice{ padding-top:96px; }
+.is-learning .practice-head h1{ font-size:clamp(26px, 3.4vw, 34px); text-align:center; margin-bottom:22px; }
+.is-learning .u1-ex{ box-shadow:0 24px 60px -24px rgba(0,0,0,.7); }
+.is-learning .u1-dot.is-current, .is-learning .u1-dot.is-current::after{ background:#fff; }
+.is-learning .draft-notice{ background:#2e2a1c; border-color:#5c5030; }
+.is-learning .btn-dark{ background:#f7f7f3; border-color:#f7f7f3; color:#1f1f29; }
+.is-learning .btn-dark:hover{ background:#fff; }
+
+/* ---------- the bar ---------- */
+.learn-bar{ display:none; }
+.is-learning .learn-bar{
+  position:fixed; inset:0 0 auto; z-index:50;
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:16px;
+  padding:12px clamp(16px, 3vw, 32px);
+  background:rgba(21,22,31,.88); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.learn-title{ font-size:15px; font-weight:500; color:var(--text-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.learn-title span{ color:var(--accent-ink); margin-right:12px; }
+.learn-time{ display:flex; align-items:center; gap:9px; font-size:17px; font-weight:600; color:var(--text-strong); font-feature-settings:"tnum" 1; }
+.learn-dot{ width:8px; height:8px; border-radius:50%; background:var(--success); }
+.learn-paused{ display:none; font-size:13px; font-weight:500; color:var(--text-muted); }
+.is-paused .learn-paused{ display:inline; }
+.is-paused .learn-dot{ background:var(--line-strong); }
+.learn-leave{ justify-self:end; }
+@media (max-width:600px){ .learn-title span{ display:none; } }
+
+/* ---------- the results pop-up ---------- */
+.learn-results{
+  width:min(480px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; margin:auto;
+  padding:clamp(24px, 5vw, 36px); border:1px solid var(--line); border-radius:var(--radius-3xl);
+  background:var(--surface); color:var(--text); text-align:center;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.8);
+}
+.learn-results[open]{ animation:learn-in .35s var(--ease); }
+@keyframes learn-in{ from{ opacity:0; transform:translateY(16px) scale(.98); } }
+.learn-results::backdrop{ background:rgba(10,11,16,.72); backdrop-filter:blur(4px); }
+.learn-results .eyebrow{ justify-content:center; margin-bottom:10px; }
+.learn-results h2{ font-size:clamp(30px, 6vw, 38px); line-height:1.1; letter-spacing:-0.02em; }
+.learn-line{ margin-top:8px; font-size:16px; color:var(--text-muted); }
+.learn-stats{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin:24px 0 18px; }
+.learn-stats div{ display:flex; flex-direction:column; gap:2px; padding:16px 10px; border-radius:var(--radius-xl); background:var(--wash); border:1px solid var(--line); }
+.learn-stats div:last-child:nth-child(odd){ grid-column:1 / -1; }
+.learn-stats dd{ margin:0; font-family:var(--font-serif); font-size:26px; line-height:1.15; color:var(--text-strong); }
+.learn-stats dt{ font-size:13px; color:var(--text-muted); }
+.learn-note{ font-size:14px; line-height:1.5; margin-top:6px; }
+.learn-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.learn-actions .btn{ flex:1 1 170px; }
+.is-learning .tree-node.is-you{ background:var(--color-dusk); border-color:var(--accent); }

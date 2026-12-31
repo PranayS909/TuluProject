@@ -247,6 +247,14 @@ in the function's **Logs**.
   apply to you (for example India's DPDP Act, or COPPA in the US). They
   can ask for more proof of a parent's consent than a tick box.
 
+## 12. Study time
+
+Opening a unit starts **learning mode** (`learning-mode.js`), which times how
+long the learner is actively studying. Run `supabase-schema-study-time.sql`
+in the SQL Editor to save that time to accounts and show it on the
+dashboard. Without it, learning mode still works, but the time is only shown
+in the pop-up at the end.
+
 ## Suggest-a-word form (contribute.html)
 
 1. In **SQL Editor**, paste in `supabase-schema-suggestions.sql` and

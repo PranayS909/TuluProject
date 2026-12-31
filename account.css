@@ -25,7 +25,8 @@
 @keyframes spin{ to{ transform:rotate(360deg); } }
 
 .dash-stats{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-bottom:16px; }
-@media (max-width:620px){ .dash-stats{ gap:10px; } .dash-stats .dash-stat-card{ padding:16px 14px; } }
+.dash-stats:has(#studyCard:not([hidden])){ grid-template-columns:repeat(4, minmax(0,1fr)); }
+@media (max-width:620px){ .dash-stats{ gap:10px; } .dash-stats .dash-stat-card{ padding:16px 14px; } .dash-stats:has(#studyCard:not([hidden])){ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 .dash-stat-card{ padding:24px; display:flex; flex-direction:column; gap:4px; }
 .dash-stat-num{ font-family:var(--font-serif); font-variation-settings:"SOFT" 100; font-size:clamp(36px, 4vw, 48px); line-height:1.05; letter-spacing:-0.02em; color:var(--text-strong); font-feature-settings:"lnum" 1, "tnum" 1; }
 .dash-stat-label{ font-size:14px; color:var(--text-muted); }

@@ -68,5 +68,40 @@ const TuluProgress = (() => {
     }
   }
 
-  return { completeUnit, localDone, recordPractice };
+  // Adds study time (seconds) to the learner's account, one total per day
+  // (supabase-schema-study-time.sql). Time that couldn't be sent waits on
+  // this device and goes with the next call. Nothing is kept for visitors.
+  const PENDING_KEY = 'tuluStudyPending';
+  function pendingFor(userId){
+    try {
+      const p = JSON.parse(localStorage.getItem(PENDING_KEY));
+      return p && p.user === userId ? p.seconds : 0;
+    } catch (e){ return 0; }
+  }
+  function setPending(user, seconds){
+    try {
+      if (seconds > 0) localStorage.setItem(PENDING_KEY, JSON.stringify({ user, seconds }));
+      else localStorage.removeItem(PENDING_KEY);
+    } catch (e){ /* private mode */ }
+  }
+  async function addStudyTime(seconds){
+    const c = getClient();
+    if (!c) return;
+    let user = null, amount = 0;
+    try {
+      const { data:{ session } } = await c.auth.getSession();
+      if (!session) return;
+      user = session.user.id;
+      amount = Math.min(3600, Math.round(pendingFor(user) + seconds));
+      if (!amount) return;
+      setPending(user, 0); // taken before sending, so it can't be sent twice
+      const { error } = await c.rpc('add_study_time', { p_seconds: amount });
+      if (error) throw error;
+    } catch (err){
+      if (user) setPending(user, Math.min(3600, pendingFor(user) + amount));
+      console.warn('Could not save study time:', err.message || err);
+    }
+  }
+
+  return { completeUnit, localDone, recordPractice, addStudyTime };
 })();

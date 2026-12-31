@@ -50,6 +50,7 @@ The code points to the project's live Supabase instance. To use your own, follow
    5. `supabase-schema-account.sql`
    6. `supabase-schema-suggestions.sql`
    7. `supabase-schema-family.sql`
+   8. `supabase-schema-study-time.sql`
 2. Replace the project URL and publishable (anon) key in `auth.js`, `account-shared.js`, `contribute.js`, `progress.js`, `reset-password.js` and `unsubscribe.js`, and the URL in `account-nav.js`.
 3. Replace the Cloudflare Turnstile `data-sitekey` in `register.html` with your own.
 4. For family accounts and weekly reports, deploy the two server functions and set up email ([SETUP.md, section 11](SETUP.md)).
@@ -65,6 +66,7 @@ The publishable key is safe in browser code because Row Level Security limits wh
 | `leaderboard.js` | Leaderboard (sample data for now) |
 | `unit1.html` … `unit10.html`, `unit1.js` … `unit10.js` | Practice pages and their content |
 | `unit-engine.js` | Runs the games for every unit |
+| `learning-mode.js`, `learning-mode.css` | The dark, distraction-free look inside a unit, the study timer and the results pop-up |
 | `vocab-data.js` | Words for the dictionary and study cards |
 | `audio-map.js`, `audio/` | Recordings, and which word each one belongs to |
 | `lipi-data.js` | Tulu Lipi letters and script converters |

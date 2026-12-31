@@ -39,9 +39,22 @@ before(async () => {
     alter default privileges in schema public grant all on functions to anon, authenticated, service_role;`);
   for (const f of ['supabase-schema.sql', 'supabase-schema-enrollments.sql', 'supabase-schema-progress.sql',
     'supabase-schema-units-v2.sql', 'supabase-schema-account.sql', 'supabase-schema-suggestions.sql',
-    'supabase-schema-family.sql', 'supabase-schema-family.sql']) await db.exec(await file(f)); // family twice: safe to re-run
+    'supabase-schema-family.sql', 'supabase-schema-family.sql',
+    'supabase-schema-study-time.sql', 'supabase-schema-study-time.sql']) await db.exec(await file(f)); // family twice: safe to re-run
   await addUser(MUM, 'Mum'); await addUser(DAD, 'Dad'); await addUser(STRANGER, 'Stranger');
   await addChild(MUM, ANU, 'Anu');
+});
+
+test('study time adds up per day, within limits, and is private', async () => {
+  await as(STRANGER, 'select add_study_time(90)');
+  await as(STRANGER, 'select add_study_time(30)');
+  await as(STRANGER, 'select add_study_time(-50)');
+  assert.equal(await as(STRANGER, 'select seconds from study_time'), 120);
+  assert.equal(await as(MUM, 'select count(*)::int from study_time'), 0);
+  await as(STRANGER, 'select add_study_time(999999)');
+  assert.equal(await as(STRANGER, 'select seconds from study_time'), 120 + 3600);
+  await assert.rejects(as(STRANGER, 'update study_time set seconds = 1'), /permission denied/);
+  await assert.rejects(as(null, 'select add_study_time(5)', [], 'anon'), /permission denied/);
 });
 
 test('practice and XP show up for the parent', async () => {

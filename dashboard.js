@@ -28,6 +28,25 @@ async function init() {
   if (!user) return;
   const [profile, enrollments] = await Promise.all([loadProfile(user), fetchEnrollments(user.id)]);
   render(user, profile, enrollments);
+  renderStudyTime(user.id);
+}
+
+// Minutes spent in learning mode over the last 7 days (India time, like
+// the streak). The card stays hidden if the table hasn't been set up.
+async function renderStudyTime(userId) {
+  const weekAgo = new Date(Date.now() - 6 * 24 * 3600 * 1000);
+  const { data, error } = await supabaseClient
+    .from("study_time")
+    .select("seconds")
+    .eq("user_id", userId)
+    .gte("day", weekAgo.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }));
+  if (error) {
+    console.warn("Could not load study time:", error.message);
+    return;
+  }
+  const seconds = data.reduce((sum, row) => sum + row.seconds, 0);
+  document.getElementById("statStudy").textContent = Math.round(seconds / 60).toLocaleString();
+  document.getElementById("studyCard").hidden = false;
 }
 
 // Map of unit_key → 'in_progress' | 'complete'
